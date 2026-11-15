@@ -338,6 +338,7 @@
       cursor: pointer;
       transition: all 0.15s ease;
       min-width: 0;
+      position: relative;
     }
 
     .channel-item:hover {
@@ -380,6 +381,10 @@
       text-overflow: ellipsis;
     }
 
+    .addon-badge {
+      display: none !important;
+    }
+
     .empty-state {
       grid-column: 1 / -1;
       padding: var(--space-6) var(--space-4);
@@ -407,6 +412,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
     .episode-list {
@@ -654,6 +661,387 @@
 
     .btn-modal-dismiss:hover {
       background: #475569;
+    }
+
+    /* ==================== External Playlist Multi-Window Add-on Styles ==================== */
+    .mw-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 99990;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .mw-overlay.active {
+      display: flex;
+    }
+
+    .mw-window {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 1180px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
+      overflow: hidden;
+      animation: mwPopIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes mwPopIn {
+      from { opacity: 0; transform: scale(0.95) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .mw-topbar {
+      background: linear-gradient(90deg, #1e293b 0%, #0f172a 100%);
+      border-bottom: 1px solid #334155;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .mw-topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .mw-nav-btn {
+      background: #334155;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .mw-nav-btn:hover:not(:disabled) {
+      background: #3b82f6;
+      border-color: #3b82f6;
+      color: #fff;
+    }
+
+    .mw-nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .mw-title-box {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .mw-window-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #f8fafc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mw-window-badge {
+      background: linear-gradient(135deg, #8b5cf6, #06b6d4);
+      color: #fff;
+      font-size: 0.68rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      flex-shrink: 0;
+    }
+
+    .mw-breadcrumbs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.76rem;
+      color: #94a3b8;
+      overflow-x: auto;
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+
+    .mw-crumb {
+      background: transparent;
+      border: none;
+      color: #38bdf8;
+      cursor: pointer;
+      font-size: 0.76rem;
+      padding: 2px 4px;
+      border-radius: 4px;
+      font-family: inherit;
+    }
+
+    .mw-crumb:hover {
+      background: rgba(56, 189, 248, 0.15);
+      text-decoration: underline;
+    }
+
+    .mw-crumb.current {
+      color: #cbd5e1;
+      font-weight: 600;
+      cursor: default;
+      text-decoration: none;
+    }
+
+    .mw-topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mw-search-wrap {
+      position: relative;
+      width: 220px;
+    }
+
+    @media (max-width: 640px) {
+      .mw-search-wrap {
+        width: 100%;
+        order: 3;
+      }
+    }
+
+    .mw-search-input {
+      width: 100%;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 0.82rem;
+    }
+
+    .mw-close-btn {
+      background: #ef4444;
+      color: #ffffff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+
+    .mw-close-btn:hover {
+      background: #dc2626;
+    }
+
+    .mw-toolbar {
+      background: #131c31;
+      border-bottom: 1px solid #1e293b;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: #94a3b8;
+    }
+
+    .mw-toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mw-action-btn {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+
+    .mw-action-btn:hover {
+      background: #334155;
+      border-color: #38bdf8;
+      color: #ffffff;
+    }
+
+    .mw-content {
+      padding: 16px;
+      overflow-y: auto;
+      flex: 1;
+      min-height: 300px;
+      max-height: calc(92vh - 130px);
+    }
+
+    .mw-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (min-width: 560px) {
+      .mw-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 768px) {
+      .mw-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .mw-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+    }
+
+    .mw-card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      position: relative;
+      min-width: 0;
+    }
+
+    .mw-card:hover {
+      background: #334155;
+      border-color: #38bdf8;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .mw-card.active-playing {
+      border: 2px solid #10b981;
+      background: rgba(16, 185, 129, 0.12);
+    }
+
+    .mw-card-poster {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 8px;
+      object-fit: cover;
+      background: #0f172a;
+      border: 1px solid #334155;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .mw-card-poster img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #0b1120;
+    }
+
+    .mw-card-icon {
+      font-size: 1.8rem;
+      line-height: 1;
+    }
+
+    .mw-card-type-tag {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #38bdf8;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .mw-card-type-tag.ep {
+      color: #34d399;
+    }
+
+    .mw-card-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #f8fafc;
+      width: 100%;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      line-height: 1.35;
+    }
+
+    .mw-card-sub {
+      font-size: 0.72rem;
+      color: #94a3b8;
+      width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mw-state-box {
+      padding: 48px 20px;
+      text-align: center;
+      color: #94a3b8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mw-spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid #334155;
+      border-top-color: #38bdf8;
+      border-radius: 50%;
+      animation: mwSpin 0.8s linear infinite;
+    }
+
+    @keyframes mwSpin {
+      to { transform: rotate(360deg); }
     }
   </style>
 </head>
@@ -1153,6 +1541,44 @@
     </div>
   </div>
 
+  <!-- ==================== หน้าต่าง External Playlist Multi-Window Add-on สำหรับหมวดซีรีส์ ==================== -->
+  <div id="mw-addon-overlay" class="mw-overlay" role="dialog" aria-modal="true" aria-labelledby="mw-window-title-text">
+    <div class="mw-window">
+      <div class="mw-topbar">
+        <div class="mw-topbar-left">
+          <button type="button" id="mw-back-btn" class="mw-nav-btn" title="ย้อนกลับหน้าต่างก่อนหน้า">
+            <span>⬅️ ย้อนกลับ</span>
+          </button>
+          <div class="mw-title-box">
+            <div class="mw-window-title">
+              <span class="mw-window-badge">Multi-Window Add-on</span>
+              <span id="mw-window-title-text">หมวดละคร / ซีรีส์</span>
+            </div>
+            <div id="mw-breadcrumbs" class="mw-breadcrumbs"></div>
+          </div>
+        </div>
+        <div class="mw-search-wrap">
+          <input type="text" id="mw-search-input" class="mw-search-input" placeholder="ค้นหาเรื่อง / ตอนในหน้าต่างนี้...">
+        </div>
+        <div class="mw-topbar-right">
+          <button type="button" id="mw-close-btn" class="mw-close-btn" title="ปิดหน้าต่าง Add-on">
+            <span>✕ ปิดหน้าต่าง</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="mw-toolbar">
+        <div id="mw-status-info">พร้อมแสดงรายการ</div>
+        <div class="mw-toolbar-actions">
+          <button type="button" id="mw-reload-btn" class="mw-action-btn" style="display:none;">🔄 โหลดเพลย์ลิสต์ใหม่</button>
+          <button type="button" id="mw-wiseplay-btn" class="mw-action-btn" style="display:none;">📲 เปิดเพลย์ลิสต์ใน Wiseplay</button>
+        </div>
+      </div>
+
+      <div id="mw-content" class="mw-content"></div>
+    </div>
+  </div>
+
   <script>
     // ==================== สคริปต์ควบคุมหน้าต่างโมดอล Donate ====================
     let qrAttemptCount = 0;
@@ -1363,11 +1789,13 @@
             <div class="now-playing-title" id="current-title">เลือกช่องเพื่อรับชม</div>
             <div class="status-msg" id="error-msg" role="alert"></div>
           </div>
+          <button type="button" id="reopen-addon-btn" style="display:none; background:linear-gradient(135deg, #8b5cf6, #06b6d4); color:#fff; border:none; padding:8px 14px; border-radius:8px; font-size:0.8rem; font-weight:700; white-space:nowrap; cursor:pointer;">🗂️ เปิดหน้าต่างเลือกซีรีส์ / ตอน</button>
           <button type="button" id="external-open-btn" style="display:none; background:#3b82f6; color:#fff; border:none; padding:8px 14px; border-radius:8px; font-size:0.8rem; font-weight:600; white-space:nowrap; cursor:pointer;">📲 เปิดในแอป Wiseplay / ภายนอก</button>
         </div>
         <div class="episode-bar" id="episode-bar">
           <div class="episode-bar-header">
             <span id="episode-bar-title">เลือกช่องย่อย / ตอนรับชม</span>
+            <button type="button" id="episode-bar-expand-btn" style="display:none; background:#1e293b; color:#38bdf8; border:1px solid #334155; padding:4px 10px; border-radius:6px; font-size:0.75rem; font-weight:600; cursor:pointer;">🗂️ เปิดแบบ Multi-Window</button>
           </div>
           <div class="episode-list" id="episode-list"></div>
         </div>
@@ -1398,22 +1826,36 @@
   </main>
 
   <script>
-    // ==================== ระบบตรวจสอบและเปิดแอป Wiseplay อัตโนมัติ ====================
+    // ==================== ระบบตรวจสอบและเปิดแอป Wiseplay อัตโนมัติ (ปรับปรุงรองรับซีรีส์ทุกประเภท) ====================
+    function isDirectMediaStreamUrl(urlStr) {
+      const clean = String(urlStr || '').trim().replace(/^wiseplay:\/\//i, '').toLowerCase();
+      if (!clean) return false;
+      if (/\.(m3u8|mp4|ts|mkv|webm|mov|avi|flv|mpd|ogg)($|\?|#)/i.test(clean)) return true;
+      if (clean.includes('master.txt') || clean.includes('/hls/') || clean.includes('chunklist') || clean.includes('index.m3u8')) return true;
+      return false;
+    }
+
     function isWiseplayRequiredItem(itemOrUrl) {
       if (!itemOrUrl) return false;
       const rawUrl = (typeof itemOrUrl === 'string' ? itemOrUrl : (itemOrUrl.url || '')).trim();
       if (!rawUrl) return false;
       const lower = rawUrl.toLowerCase();
+      const strippedLower = lower.replace(/^wiseplay:\/\//i, '');
+
+      // [FIX 1] หากลิงก์ข้างในเป็นสตรีมวิดีโอโดยตรง (.m3u8, .mp4, master.txt, /hls/) ให้ลองเล่นบนเว็บผ่าน hls.js ก่อนเสมอ
+      if (isDirectMediaStreamUrl(strippedLower) && /^https?:\/\//i.test(strippedLower)) {
+        return false;
+      }
 
       if (typeof itemOrUrl === 'object') {
         const playerProp = String(itemOrUrl.player || itemOrUrl.app || '').toLowerCase();
-        if (playerProp === 'wiseplay' || itemOrUrl.wiseplay === true) {
+        if ((playerProp === 'wiseplay' || itemOrUrl.wiseplay === true) && !isDirectMediaStreamUrl(strippedLower)) {
           return true;
         }
       }
 
       if (
-        lower.startsWith('wiseplay://') ||
+        (lower.startsWith('wiseplay://') && !isDirectMediaStreamUrl(strippedLower)) ||
         (lower.startsWith('intent://') && lower.includes('com.wiseplay')) ||
         lower.includes('workers.dev/playlist') ||
         lower.endsWith('.w3u') ||
@@ -1427,27 +1869,34 @@
 
     function isPlaylistUrl(urlStr) {
       const lower = String(urlStr || '').trim().toLowerCase();
+      if (!lower) return false;
+      if (isDirectMediaStreamUrl(lower)) {
+        return false;
+      }
       return (
         lower.startsWith('wiseplay://') ||
         lower.includes('workers.dev/playlist') ||
-        lower.includes('playlist') ||
         lower.endsWith('.w3u') ||
         lower.includes('.w3u?') ||
         lower.endsWith('.m3u') ||
         lower.includes('.m3u?') ||
-        lower.endsWith('.json')
+        lower.endsWith('.json') ||
+        lower.includes('.json?') ||
+        lower.includes('pastebin.com/') ||
+        lower.includes('rentry.co/') ||
+        lower.includes('raw.githubusercontent.com/') ||
+        lower.includes('gist.githubusercontent.com/')
       );
     }
 
     function isRawMpegTsStreamUrl(urlStr) {
       const lower = String(urlStr || '').trim().toLowerCase();
       if (!lower.startsWith('http://') && !lower.startsWith('https://')) return false;
-      if (lower.includes('.m3u8') || lower.includes('.mp4') || lower.includes('.mpd') || isPlaylistUrl(lower)) {
+      if (/\.(m3u8|mp4|mkv|webm|mov|mpd)($|\?|#)/i.test(lower) || isPlaylistUrl(lower)) {
         return false;
       }
       if (lower.endsWith('.ts') || lower.includes('.ts?')) return true;
-      // ลิงก์สตรีมสดแบบ IP:Port หรือไม่มีนามสกุลไฟล์ เช่น http://49.0.64.96:8007/H-Channel
-      return /^https?:\/\/[^\/]+:\d+\/.+/i.test(lower) || !/\.[a-z0-9]{2,5}($|\?)/i.test(lower);
+      return /^https?:\/\/[^\/]+:\d+\/[^.?]+$/i.test(lower);
     }
 
     function buildWiseplayLaunchUrls(targetUrl) {
@@ -1474,7 +1923,6 @@
       if (schemeMatch) {
         const scheme = schemeMatch[1].toLowerCase();
         const rest = schemeMatch[2];
-        // หากเป็นลิงก์สตรีมวิดีโอโดยตรง (เช่น http://49.0.64.96:8007/H-Channel) ต้องระบุ type=video/* เพื่อให้ Android ส่งเข้าตัวเล่นวิดีโอของ Wiseplay ได้โดยตรง
         const mimeSegment = isPlaylistUrl(raw) ? '' : 'type=video/*;';
         const intentUrl = 'intent://' + rest + '#Intent;scheme=' + scheme + ';' + mimeSegment + 'package=com.wiseplay;action=android.intent.action.VIEW;end';
         const schemeUrl = 'wiseplay://' + raw;
@@ -1512,7 +1960,6 @@
 
       const { intentUrl, schemeUrl, rawUrl } = buildWiseplayLaunchUrls(cleanUrl);
 
-      // 1. กรณีรันใน Android WebView ที่มี Native Bridge
       try {
         if (window.Android) {
           if (typeof window.Android.openWiseplay === 'function') {
@@ -1530,8 +1977,6 @@
         }
       } catch (e) {}
 
-      // 2. เปิดแอป Wiseplay ผ่านระบบ Android Intent (package=com.wiseplay) และ wiseplay:// scheme
-      // โดยไม่ทำให้หน้าเว็บหลักหลุดหรือเปลี่ยนหน้า
       try {
         const isAndroid = /Android/i.test(navigator.userAgent || '');
         if (isAndroid && intentUrl) {
@@ -1547,7 +1992,6 @@
         }
       } catch (e) {}
 
-      // 3. Fallback เรียกใช้ wiseplay:// custom URL scheme ผ่าน hidden iframe
       if (schemeUrl) {
         triggerExternalSchemeSilently(schemeUrl);
         return true;
@@ -1558,29 +2002,30 @@
     // ==================== สิ้นสุดระบบเปิดแอป Wiseplay อัตโนมัติ ====================
 
     (function () {
-      // รายการช่องพื้นฐานเริ่มต้น (กรณี GitHub บล็อก หรือออฟไลน์ จะยังมีช่องให้กดดูได้)
       const DEFAULT_CHANNELS = [
-        { id: "ch3", name: "ช่อง 3 HD (33)", category: "ฟรีทีวี", logo: "https://upload.wikimedia.org/wikipedia/th/thumb/a/a2/Channel_3_HD_logo.svg/300px-Channel_3_HD_logo.svg.png", url: "https://lb1-live-mv.v2h-cdn.com/hls/ffae/3hd/3hd.m3u8" },
-        { id: "ch7", name: "ช่อง 7 HD (35)", category: "ฟรีทีวี", logo: "https://upload.wikimedia.org/wikipedia/th/thumb/0/08/Channel_7_HD_Thailand_Logo.svg/300px-Channel_7_HD_Thailand_Logo.svg.png", url: "https://lb1-live-mv.v2h-cdn.com/hls/ffae/7hd/7hd.m3u8" },
-        { id: "ch9", name: "ช่อง 9 MCOT (30)", category: "ฟรีทีวี", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/MCOT_HD.svg/300px-MCOT_HD.svg.png", url: "https://lb1-live-mv.v2h-cdn.com/hls/ffae/mcot/mcot.m3u8" },
-        { id: "thairath", name: "ไทยรัฐทีวี 32 HD", category: "ข่าวสาร", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Thairath_TV_logo.png/300px-Thairath_TV_logo.png", url: "https://lb1-live-mv.v2h-cdn.com/hls/ffae/thairath/thairath.m3u8" },
-        { id: "amarintv", name: "อมรินทร์ทีวี 34 HD", category: "ทั่วไป", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Amarin_TV_HD_Logo.png/300px-Amarin_TV_HD_Logo.png", url: "https://lb1-live-mv.v2h-cdn.com/hls/ffae/amarin/amarin.m3u8" },
-        { id: "workpoint", name: "Workpoint 23", category: "บันเทิง", logo: "https://upload.wikimedia.org/wikipedia/th/thumb/7/7b/Workpoint_TV_logo.svg/300px-Workpoint_TV_logo.svg.png", url: "https://lb1-live-mv.v2h-cdn.com/hls/ffae/workpoint/workpoint.m3u8" },
-        { id: "mono29", name: "MONO 29", category: "ภาพยนตร์", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Mono29_logo.png/300px-Mono29_logo.png", url: "https://lb1-live-mv.v2h-cdn.com/hls/ffae/mono/mono.m3u8" },
-        { id: "one31", name: "ONE 31", category: "ละคร/ซีรีส์", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/One_31_logo.svg/300px-One_31_logo.svg.png", url: "https://lb1-live-mv.v2h-cdn.com/hls/ffae/one/one.m3u8" },
-        { id: "thaipbs", name: "Thai PBS HD", category: "ข่าวสาร", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Thai_PBS_logo.svg/300px-Thai_PBS_logo.svg.png", url: "https://thaipbs-live.cdn.byteark.com/live/playlist_1080p/index.m3u8" }
+        { id: "ch3", name: "ช่อง 3 HD (33)", category: "ฟรีทีวี", logo: "https://upload.wikimedia.org/wikipedia/th/thumb/a/a2/Channel_3_HD_logo.svg/300px-Channel_3_HD_logo.svg.png", url: "" },
+        { id: "ch7", name: "ช่อง 7 HD (35)", category: "ฟรีทีวี", logo: "https://upload.wikimedia.org/wikipedia/th/thumb/0/08/Channel_7_HD_Thailand_Logo.svg/300px-Channel_7_HD_Thailand_Logo.svg.png", url: "" },
+        { id: "ch9", name: "ช่อง 9 MCOT (30)", category: "ฟรีทีวี", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/MCOT_HD.svg/300px-MCOT_HD.svg.png", url: "" },
+        { id: "thairath", name: "ไทยรัฐทีวี 32 HD", category: "ข่าวสาร", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Thairath_TV_logo.png/300px-Thairath_TV_logo.png", url: "" },
+        { id: "amarintv", name: "อมรินทร์ทีวี 34 HD", category: "ทั่วไป", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Amarin_TV_HD_Logo.png/300px-Amarin_TV_HD_Logo.png", url: "" },
+        { id: "workpoint", name: "Workpoint 23", category: "บันเทิง", logo: "https://upload.wikimedia.org/wikipedia/th/thumb/7/7b/Workpoint_TV_logo.svg/300px-Workpoint_TV_logo.svg.png", url: "" },
+        { id: "mono29", name: "MONO 29", category: "ภาพยนตร์", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Mono29_logo.png/300px-Mono29_logo.png", url: "" },
+        { id: "one31", name: "ONE 31", category: "ละคร/ซีรีส์", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/One_31_logo.svg/300px-One_31_logo.svg.png", url: "" },
+        { id: "thaipbs", name: "Thai PBS HD", category: "ข่าวสาร", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Thai_PBS_logo.svg/300px-Thai_PBS_logo.svg.png", url: "" }
       ];
 
       const channels = [...DEFAULT_CHANNELS];
 
       let activeChannelId = null;
       let activeEpisodeIndex = 0;
+      let activePlayingStreamUrl = '';
       let selectedCategory = 'ทั้งหมด';
       let searchQuery = '';
       let hlsInstance = null;
       let mpegtsPlayer = null;
       let wakeLockSentinel = null;
       let activeSubtitleBlobUrl = null;
+      let lastMultiWindowChannel = null;
 
       const videoEl = document.getElementById('tv-video');
       const placeholderEl = document.getElementById('player-placeholder');
@@ -1588,14 +2033,32 @@
       const currentCatEl = document.getElementById('current-cat');
       const errorMsgEl = document.getElementById('error-msg');
       const externalOpenBtn = document.getElementById('external-open-btn');
+      const reopenAddonBtn = document.getElementById('reopen-addon-btn');
       const episodeBarEl = document.getElementById('episode-bar');
       const episodeBarTitleEl = document.getElementById('episode-bar-title');
+      const episodeBarExpandBtn = document.getElementById('episode-bar-expand-btn');
       const episodeListEl = document.getElementById('episode-list');
 
       const searchInput = document.getElementById('search-input');
       const categoryTabs = document.getElementById('category-tabs');
       const channelListEl = document.getElementById('channel-list');
       let currentExternalUrl = '';
+
+      // ==================== ตัวแปรสำหรับ External Playlist Multi-Window Add-on ====================
+      const mwOverlay = document.getElementById('mw-addon-overlay');
+      const mwBackBtn = document.getElementById('mw-back-btn');
+      const mwCloseBtn = document.getElementById('mw-close-btn');
+      const mwTitleText = document.getElementById('mw-window-title-text');
+      const mwBreadcrumbs = document.getElementById('mw-breadcrumbs');
+      const mwSearchInput = document.getElementById('mw-search-input');
+      const mwStatusInfo = document.getElementById('mw-status-info');
+      const mwReloadBtn = document.getElementById('mw-reload-btn');
+      const mwWiseplayBtn = document.getElementById('mw-wiseplay-btn');
+      const mwContent = document.getElementById('mw-content');
+
+      let mwWindowStack = [];
+      let mwSearchQuery = '';
+      const playlistCache = new Map();
 
       if (externalOpenBtn) {
         externalOpenBtn.addEventListener('click', function (e) {
@@ -1604,6 +2067,24 @@
             return;
           }
           launchWiseplayApp(currentExternalUrl);
+        });
+      }
+
+      if (reopenAddonBtn) {
+        reopenAddonBtn.addEventListener('click', function () {
+          if (mwWindowStack.length > 0) {
+            openMultiWindowOverlay();
+          } else if (lastMultiWindowChannel) {
+            openChannelInMultiWindowAddon(lastMultiWindowChannel);
+          }
+        });
+      }
+
+      if (episodeBarExpandBtn) {
+        episodeBarExpandBtn.addEventListener('click', function () {
+          if (lastMultiWindowChannel) {
+            openChannelInMultiWindowAddon(lastMultiWindowChannel);
+          }
         });
       }
 
@@ -1625,7 +2106,7 @@
         }
       });
 
-      async function fetchWithTimeout(url, timeoutMs = 5500) {
+      async function fetchWithTimeout(url, timeoutMs = 7500) {
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), timeoutMs);
         try {
@@ -1638,17 +2119,29 @@
         }
       }
 
+      // รองรับการดึงเพลย์ลิสต์ภายนอกทั้งโดยตรง และผ่าน CORS Proxy หลายตัวสำรองกันอัตโนมัติ
       async function fetchTextWithFallback(targetUrl) {
-        if (!targetUrl || targetUrl.startsWith('about:')) {
+        const rawUrl = String(targetUrl || '').trim();
+        if (!rawUrl || rawUrl.startsWith('about:')) {
           throw new Error('ลิงก์ไม่ถูกต้อง');
         }
-        try {
-          const res = await fetchWithTimeout(targetUrl, 5500);
-          if (res && res.ok) {
-            const txt = await res.text();
-            if (txt && txt.trim().length > 10) return txt.trim();
-          }
-        } catch (e) {}
+        const cleanHttpUrl = rawUrl.replace(/^wiseplay:\/\//i, '');
+        const candidateUrls = [
+          cleanHttpUrl,
+          'https://corsproxy.io/?' + encodeURomponent(cleanHttpUrl),
+          'https://api.allorigins.win/raw?url=' + encodeURomponent(cleanHttpUrl),
+          'https://api.codetabs.com/v1/proxy?quest=' + encodeURomponent(cleanHttpUrl)
+        ];
+
+        for (const candidate of candidateUrls) {
+          try {
+            const res = await fetchWithTimeout(candidate, 8000);
+            if (res && res.ok) {
+              const txt = await res.text();
+              if (txt && txt.trim().length > 5) return txt.trim();
+            }
+          } catch (e) {}
+        }
         throw new Error('เซิร์ฟเวอร์ปลายทางบล็อกการดึงข้อมูลจากหน้าเว็บ');
       }
 
@@ -1658,6 +2151,8 @@
         let currentName = '';
         let currentLogo = '';
         let currentGroup = '';
+        let currentReferer = '';
+        let currentUserAgent = '';
 
         for (let i = 0; i < lines.length; i++) {
           const line = lines[i].trim();
@@ -1669,65 +2164,225 @@
             currentLogo = logoMatch ? logoMatch[1] : '';
             const groupMatch = line.match(/group-title="([^"]+)"/i);
             currentGroup = groupMatch ? groupMatch[1] : '';
+            const refMatch = line.match(/http-referrer="([^"]+)"/i);
+            if (refMatch) currentReferer = refMatch[1];
+          } else if (line.startsWith('#EXTVLCOPT:')) {
+            const refOpt = line.match(/http-referrer=(.*)$/i);
+            if (refOpt) currentReferer = refOpt[1].trim();
+            const uaOpt = line.match(/http-user-agent=(.*)$/i);
+            if (uaOpt) currentUserAgent = uaOpt[1].trim();
           } else if (!line.startsWith('#') && (line.startsWith('http://') || line.startsWith('https://') || line.startsWith('wiseplay://') || line.startsWith('intent://'))) {
+            // รองรับกรณี M3U แนบ Header ท้ายลิงก์ด้วยเครื่องหมาย | เช่น url|Referer=xxx
+            let cleanLineUrl = line;
+            if (line.includes('|')) {
+              const parts = line.split('|');
+              cleanLineUrl = parts[0].trim();
+              const headerPart = parts.slice(1).join('|');
+              const rMatch = headerPart.match(/referer=([^&|]+)/i);
+              if (rMatch) currentReferer = decodeURIComponent(rMatch[1].trim());
+            }
+
             list.push({
-              name: currentName || ('ช่องที่ ' + (list.length + 1)),
+              name: currentName || ('ตอนที่ ' + (list.length + 1)),
               info: currentGroup || '',
               image: currentLogo || '',
-              url: line
+              url: cleanLineUrl,
+              referer: currentReferer || '',
+              userAgent: currentUserAgent || ''
             });
             currentName = '';
             currentLogo = '';
             currentGroup = '';
+            currentReferer = '';
+            currentUserAgent = '';
           }
         }
+
+        const distinctGroups = Array.from(new Set(list.map(item => item.info).filter(Boolean)));
+        if (distinctGroups.length > 1 && list.length > 12) {
+          return distinctGroups.map(gName => {
+            const groupItems = list.filter(item => item.info === gName);
+            return {
+              name: gName,
+              info: groupItems.length + ' ตอน/รายการ',
+              image: (groupItems[0] && groupItems[0].image) || '',
+              isGroup: true,
+              children: groupItems
+            };
+          });
+        }
+
         return list;
       }
 
-      function extractStationsFromJson(obj, parentName = '') {
+      // [FIX 2] แปลงโครงสร้าง JSON/W3U แบบลำดับชั้น โดยสืบทอด referer/headers แต่ไม่บังคับล็อก wiseplay กับไฟล์วิดีโอที่เล่นบนเว็บได้
+      function parseHierarchicalNodesFromJson(obj, fallbackImage = '', inheritedReferer = '') {
+        if (!obj) return [];
+
+        if (Array.isArray(obj)) {
+          let arrNodes = [];
+          obj.forEach(item => {
+            arrNodes = arrNodes.concat(parseHierarchicalNodesFromJson(item, fallbackImage, inheritedReferer));
+          });
+          return arrNodes;
+        }
+
+        if (typeof obj === 'object') {
+          const nodeImage = obj.image || obj.logo || fallbackImage || '';
+          const nodeReferer = obj.referer || obj.referrer || (obj.headers && (obj.headers.referer || obj.headers.Referer)) || inheritedReferer || '';
+          const childNodes = [];
+
+          // 1. กรณีมี groups ย่อย (เช่น รายชื่อเรื่องซีรีส์ หรือ ซีซั่นย่อย)
+          if (Array.isArray(obj.groups) && obj.groups.length > 0) {
+            obj.groups.forEach((g, idx) => {
+              if (!g || typeof g !== 'object') return;
+              const gImg = g.image || g.logo || nodeImage || '';
+              const gRef = g.referer || g.referrer || (g.headers && (g.headers.referer || g.headers.Referer)) || nodeReferer || '';
+              const hasSubGroups = Array.isArray(g.groups) && g.groups.length > 0;
+              const hasSubStations = Array.isArray(g.stations) && g.stations.length > 0;
+              const gUrl = String(g.url || g.stream || g.link || g.file || g.src || '').trim();
+
+              if (hasSubGroups || hasSubStations) {
+                const subItems = parseHierarchicalNodesFromJson(g, gImg, gRef);
+                childNodes.push({
+                  name: g.name || ('หมวดย่อยที่ ' + (idx + 1)),
+                  info: g.info || (subItems.length + ' รายการ'),
+                  image: gImg,
+                  isGroup: true,
+                  children: subItems,
+                  url: gUrl,
+                  referer: gRef
+                });
+              } else if (gUrl) {
+                const isVideoExtG = isDirectMediaStreamUrl(gUrl);
+                // ถ้าเป็นอยู่ใน groups[] และไม่ได้มีนามสกุลไฟล์วิดีโอ (.m3u8/.mp4) ให้ถือว่าเป็นลิงก์เพลย์ลิสต์ย่อยของเรื่องนั้น (เช่น Final Table)
+                const isExtList = (g.import === true) || (!isVideoExtG && (g.import !== false || isPlaylistUrl(gUrl)));
+                childNodes.push({
+                  name: g.name || ('รายการที่ ' + (idx + 1)),
+                  info: g.info || (isExtList ? 'เพลย์ลิสต์ย่อย' : ''),
+                  image: gImg,
+                  url: gUrl,
+                  referer: gRef,
+                  subtitle: g.subtitle || '',
+                  player: isVideoExtG ? '' : (g.player || ''),
+                  wiseplay: isVideoExtG ? false : Boolean(g.wiseplay),
+                  isExternalPlaylist: isExtList
+                });
+              }
+            });
+          }
+
+          // 2. กรณีมี stations ย่อย (เช่น ตอนของซีรีส์ EP.1, EP.2, ...)
+          if (Array.isArray(obj.stations) && obj.stations.length > 0) {
+            obj.stations.forEach((st, idx) => {
+              if (!st || typeof st !== 'object') return;
+              const stUrl = String(st.url || st.stream || st.link || st.file || st.src || '').trim();
+              const stImg = st.image || st.logo || nodeImage || '';
+              const stRef = st.referer || st.referrer || (st.headers && (st.headers.referer || st.headers.Referer)) || nodeReferer || '';
+              const hasNested = (Array.isArray(st.stations) && st.stations.length > 0) || (Array.isArray(st.groups) && st.groups.length > 0);
+
+              if (hasNested) {
+                const nestedChildren = parseHierarchicalNodesFromJson(st, stImg, stRef);
+                childNodes.push({
+                  name: st.name || ('รายการที่ ' + (idx + 1)),
+                  info: st.info || (nestedChildren.length + ' รายการ'),
+                  image: stImg,
+                  isGroup: true,
+                  children: nestedChildren,
+                  referer: stRef
+                });
+              } else if (stUrl) {
+                const isVideoExt = isDirectMediaStreamUrl(stUrl);
+                const isExtList = (st.import === true) || (st.import !== false && !isVideoExt && isPlaylistUrl(stUrl));
+                childNodes.push({
+                  name: st.name || ('ตอนที่ ' + (idx + 1)),
+                  info: st.info || obj.name || '',
+                  image: stImg,
+                  url: stUrl,
+                  referer: stRef,
+                  subtitle: st.subtitle || '',
+                  player: isVideoExt ? '' : (st.player || ''),
+                  wiseplay: isVideoExt ? false : Boolean(st.wiseplay),
+                  isExternalPlaylist: isExtList
+                });
+              }
+            });
+          }
+
+          if (childNodes.length > 0) {
+            return childNodes;
+          }
+
+          const rootSingleUrl = String(obj.url || obj.stream || obj.link || obj.file || obj.src || '').trim();
+          if (rootSingleUrl) {
+            const isVideoExtRoot = isDirectMediaStreamUrl(rootSingleUrl);
+            const isExt = !isVideoExtRoot && isPlaylistUrl(rootSingleUrl);
+            return [{
+              name: obj.name || 'รายการ',
+              info: obj.info || '',
+              image: nodeImage,
+              url: rootSingleUrl,
+              referer: nodeReferer,
+              subtitle: obj.subtitle || '',
+              player: isVideoExtRoot ? '' : (obj.player || ''),
+              wiseplay: isVideoExtRoot ? false : Boolean(obj.wiseplay),
+              isExternalPlaylist: isExt
+            }];
+          }
+        }
+
+        return [];
+      }
+
+      function extractStationsFromJson(obj, parentName = '', inheritedReferer = '') {
         let results = [];
         if (!obj) return results;
 
         if (Array.isArray(obj)) {
           obj.forEach(item => {
-            results = results.concat(extractStationsFromJson(item, parentName));
+            results = results.concat(extractStationsFromJson(item, parentName, inheritedReferer));
           });
           return results;
         }
 
         if (typeof obj === 'object') {
           const currentGroupName = obj.name || parentName || '';
+          const currentRef = obj.referer || obj.referrer || inheritedReferer || '';
           if (Array.isArray(obj.stations)) {
             obj.stations.forEach(st => {
-              if (st && st.url) {
+              const stUrl = st && (st.url || st.stream || st.link || st.file || st.src);
+              if (st && stUrl) {
+                const isVid = isDirectMediaStreamUrl(stUrl);
                 results.push({
                   name: st.name || currentGroupName || 'ช่องรายการ',
                   info: currentGroupName !== st.name ? currentGroupName : (st.info || ''),
                   image: st.image || st.logo || obj.image || '',
-                  url: st.url,
-                  referer: st.referer || '',
+                  url: stUrl,
+                  referer: st.referer || st.referrer || currentRef || '',
                   subtitle: st.subtitle || '',
-                  player: st.player || obj.player || '',
-                  wiseplay: st.wiseplay || obj.wiseplay || false
+                  player: isVid ? '' : (st.player || ''),
+                  wiseplay: isVid ? false : Boolean(st.wiseplay)
                 });
               }
             });
           }
           if (Array.isArray(obj.groups)) {
             obj.groups.forEach(g => {
-              results = results.concat(extractStationsFromJson(g, currentGroupName));
+              results = results.concat(extractStationsFromJson(g, currentGroupName, currentRef));
             });
           }
-          if (!obj.stations && !obj.groups && obj.url) {
+          const singleUrl = obj.url || obj.stream || obj.link || obj.file || obj.src;
+          if (!obj.stations && !obj.groups && singleUrl) {
+            const isVid = isDirectMediaStreamUrl(singleUrl);
             results.push({
               name: obj.name || 'ช่องรายการ',
               info: parentName || obj.info || '',
               image: obj.image || obj.logo || '',
-              url: obj.url,
-              referer: obj.referer || '',
+              url: singleUrl,
+              referer: currentRef,
               subtitle: obj.subtitle || '',
-              player: obj.player || '',
-              wiseplay: obj.wiseplay || false
+              player: isVid ? '' : (obj.player || ''),
+              wiseplay: isVid ? false : Boolean(obj.wiseplay)
             });
           }
         }
@@ -1747,34 +2402,532 @@
         }
       }
 
+      async function fetchHierarchicalPlaylistNodes(playlistUrl, fallbackImg = '', forceReload = false) {
+        const cleanKey = String(playlistUrl || '').trim();
+        if (!forceReload && playlistCache.has(cleanKey)) {
+          return playlistCache.get(cleanKey);
+        }
+        const text = await fetchTextWithFallback(cleanKey);
+        let nodes = [];
+        if (text.startsWith('#EXTM3U') || text.includes('#EXTINF:')) {
+          nodes = parseM3U(text);
+        } else {
+          try {
+            const json = JSON.parse(text);
+            nodes = parseHierarchicalNodesFromJson(json, fallbackImg);
+          } catch (e) {
+            // กรณีไฟล์ตอบกลับมาเป็นลิงก์ m3u8 เดี่ยวๆ หรือข้อความธรรมดา
+            if (/^#EXTM3U/i.test(text) && (text.includes('#EXT-X-STREAM-INF') || text.includes('#EXT-X-TARGETDURATION'))) {
+              // นี่คือเนื้อหาไฟล์ HLS (.m3u8) โดยตรง ไม่ใช่เพลย์ลิสต์รายชื่อตอน
+              return [{
+                name: 'เล่นสตรีมหลัก',
+                info: 'HLS Stream',
+                image: fallbackImg,
+                url: cleanKey,
+                isDirectPlayable: true
+              }];
+            }
+            nodes = parseM3U(text);
+          }
+        }
+        if (nodes && nodes.length > 0) {
+          playlistCache.set(cleanKey, nodes);
+        }
+        return nodes;
+      }
+
       function isExternalPlaylistItem(channel) {
         if (!channel || !channel.url) return false;
-        if (channel.import === false) return true;
-        const lower = channel.url.toLowerCase();
-        if (lower.includes('.m3u8') || lower.includes('.mp4') || lower.includes('.ts')) return false;
-        return lower.includes('playlist') || lower.endsWith('.m3u') || lower.endsWith('.w3u') || lower.endsWith('.json');
+        if (channel.import === true) return true;
+        if (channel.import === false) return isPlaylistUrl(channel.url);
+        return isPlaylistUrl(channel.url);
+      }
+
+      function isSeriesMultiWindowChannel(channel) {
+        if (!channel) return false;
+        const cat = String(channel.category || '').trim();
+        const isSeriesCat = cat.includes('ซีรีส์') || cat.includes('ซีรี่') || cat.includes('ละคร') || cat.toLowerCase().includes('series');
+        if (!isSeriesCat) return false;
+        return true;
       }
 
       function normalizeItem(item, index) {
         const hasStations = Array.isArray(item.stations) && item.stations.length > 0;
+        const hasGroups = Array.isArray(item.groups) && item.groups.length > 0;
         if (!item._uid) item._uid = item.id || ('item_' + (index + 1));
         return {
           id: item._uid,
           name: item.name || 'ไม่มีชื่อรายการ',
-          category: item.category || (hasStations ? 'ละคร/ซีรีส์' : 'ทั่วไป'),
-          logo: item.logo || item.image || (hasStations && item.stations[0].image) || '',
+          category: item.category || ((hasStations || hasGroups) ? 'ละคร/ซีรีส์' : 'ทั่วไป'),
+          logo: item.logo || item.image || (hasStations && item.stations[0].image) || (hasGroups && item.groups[0].image) || '',
           url: item.url || (hasStations ? (item.stations[0].url || '') : ''),
-          referer: item.referer || '',
+          referer: item.referer || item.referrer || '',
           subtitle: item.subtitle || '',
           import: item.import,
           player: item.player || item.app || '',
           wiseplay: item.wiseplay || false,
           stations: hasStations ? item.stations : null,
+          groups: hasGroups ? item.groups : null,
+          rawObj: item,
           rawIndex: index
         };
       }
 
-      function showPlayerError(msg, externalUrl = '', autoOpenWiseplay = true) {
+      function flattenStationsFromNodes(nodes) {
+        let flat = [];
+        if (!Array.isArray(nodes)) return flat;
+        nodes.forEach(n => {
+          if (n.isGroup && Array.isArray(n.children)) {
+            flat = flat.concat(flattenStationsFromNodes(n.children));
+          } else if (n.url && !n.isExternalPlaylist) {
+            flat.push(n);
+          }
+        });
+        return flat;
+      }
+
+      // ==================== ฟังก์ชันควบคุม External Playlist Multi-Window Add-on ====================
+      function openMultiWindowOverlay() {
+        if (!mwOverlay) return;
+        mwOverlay.classList.add('active');
+        renderCurrentMultiWindowView();
+      }
+
+      function closeMultiWindowOverlay() {
+        if (!mwOverlay) return;
+        mwOverlay.classList.remove('active');
+      }
+
+      function pushMultiWindowView(viewObj) {
+        mwSearchQuery = '';
+        if (mwSearchInput) mwSearchInput.value = '';
+        mwWindowStack.push(viewObj);
+        openMultiWindowOverlay();
+      }
+
+      function popMultiWindowView() {
+        if (mwWindowStack.length > 1) {
+          mwSearchQuery = '';
+          if (mwSearchInput) mwSearchInput.value = '';
+          mwWindowStack.pop();
+          renderCurrentMultiWindowView();
+        } else {
+          closeMultiWindowOverlay();
+        }
+      }
+
+      function jumpToMultiWindowLevel(index) {
+        if (index >= 0 && index < mwWindowStack.length) {
+          mwSearchQuery = '';
+          if (mwSearchInput) mwSearchInput.value = '';
+          mwWindowStack = mwWindowStack.slice(0, index + 1);
+          renderCurrentMultiWindowView();
+        }
+      }
+
+      function renderMultiWindowState(htmlContent) {
+        if (!mwContent) return;
+        mwContent.innerHTML = htmlContent;
+      }
+
+      function renderCurrentMultiWindowView() {
+        if (mwWindowStack.length === 0) return;
+        const currentView = mwWindowStack[mwWindowStack.length - 1];
+
+        if (mwTitleText) {
+          mwTitleText.textContent = currentView.title || 'รายการซีรีส์';
+        }
+
+        if (mwBackBtn) {
+          mwBackBtn.onclick = () => popMultiWindowView();
+          mwBackBtn.innerHTML = mwWindowStack.length > 1 ? '<span>⬅️ ย้อนกลับ</span>' : '<span>⬅️ ปิดหน้าต่าง</span>';
+        }
+
+        if (mwBreadcrumbs) {
+          mwBreadcrumbs.innerHTML = '';
+          mwWindowStack.forEach((win, idx) => {
+            if (idx > 0) {
+              const sep = document.createElement('span');
+              sep.textContent = '›';
+              sep.style.opacity = '0.5';
+              mwBreadcrumbs.appendChild(sep);
+            }
+            const crumbBtn = document.createElement('button');
+            crumbBtn.type = 'button';
+            const isLast = idx === mwWindowStack.length - 1;
+            crumbBtn.className = 'mw-crumb' + (isLast ? ' current' : '');
+            crumbBtn.textContent = win.title || ('หน้าต่าง ' + (idx + 1));
+            if (!isLast) {
+              crumbBtn.addEventListener('click', () => jumpToMultiWindowLevel(idx));
+            }
+            mwBreadcrumbs.appendChild(crumbBtn);
+          });
+        }
+
+        if (mwReloadBtn) {
+          if (currentView.sourceUrl) {
+            mwReloadBtn.style.display = 'inline-flex';
+            mwReloadBtn.onclick = () => loadExternalUrlIntoWindow(currentView, true);
+          } else {
+            mwReloadBtn.style.display = 'none';
+          }
+        }
+
+        if (mwWiseplayBtn) {
+          if (currentView.sourceUrl) {
+            mwWiseplayBtn.style.display = 'inline-flex';
+            mwWiseplayBtn.onclick = () => launchWiseplayApp(currentView.sourceUrl);
+          } else {
+            mwWiseplayBtn.style.display = 'none';
+          }
+        }
+
+        if (currentView.loading) {
+          if (mwStatusInfo) mwStatusInfo.textContent = '⏳ กำลังดึงข้อมูลเพลย์ลิสต์ภายนอก...';
+          renderMultiWindowState(
+            '<div class="mw-state-box">' +
+              '<div class="mw-spinner"></div>' +
+              '<div style="font-weight:600; color:#f8fafc;">กำลังเปิดเพลย์ลิสต์ภายนอก (External Playlist)...</div>' +
+              '<div style="font-size:0.8rem;">' + (currentView.title || '') + '</div>' +
+            '</div>'
+          );
+          return;
+        }
+
+        if (currentView.error) {
+          if (mwStatusInfo) mwStatusInfo.textContent = '⚠️ ไม่สามารถดึงรายการย่อยบนหน้าเว็บได้โดยตรง';
+          mwContent.innerHTML = '';
+          const box = document.createElement('div');
+          box.className = 'mw-state-box';
+          box.innerHTML =
+            '<div style="font-size:2.2rem;">🎬</div>' +
+            '<div style="font-weight:700; color:#f8fafc; font-size:1rem;">ไม่พบโครงสร้างเพลย์ลิสต์ย่อย หรือเซิร์ฟเวอร์จำกัดสิทธิ์</div>' +
+            '<div style="font-size:0.84rem; max-width:520px;">คุณสามารถเลือก <b>"ลองเล่นเป็นวิดีโอสตรีมบนหน้าเว็บ"</b> หรือเปิดผ่านแอป <b>Wiseplay</b> ได้จากปุ่มด้านล่างครับ</div>';
+
+          if (currentView.sourceUrl) {
+            const btnWrap = document.createElement('div');
+            btnWrap.style.cssText = 'display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:8px;';
+
+            const tryWebBtn = document.createElement('button');
+            tryWebBtn.type = 'button';
+            tryWebBtn.className = 'mw-close-btn';
+            tryWebBtn.style.background = '#10b981';
+            tryWebBtn.textContent = '▶️ ลองเล่นสตรีมนี้บนเว็บโดยตรง';
+            tryWebBtn.addEventListener('click', () => {
+              startPlaybackFromAddonItem({
+                name: currentView.title || 'รายการ',
+                url: currentView.sourceUrl,
+                image: currentView.fallbackImage || ''
+              }, currentView, []);
+            });
+            btnWrap.appendChild(tryWebBtn);
+
+            const openBtn = document.createElement('button');
+            openBtn.type = 'button';
+            openBtn.className = 'mw-close-btn';
+            openBtn.style.background = '#3b82f6';
+            openBtn.textContent = '📲 เปิดในแอป Wiseplay';
+            openBtn.addEventListener('click', () => launchWiseplayApp(currentView.sourceUrl));
+            btnWrap.appendChild(openBtn);
+
+            box.appendChild(btnWrap);
+          }
+          mwContent.appendChild(box);
+          return;
+        }
+
+        const allItems = Array.isArray(currentView.items) ? currentView.items : [];
+        const filteredItems = allItems.filter(it => {
+          if (!mwSearchQuery) return true;
+          const q = mwSearchQuery.toLowerCase();
+          return String(it.name || '').toLowerCase().includes(q) || String(it.info || '').toLowerCase().includes(q);
+        });
+
+        const groupCount = filteredItems.filter(it => it.isGroup || it.isExternalPlaylist).length;
+        const epCount = filteredItems.length - groupCount;
+
+        if (mwStatusInfo) {
+          mwStatusInfo.textContent =
+            'แสดง ' + filteredItems.length + ' รายการ' +
+            (groupCount > 0 ? (' • ' + groupCount + ' แฟ้ม/เพลย์ลิสต์ย่อย') : '') +
+            (epCount > 0 ? (' • ' + epCount + ' ตอนรับชม') : '');
+        }
+
+        if (filteredItems.length === 0) {
+          renderMultiWindowState(
+            '<div class="mw-state-box">' +
+              '<div style="font-size:2rem;">🔍</div>' +
+              '<div>ไม่พบรายการหรือตอนที่ค้นหาในหน้าต่างนี้</div>' +
+            '</div>'
+          );
+          return;
+        }
+
+        const grid = document.createElement('div');
+        grid.className = 'mw-grid';
+
+        filteredItems.forEach((item, idx) => {
+          const isFolder = Boolean(item.isGroup || item.isExternalPlaylist);
+          const isPlayingThis = !isFolder && item.url && item.url === activePlayingStreamUrl;
+
+          const card = document.createElement('div');
+          card.className = 'mw-card' + (isPlayingThis ? ' active-playing' : '');
+          card.setAttribute('role', 'button');
+          card.setAttribute('tabindex', '0');
+
+          const poster = document.createElement('div');
+          poster.className = 'mw-card-poster';
+
+          const badge = document.createElement('span');
+          badge.className = 'mw-card-type-tag' + (isFolder ? '' : ' ep');
+          badge.textContent = isFolder ? (item.isExternalPlaylist ? '🌐 เพลย์ลิสต์' : '📁 หมวด/เรื่อง') : ('▶ ตอนที่ ' + (idx + 1));
+          poster.appendChild(badge);
+
+          if (item.image) {
+            const img = document.createElement('img');
+            img.src = item.image.trim();
+            img.alt = item.name || '';
+            img.loading = 'lazy';
+            img.addEventListener('error', () => {
+              img.remove();
+              const fallbackIcon = document.createElement('div');
+              fallbackIcon.className = 'mw-card-icon';
+              fallbackIcon.textContent = isFolder ? '🗂️' : '🎬';
+              poster.appendChild(fallbackIcon);
+            });
+            poster.appendChild(img);
+          } else {
+            const icon = document.createElement('div');
+            icon.className = 'mw-card-icon';
+            icon.textContent = isFolder ? '🗂️' : '🎬';
+            poster.appendChild(icon);
+          }
+
+          const titleEl = document.createElement('div');
+          titleEl.className = 'mw-card-title';
+          titleEl.textContent = item.name || ('รายการที่ ' + (idx + 1));
+
+          const subEl = document.createElement('div');
+          subEl.className = 'mw-card-sub';
+          if (item.isGroup && Array.isArray(item.children)) {
+            subEl.textContent = item.info || (item.children.length + ' รายการย่อย');
+          } else if (item.isExternalPlaylist) {
+            subEl.textContent = item.info || 'คลิกเพื่อเปิดหน้าต่างเพลย์ลิสต์ย่อย';
+          } else {
+            subEl.textContent = isPlayingThis ? '🟢 กำลังเล่นตอนนี้' : (item.info || 'คลิกเพื่อเริ่มเล่น');
+          }
+
+          card.appendChild(poster);
+          card.appendChild(titleEl);
+          card.appendChild(subEl);
+
+          card.addEventListener('click', () => handleMultiWindowItemClick(item, currentView, allItems));
+          grid.appendChild(card);
+        });
+
+        mwContent.innerHTML = '';
+        mwContent.appendChild(grid);
+      }
+
+      async function loadExternalUrlIntoWindow(viewObj, forceReload = false) {
+        if (!viewObj || !viewObj.sourceUrl) return;
+        viewObj.loading = true;
+        viewObj.error = false;
+        renderCurrentMultiWindowView();
+
+        try {
+          const nodes = await fetchHierarchicalPlaylistNodes(viewObj.sourceUrl, viewObj.fallbackImage || '', forceReload);
+          if (nodes && nodes.length > 0) {
+            // หากไฟล์ที่ดึงมาเป็นไฟล์ .m3u8 สตรีมวิดีโอโดยตรง ให้สั่งเล่นทันที
+            if (nodes.length === 1 && nodes[0].isDirectPlayable) {
+              viewObj.loading = false;
+              startPlaybackFromAddonItem({
+                name: viewObj.title || 'รายการ',
+                url: viewObj.sourceUrl,
+                image: viewObj.fallbackImage || ''
+              }, viewObj, []);
+              return;
+            }
+
+            viewObj.items = nodes;
+            viewObj.loading = false;
+            viewObj.error = false;
+
+            if (viewObj.parentChannel) {
+              const flat = flattenStationsFromNodes(nodes);
+              if (flat.length > 0) {
+                viewObj.parentChannel.stations = flat;
+                renderEpisodes(viewObj.parentChannel);
+              }
+            }
+            renderCurrentMultiWindowView();
+          } else {
+            viewObj.loading = false;
+            viewObj.error = true;
+            renderCurrentMultiWindowView();
+          }
+        } catch (err) {
+          viewObj.loading = false;
+          viewObj.error = true;
+          renderCurrentMultiWindowView();
+        }
+      }
+
+      function startPlaybackFromAddonItem(item, currentView, siblingItems) {
+        if (!item || !item.url) return;
+        const parentCh = (currentView && currentView.parentChannel) || lastMultiWindowChannel || {
+          id: 'series_addon',
+          name: (currentView && currentView.title) || 'ละคร/ซีรีส์',
+          category: 'ละคร/ซีรีส์'
+        };
+
+        const playableSiblings = (siblingItems || []).filter(it => !it.isGroup && !it.isExternalPlaylist && it.url);
+        if (playableSiblings.length > 0) {
+          parentCh.stations = playableSiblings;
+          const epIdx = playableSiblings.indexOf(item);
+          activeEpisodeIndex = epIdx >= 0 ? epIdx : 0;
+          renderEpisodes(parentCh);
+        }
+
+        activePlayingStreamUrl = item.url;
+        placeholderEl.style.display = 'none';
+        videoEl.classList.add('active');
+
+        const seriesTitle = (currentView && currentView.title) || parentCh.name || 'ละคร/ซีรีส์';
+        const epTitle = item.name || 'ตอนรับชม';
+        currentTitleEl.textContent = seriesTitle === epTitle ? epTitle : (seriesTitle + ' - ' + epTitle);
+        currentCatEl.textContent = 'หมวดหมู่: ' + (parentCh.category || 'ละคร/ซีรีส์') + (item.info ? ' (' + item.info + ')' : '');
+
+        if (reopenAddonBtn) reopenAddonBtn.style.display = 'inline-block';
+        if (episodeBarExpandBtn) episodeBarExpandBtn.style.display = 'inline-block';
+
+        showPlayerError('');
+        loadStreamUrl(item.url, item.subtitle, item);
+        closeMultiWindowOverlay();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function handleMultiWindowItemClick(item, currentView, siblingItems) {
+        if (!item) return;
+
+        // 1. กรณีเป็นโฟลเดอร์/กลุ่มย่อย (Multi-Window ระดับถัดไป)
+        if (item.isGroup && Array.isArray(item.children) && item.children.length > 0) {
+          pushMultiWindowView({
+            title: item.name || 'หมวดย่อย',
+            items: item.children,
+            sourceUrl: item.url || '',
+            fallbackImage: item.image || currentView.fallbackImage || '',
+            parentChannel: currentView.parentChannel
+          });
+          return;
+        }
+
+        // 2. กรณีเป็นลิงก์เพลย์ลิสต์ภายนอกซ้อนข้างใน (Nested External Playlist เช่น เรื่อง Final Table ที่เก็บลิงก์แยก)
+        if ((item.isExternalPlaylist || (!isDirectMediaStreamUrl(item.url) && isPlaylistUrl(item.url))) && item.url) {
+          const newView = {
+            title: item.name || 'เพลย์ลิสต์ย่อย',
+            items: [],
+            sourceUrl: item.url,
+            fallbackImage: item.image || currentView.fallbackImage || '',
+            parentChannel: currentView.parentChannel,
+            loading: true
+          };
+          pushMultiWindowView(newView);
+          loadExternalUrlIntoWindow(newView, false);
+          return;
+        }
+
+        // 3. กรณีเป็นตอนของซีรีส์ หรือช่องสตรีม ให้เริ่มเล่นในเครื่องเล่นหลักทันที
+        if (item.url) {
+          startPlaybackFromAddonItem(item, currentView, siblingItems);
+        }
+      }
+
+      // [FIX 3] เปิดช่องในหมวดละคร/ซีรีส์ ด้วยระบบ External Playlist Multi-Window Add-on
+      async function openChannelInMultiWindowAddon(channel) {
+        if (!channel) return;
+        activeChannelId = channel.id;
+        lastMultiWindowChannel = channel;
+        renderChannels();
+
+        if (reopenAddonBtn) reopenAddonBtn.style.display = 'inline-block';
+        if (episodeBarExpandBtn) episodeBarExpandBtn.style.display = 'inline-block';
+
+        mwWindowStack = [];
+
+        const rawSource = channel.rawObj || channel;
+        const preloadedNodes = parseHierarchicalNodesFromJson(rawSource, channel.logo, channel.referer || '');
+        const hasMultipleOrNested =
+          preloadedNodes.length > 1 ||
+          (preloadedNodes.length === 1 && (preloadedNodes[0].isGroup || preloadedNodes[0].isExternalPlaylist));
+
+        if (hasMultipleOrNested) {
+          pushMultiWindowView({
+            title: channel.name,
+            items: preloadedNodes,
+            sourceUrl: isPlaylistUrl(channel.url) ? channel.url : '',
+            fallbackImage: channel.logo,
+            parentChannel: channel
+          });
+          return;
+        }
+
+        // หากมี URL เดียว และเป็นลิงก์เพลย์ลิสต์ภายนอก หรือไม่ใช่ไฟล์วิดีโอโดยตรง ให้ลองโหลดแตกตอนย่อยก่อนเสมอ
+        const isDirectMedia = isDirectMediaStreamUrl(channel.url || '');
+        if (channel.url && (isExternalPlaylistItem(channel) || isPlaylistUrl(channel.url) || !isDirectMedia)) {
+          const rootView = {
+            title: channel.name,
+            items: [],
+            sourceUrl: channel.url,
+            fallbackImage: channel.logo,
+            parentChannel: channel,
+            loading: true
+          };
+          pushMultiWindowView(rootView);
+          await loadExternalUrlIntoWindow(rootView, false);
+          return;
+        }
+
+        const singleNode = {
+          name: channel.name,
+          info: 'คลิกเพื่อรับชมสตรีมสด / รายการนี้',
+          image: channel.logo,
+          url: channel.url,
+          referer: channel.referer || '',
+          subtitle: channel.subtitle,
+          player: channel.player,
+          wiseplay: channel.wiseplay
+        };
+        pushMultiWindowView({
+          title: channel.name,
+          items: [singleNode],
+          sourceUrl: '',
+          fallbackImage: channel.logo,
+          parentChannel: channel
+        });
+      }
+
+      if (mwCloseBtn) {
+        mwCloseBtn.addEventListener('click', closeMultiWindowOverlay);
+      }
+
+      if (mwOverlay) {
+        mwOverlay.addEventListener('click', function (e) {
+          if (e.target === mwOverlay) {
+            closeMultiWindowOverlay();
+          }
+        });
+      }
+
+      if (mwSearchInput) {
+        mwSearchInput.addEventListener('input', function (e) {
+          mwSearchQuery = e.target.value || '';
+          renderCurrentMultiWindowView();
+        });
+      }
+      // ==================== สิ้นสุดฟังก์ชัน External Playlist Multi-Window Add-on ====================
+
+      function showPlayerError(msg, externalUrl = '', autoOpenWiseplay = false) {
         if (msg) {
           errorMsgEl.textContent = msg;
           errorMsgEl.classList.add('visible');
@@ -1802,17 +2955,16 @@
         Array.from(videoEl.querySelectorAll('track')).forEach(t => t.remove());
         if (!subUrl) return;
         try {
-          const res = await fetch(subUrl);
-          if (!res.ok) throw new Error();
-          let text = await res.text();
-          if (!text.trim().startsWith('WEBVTT')) {
-            text = 'WEBVTT\n\n' + text.replace(/(\d{2}:\d{2}:\d{2}),(\d{3})/g, '$1.$2');
+          const text = await fetchTextWithFallback(subUrl);
+          let vttText = text;
+          if (!vttText.trim().startsWith('WEBVTT')) {
+            vttText = 'WEBVTT\n\n' + vttText.replace(/(\d{2}:\d{2}:\d{2}),(\d{3})/g, '$1.$2');
           }
           const track = document.createElement('track');
           track.kind = 'subtitles';
           track.label = 'ไทย';
           track.srclang = 'th';
-          activeSubtitleBlobUrl = URL.createObjectURL(new Blob([text], { type: 'text/vtt' }));
+          activeSubtitleBlobUrl = URL.createObjectURL(new Blob([vttText], { type: 'text/vtt' }));
           track.src = activeSubtitleBlobUrl;
           track.default = true;
           videoEl.appendChild(track);
@@ -1843,19 +2995,125 @@
         }
       }
 
+      // [FIX 4] ระบบเล่น HLS ที่ฉลาดขึ้น: รองรับการสลับ ReferrerPolicy, อัปเกรด HTTPS และสลับใช้ CORS Proxy อัตโนมัติเมื่อโหลดตรงไม่ผ่าน
+      function tryHlsOrNativeFallback(url, isExplicitHls = false, stationObj = null, attemptStage = 0) {
+        const cleanOrigUrl = String(url || '').trim().replace(/^wiseplay:\/\//i, '');
+        if (!cleanOrigUrl) return;
+
+        // กำหนด URL ตามลำดับการพยายาม (Attempt Stage)
+        // Stage 0: โหลดตรงด้วย referrerpolicy ปัจจุบัน
+        // Stage 1: สลับ referrerpolicy (no-referrer <-> origin) แล้วโหลดตรงอีกครั้ง (ช่วยแก้ปัญหาเซิร์ฟเวอร์บล็อก Referer หรือบังคับต้องมี Origin)
+        // Stage 2: หากเป็น http:// บนหน้าเว็บ https:// ให้ลองอัปเกรดเป็น https://
+        // Stage 3: ลองโหลดผ่าน CORS Proxy (corsproxy.io)
+        let targetStreamUrl = cleanOrigUrl;
+
+        if (attemptStage === 1) {
+          const currentPolicy = videoEl.getAttribute('referrerpolicy') || 'no-referrer';
+          videoEl.setAttribute('referrerpolicy', currentPolicy === 'no-referrer' ? 'origin' : 'no-referrer');
+        } else if (attemptStage === 2) {
+          if (window.location.protocol === 'https:' && /^http:\/\//i.test(cleanOrigUrl)) {
+            targetStreamUrl = cleanOrigUrl.replace(/^http:\/\//i, 'https://');
+          } else {
+            return tryHlsOrNativeFallback(cleanOrigUrl, isExplicitHls, stationObj, 3);
+          }
+        } else if (attemptStage === 3) {
+          targetStreamUrl = 'https://corsproxy.io/?' + encodeURomponent(cleanOrigUrl);
+        }
+
+        if (window.Hls && window.Hls.isSupported()) {
+          destroyActivePlayers();
+          let manifestLoaded = false;
+
+          hlsInstance = new window.Hls({
+            enableWorker: true,
+            lowLatencyMode: false,
+            xhrSetup: function (xhr) {
+              xhr.withCredentials = false;
+            }
+          });
+
+          hlsInstance.loadSource(targetStreamUrl);
+          hlsInstance.attachMedia(videoEl);
+
+          hlsInstance.on(window.Hls.Events.MANIFEST_PARSED, () => {
+            manifestLoaded = true;
+            showPlayerError('');
+            // แสดงปุ่มเปิดในแอปภายนอกสำรองไว้เผื่อผู้ใช้ต้องการสลับไปดูใน Wiseplay
+            currentExternalUrl = cleanOrigUrl;
+            if (externalOpenBtn) externalOpenBtn.style.display = 'inline-block';
+            videoEl.play().catch(() => {});
+          });
+
+          hlsInstance.on(window.Hls.Events.ERROR, (event, data) => {
+            if (data && data.fatal) {
+              if (data.type === window.Hls.ErrorTypes.MEDIA_ERROR) {
+                hlsInstance.recoverMediaError();
+              } else if (!manifestLoaded && attemptStage < 3) {
+                // ลองวิธีถัดไปโดยอัตโนมัติ
+                destroyActivePlayers();
+                tryHlsOrNativeFallback(cleanOrigUrl, isExplicitHls, stationObj, attemptStage + 1);
+              } else {
+                destroyActivePlayers();
+                videoEl.src = cleanOrigUrl;
+                videoEl.load();
+                videoEl.play().catch(() => {
+                  const hasRef = stationObj && stationObj.referer;
+                  const errNote = hasRef
+                    ? '⚠️ เซิร์ฟเวอร์ของเรื่องนี้ล็อกค่า Referer (' + stationObj.referer + ') กรุณากดปุ่มด้านขวาเพื่อเปิดดูในแอป Wiseplay'
+                    : '⚠️ ไม่สามารถโหลดสตรีมบนเบราว์เซอร์ได้โดยตรง คุณสามารถกดปุ่มด้านขวาเพื่อเปิดในแอป Wiseplay';
+                  showPlayerError(errNote, cleanOrigUrl, false);
+                });
+              }
+            }
+          });
+        } else if (videoEl.canPlayType('application/vnd.apple.mpegurl')) {
+          videoEl.src = targetStreamUrl;
+          videoEl.addEventListener('loadedmetadata', () => {
+            showPlayerError('');
+            videoEl.play().catch(() => {});
+          }, { once: true });
+        } else {
+          videoEl.src = cleanOrigUrl;
+          videoEl.load();
+          videoEl.play().catch(() => {
+            showPlayerError('📲 สตรีมนี้ต้องใช้แอปภายนอก กรุณากดปุ่มด้านขวาเพื่อเปิดในแอป Wiseplay', cleanOrigUrl, false);
+          });
+        }
+      }
+
+      // [FIX 5] ปรับปรุง loadStreamUrl ให้จัดการลิงก์ซีรีส์ทุกชนิดได้อย่างถูกต้อง
       function loadStreamUrl(streamUrl, subtitleUrl, stationOrChannelObj = null) {
         destroyActivePlayers();
-        const url = (streamUrl || '').trim();
-        if (!url) {
+        let url = (streamUrl || '').trim();
+        if (!url || url.startsWith('about:')) {
           showPlayerError('ไม่พบลิงก์สตรีมสำหรับรายการนี้');
           return;
         }
+
+        // รองรับกรณี URL มี |Referer=... ต่อท้ายมาในสตริง
+        let extractedInlineReferer = '';
+        if (url.includes('|')) {
+          const parts = url.split('|');
+          url = parts[0].trim();
+          const headerStr = parts.slice(1).join('|');
+          const rMatch = headerStr.match(/referer=([^&|]+)/i);
+          if (rMatch) extractedInlineReferer = decodeURIComponent(rMatch[1].trim());
+        }
+
+        // ลอก wiseplay:// ออกหากข้างในเป็น http/https เพื่อให้เล่นบนหน้าเว็บได้
+        if (/^wiseplay:\/\/https?:\/\//i.test(url)) {
+          url = url.replace(/^wiseplay:\/\//i, '');
+        }
+
+        activePlayingStreamUrl = url;
+
         if (isWiseplayRequiredItem(stationOrChannelObj || url)) {
           videoEl.pause();
           videoEl.removeAttribute('src');
           showPlayerError('📲 กำลังเปิดลิงก์ในแอป Wiseplay อัตโนมัติ (หรือกดปุ่มด้านขวาเพื่อเปิดอีกครั้ง)', url, true);
           return;
         }
+
         if (url.toLowerCase().includes('.mpd')) {
           showPlayerError('⚠️ ช่องนี้เข้ารหัส DRM (.mpd) กำลังเปิดในแอป Wiseplay / ภายนอกอัตโนมัติ', url, true);
           return;
@@ -1863,20 +3121,38 @@
 
         attachSubtitle(subtitleUrl);
 
-        const isHttpStreamOnHttpsPage = (window.location.protocol === 'https:' && /^http:\/\//i.test(url));
-        const isRawTs = isRawMpegTsStreamUrl(url);
-        const isHls = url.toLowerCase().includes('.m3u8');
+        // ตั้งค่า referrerpolicy เริ่มต้น: หากรายการระบุ referer มาให้ใช้ origin ก่อน, ถ้าไม่มีให้ใช้ no-referrer
+        const itemReferer = extractedInlineReferer || (stationOrChannelObj && typeof stationOrChannelObj === 'object' ? (stationOrChannelObj.referer || stationOrChannelObj.referrer || '') : '');
+        if (stationOrChannelObj && typeof stationOrChannelObj === 'object' && extractedInlineReferer && !stationOrChannelObj.referer) {
+          stationOrChannelObj.referer = extractedInlineReferer;
+        }
+        videoEl.setAttribute('referrerpolicy', itemReferer ? 'origin' : 'no-referrer');
 
-        // กรณีหน้าเว็บเปิดบน HTTPS แต่ลิงก์สตรีมเป็น HTTP ธรรมดา (เช่น http://49.0.64.96:8007/H-Channel)
-        // เบราว์เซอร์จะบล็อก XHR/fetch (Mixed Content) จึงส่งเข้าแอป Wiseplay ให้อัตโนมัติทันที พร้อมลองเล่นผ่านแท็ก video ควบคู่กัน
-        if (isHttpStreamOnHttpsPage) {
+        // แสดงปุ่มเปิดในแอปภายนอกไว้เสมอเผื่อผู้ใช้ต้องการกดเปิดใน Wiseplay เอง
+        currentExternalUrl = url;
+        if (externalOpenBtn) externalOpenBtn.style.display = 'inline-block';
+
+        const lowerUrl = url.toLowerCase();
+        const isRawTs = isRawMpegTsStreamUrl(url);
+        const isDirectVideoFile = /\.(mp4|mkv|webm|mov|ogg)($|\?|#)/i.test(lowerUrl);
+        const isHls = lowerUrl.includes('.m3u8') || lowerUrl.includes('m3u8') || lowerUrl.includes('hls') || lowerUrl.includes('master.txt') || lowerUrl.includes('chunklist');
+
+        if (isDirectVideoFile) {
           videoEl.src = url;
-          videoEl.play().catch(() => {});
-          showPlayerError('📲 ลิงก์สตรีม HTTP (' + (isRawTs ? 'MPEG-TS' : 'Direct Stream') + ') กำลังเปิดผ่านแอป Wiseplay อัตโนมัติ (หรือกดปุ่มด้านขวาเพื่อเปิดซ้ำ)', url, true);
+          videoEl.load();
+          videoEl.play().catch(() => {
+            // ลองสลับ referrerpolicy อีกครั้งสำหรับไฟล์ MP4
+            const curPol = videoEl.getAttribute('referrerpolicy');
+            videoEl.setAttribute('referrerpolicy', curPol === 'no-referrer' ? 'origin' : 'no-referrer');
+            videoEl.src = url;
+            videoEl.load();
+            videoEl.play().catch(() => {
+              showPlayerError('📲 ไม่สามารถเล่นไฟล์วิดีโอนี้บนเบราว์เซอร์ได้โดยตรง กรุณากดปุ่มด้านขวาเพื่อเปิดในแอป Wiseplay', url, false);
+            });
+          });
           return;
         }
 
-        // กรณีเป็นสตรีมสดแบบ HTTP MPEG-TS หรือ IP:Port (เช่น http://49.0.64.96:8007/H-Channel)
         if (isRawTs && window.mpegts && window.mpegts.isSupported()) {
           try {
             mpegtsPlayer = window.mpegts.createPlayer({
@@ -1894,32 +3170,7 @@
             mpegtsPlayer.play().catch(() => {});
             mpegtsPlayer.on(window.mpegts.Events.ERROR, () => {
               destroyActivePlayers();
-              // กรณีลิงก์ไม่มีนามสกุลไฟล์แต่เป็น HLS Stream ให้ลองสลับมาเล่นผ่าน Hls.js ก่อนส่งไปแอปภายนอก
-              if (!url.toLowerCase().endsWith('.ts') && window.Hls && window.Hls.isSupported()) {
-                try {
-                  hlsInstance = new window.Hls({ enableWorker: true, lowLatencyMode: true });
-                  hlsInstance.loadSource(url);
-                  hlsInstance.attachMedia(videoEl);
-                  hlsInstance.on(window.Hls.Events.MANIFEST_PARSED, () => {
-                    videoEl.play().catch(() => {});
-                  });
-                  hlsInstance.on(window.Hls.Events.ERROR, (ev, data) => {
-                    if (data && data.fatal) {
-                      destroyActivePlayers();
-                      videoEl.src = url;
-                      videoEl.play().catch(() => {});
-                      showPlayerError('📲 สตรีมสดนี้ต้องใช้แอปภายนอก กำลังเปิดในแอป Wiseplay อัตโนมัติ (หรือกดปุ่มด้านขวาเพื่อเปิดซ้ำ)', url, true);
-                    }
-                  });
-                  return;
-                } catch (e) {
-                  destroyActivePlayers();
-                }
-              }
-              // หากเซิร์ฟเวอร์ปลายทางบล็อก CORS บนเว็บ ให้ลองใช้ Native Video และสั่งเปิดแอป Wiseplay อัตโนมัติ
-              videoEl.src = url;
-              videoEl.play().catch(() => {});
-              showPlayerError('📲 สตรีมสดนี้ต้องใช้แอปภายนอก กำลังเปิดในแอป Wiseplay อัตโนมัติ (หรือกดปุ่มด้านขวาเพื่อเปิดซ้ำ)', url, true);
+              tryHlsOrNativeFallback(url, isHls, stationOrChannelObj, 0);
             });
             return;
           } catch (err) {
@@ -1927,31 +3178,7 @@
           }
         }
 
-        if ((isHls || (!url.toLowerCase().includes('.mp4') && !isRawTs)) && window.Hls && window.Hls.isSupported()) {
-          hlsInstance = new window.Hls({
-            enableWorker: true,
-            lowLatencyMode: true
-          });
-          hlsInstance.loadSource(url);
-          hlsInstance.attachMedia(videoEl);
-          hlsInstance.on(window.Hls.Events.MANIFEST_PARSED, () => {
-            videoEl.play().catch(() => {});
-          });
-          hlsInstance.on(window.Hls.Events.ERROR, (event, data) => {
-            if (data && data.fatal) {
-              if (data.type === window.Hls.ErrorTypes.MEDIA_ERROR) {
-                hlsInstance.recoverMediaError();
-              } else {
-                showPlayerError('⚠️ สตรีมนี้ต้องใช้แอปภายนอก กำลังเปิดในแอป Wiseplay อัตโนมัติ', url, true);
-              }
-            }
-          });
-        } else {
-          videoEl.src = url;
-          videoEl.play().catch(() => {
-            showPlayerError('📲 สตรีมสดนี้ต้องใช้แอปภายนอก กำลังเปิดในแอป Wiseplay อัตโนมัติ', url, true);
-          });
-        }
+        tryHlsOrNativeFallback(url, isHls, stationOrChannelObj, 0);
       }
 
       function renderEpisodes(channel) {
@@ -1992,6 +3219,13 @@
 
       async function playChannel(channel) {
         if (!channel) return;
+
+        // หากอยู่ในหมวดละคร/ซีรีส์ ให้เปิดผ่าน External Playlist Multi-Window Add-on
+        if (isSeriesMultiWindowChannel(channel)) {
+          openChannelInMultiWindowAddon(channel);
+          return;
+        }
+
         activeChannelId = channel.id;
         activeEpisodeIndex = 0;
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2049,9 +3283,11 @@
       }
 
       videoEl.addEventListener('error', () => {
-        if (activeChannelId) {
-          const currentUrl = videoEl.getAttribute('src') || '';
-          showPlayerError('⚠️ ไม่สามารถเล่นไฟล์สตรีมจากลิงก์นี้บนเว็บได้โดยตรง', currentUrl, !!currentUrl);
+        if (activeChannelId && !hlsInstance) {
+          const currentUrl = activePlayingStreamUrl || videoEl.getAttribute('src') || '';
+          if (currentUrl) {
+            showPlayerError('⚠️ ไม่สามารถเล่นไฟล์สตรีมจากลิงก์นี้บนเว็บได้โดยตรง กดปุ่มด้านขวาเพื่อเปิดในแอป Wiseplay', currentUrl, false);
+          }
         }
       });
 
@@ -2145,7 +3381,6 @@
             }
           }
         } catch (err) {
-          // หากดึง GitHub ไม่ได้ ให้ใช้ช่องพื้นฐานเริ่มต้นที่เตรียมไว้
           renderChannels();
         }
       }
@@ -2162,6 +3397,7 @@
     input:focus,
     a:focus,
     .channel-item:focus,
+    .mw-card:focus,
     .tab-btn:focus,
     .ep-btn:focus,
     .modal-close-btn:focus,
@@ -2174,7 +3410,8 @@
       z-index: 10;
     }
 
-    .channel-item:focus {
+    .channel-item:focus,
+    .mw-card:focus {
       background-color: #334155 !important;
       border-color: #38bdf8 !important;
     }
@@ -2257,6 +3494,11 @@
         return !!modal && modal.classList.contains('active');
       }
 
+      function isMultiWindowVisible() {
+        const mw = document.getElementById('mw-addon-overlay');
+        return !!mw && mw.classList.contains('active');
+      }
+
       function getVisibleFocusableElements() {
         const lockScreen = document.getElementById('auth-lock-screen');
         if (lockScreen && window.getComputedStyle(lockScreen).display !== 'none') {
@@ -2271,7 +3513,15 @@
           });
         }
 
-        const selectors = 'header button, .now-playing-bar button, .now-playing-bar a, .ep-btn, #search-input, .tab-btn, .channel-item';
+        if (isMultiWindowVisible()) {
+          const mw = document.getElementById('mw-addon-overlay');
+          return Array.from(mw.querySelectorAll('button, input, .mw-card')).filter(el => {
+            const style = window.getComputedStyle(el);
+            return style.display !== 'none' && style.visibility !== 'hidden' && !el.disabled && el.offsetParent !== null;
+          });
+        }
+
+        const selectors = 'header button, .now-playing-bar button, .now-playing-bar a, #episode-bar-expand-btn, .ep-btn, #search-input, .tab-btn, .channel-item';
         return Array.from(document.querySelectorAll(selectors)).filter(el => {
           const style = window.getComputedStyle(el);
           return style.display !== 'none' && style.visibility !== 'hidden' && el.offsetParent !== null;
@@ -2288,6 +3538,13 @@
         if (isBackKey && isDonateModalVisible()) {
           e.preventDefault();
           closeDonateModal();
+          return;
+        }
+
+        if (isBackKey && isMultiWindowVisible()) {
+          e.preventDefault();
+          const backBtn = document.getElementById('mw-back-btn');
+          if (backBtn) backBtn.click();
           return;
         }
 
@@ -2313,19 +3570,36 @@
           return;
         }
 
+        if (isOkKey && activeEl && activeEl.classList && activeEl.classList.contains('mw-card')) {
+          e.preventDefault();
+          activeEl.click();
+          setTimeout(() => {
+            if (isMultiWindowVisible()) {
+              const firstCard = document.querySelector('#mw-addon-overlay .mw-card');
+              if (firstCard) firstCard.focus();
+            }
+          }, 80);
+          return;
+        }
+
         if (isOkKey && activeEl && activeEl.classList && activeEl.classList.contains('channel-item')) {
           e.preventDefault();
-          if (activeEl.classList.contains('active')) {
+          if (activeEl.classList.contains('active') && !isMultiWindowVisible()) {
             toggleFullScreen();
             return;
           }
           activeEl.click();
           setTimeout(() => {
+            if (isMultiWindowVisible()) {
+              const firstMwCard = document.querySelector('#mw-addon-overlay .mw-card') || document.getElementById('mw-close-btn');
+              if (firstMwCard) firstMwCard.focus();
+              return;
+            }
             const newActiveChannel = document.querySelector('.channel-item.active');
             if (newActiveChannel) {
               newActiveChannel.focus();
             }
-          }, 60);
+          }, 80);
           return;
         }
 
@@ -2342,7 +3616,14 @@
           e.preventDefault();
           const lockOn = focusables.some(el => el.closest && el.closest('#auth-lock-screen'));
           const donateOn = isDonateModalVisible();
-          const firstTarget = lockOn ? focusables[0] : (donateOn ? focusables[0] : (document.querySelector('.channel-item.active') || document.querySelector('.channel-item') || focusables[0]));
+          const mwOn = isMultiWindowVisible();
+          const firstTarget = lockOn
+            ? focusables[0]
+            : (donateOn
+              ? focusables[0]
+              : (mwOn
+                ? (document.querySelector('#mw-addon-overlay .mw-card') || focusables[0])
+                : (document.querySelector('.channel-item.active') || document.querySelector('.channel-item') || focusables[0])));
           firstTarget.focus();
           firstTarget.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
           return;
