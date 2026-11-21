@@ -4,1050 +4,245 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <title>ดูด้วยกัน(เงียบๆ)</title>
-  <!-- โหลด hls.js พร้อมระบบสำรองอัตโนมัติ (Fallback CDN) กรณีเน็ตบางค่ายบล็อก jsdelivr -->
+  <!-- โหลด hls.js พร้อมระบบสำรองอัตโนมัติ (Fallback CDN) -->
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.15/dist/hls.min.js" onerror="var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.15/hls.min.js';document.head.appendChild(s);"></script>
   <!-- โหลด mpegts.js สำหรับเล่นสตรีมสดประเภท HTTP MPEG-TS -->
   <script src="https://cdn.jsdelivr.net/npm/mpegts.js@1.7.3/dist/mpegts.js" onerror="var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/mpegts.js/1.7.3/mpegts.min.js';document.head.appendChild(s);"></script>
   <style>
     :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-hover: #334155;
-      --border: #334155;
-      --ink: #f8fafc;
-      --muted: #94a3b8;
-      --brand: #3b82f6;
-      --brand-hover: #2563eb;
-      --brand-ink: #ffffff;
-      --accent: #06b6d4;
-      --danger: #ef4444;
-      --success: #10b981;
-      --radius: 12px;
-      --shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-      --space-1: 4px;
-      --space-2: 8px;
-      --space-3: 12px;
-      --space-4: 16px;
-      --space-6: 24px;
+      --bg: #0f172a; --surface: #1e293b; --surface-hover: #334155; --border: #334155;
+      --ink: #f8fafc; --muted: #94a3b8; --brand: #3b82f6; --brand-hover: #2563eb;
+      --brand-ink: #ffffff; --accent: #06b6d4; --danger: #ef4444; --success: #10b981;
+      --radius: 12px; --shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px;
       --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Thai", sans-serif;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
-      font-family: var(--font);
-      background-color: var(--bg);
-      color: var(--ink);
-      line-height: 1.5;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      user-select: none;
-      -webkit-user-select: none;
+      font-family: var(--font); background-color: var(--bg); color: var(--ink);
+      line-height: 1.5; min-height: 100vh; display: flex; flex-direction: column;
+      user-select: none; -webkit-user-select: none;
     }
-
-    input, code {
-      user-select: text;
-      -webkit-user-select: text;
-    }
-
+    input, code { user-select: text; -webkit-user-select: text; }
     header {
-      background-color: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: var(--space-3) var(--space-4);
-      position: sticky;
-      top: 0;
-      z-index: 20;
+      background-color: var(--surface); border-bottom: 1px solid var(--border);
+      padding: var(--space-3) var(--space-4); position: sticky; top: 0; z-index: 20;
     }
-
     .header-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-3);
-      flex-wrap: wrap;
+      max-width: 1120px; margin: 0 auto; display: flex; align-items: center;
+      justify-content: space-between; gap: var(--space-3); flex-wrap: wrap;
     }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: var(--space-2);
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
+    .brand { display: flex; align-items: center; gap: var(--space-2); font-size: 1.15rem; font-weight: 700; color: var(--ink); }
     .brand-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
+      width: 32px; height: 32px; border-radius: 8px;
       background: linear-gradient(135deg, var(--brand), var(--accent));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--brand-ink);
+      display: flex; align-items: center; justify-content: center; color: var(--brand-ink);
     }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: var(--space-2);
-      flex-wrap: wrap;
-    }
-
+    .header-actions { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
     .btn-donate {
-      background: linear-gradient(135deg, #ec4899, #f43f5e);
-      color: #ffffff;
-      border: none;
-      padding: 7px 14px;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      box-shadow: 0 2px 8px rgba(244, 63, 94, 0.35);
-      transition: all 0.15s ease;
-      white-space: nowrap;
+      background: linear-gradient(135deg, #ec4899, #f43f5e); color: #ffffff; border: none;
+      padding: 7px 14px; border-radius: 8px; font-size: 0.82rem; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      box-shadow: 0 2px 8px rgba(244, 63, 94, 0.35); transition: all 0.15s ease; white-space: nowrap;
     }
-
-    .btn-donate:hover {
-      background: linear-gradient(135deg, #db2777, #e11d48);
-      transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(244, 63, 94, 0.45);
-    }
-
-    .btn-donate:active {
-      transform: translateY(0);
-    }
-
+    .btn-donate:hover { background: linear-gradient(135deg, #db2777, #e11d48); transform: translateY(-1px); }
     .main-container {
-      max-width: 1120px;
-      width: 100%;
-      margin: 0 auto;
-      padding: var(--space-4);
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: var(--space-4);
-      flex: 1;
+      max-width: 1120px; width: 100%; margin: 0 auto; padding: var(--space-4);
+      display: grid; grid-template-columns: 1fr; gap: var(--space-4); flex: 1;
     }
-
-    @media (min-width: 900px) {
-      .main-container {
-        grid-template-columns: 1fr;
-        padding: var(--space-6);
-        gap: var(--space-6);
-        align-items: start;
+    .card { background-color: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+    .player-wrapper { position: relative; width: 100%; aspect-ratio: 16 / 9; background-color: #020617; display: flex; align-items: center; justify-content: center; }
+    video { width: 100%; height: 100%; display: none; background-color: #000; }
+    video.active { display: block; }
+    .player-placeholder { text-align: center; padding: var(--space-6); color: var(--muted); max-width: 360px; }
+    .player-placeholder svg { width: 48px; height: 48px; margin-bottom: var(--space-3); stroke: var(--muted); opacity: 0.7; }
+    .player-placeholder h2 { font-size: 1.05rem; color: var(--ink); margin-bottom: var(--space-1); }
+    .player-placeholder p { font-size: 0.875rem; }
+    .now-playing-bar { padding: var(--space-4); display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); border-top: 1px solid var(--border); flex-wrap: wrap; }
+    .now-playing-info { min-width: 0; flex: 1; }
+    .now-playing-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); font-weight: 600; }
+    .now-playing-title { font-size: 1.1rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .status-msg { font-size: 0.85rem; color: #fbbf24; margin-top: var(--space-1); display: none; }
+    .status-msg.visible { display: block; }
+    .section-header { padding: var(--space-4); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+    .section-title { font-size: 1rem; font-weight: 600; }
+    input[type="text"], input[type="url"], select {
+      width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background-color: var(--bg); color: var(--ink); font: inherit; font-size: 0.9rem;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--brand); }
+    .filter-bar { padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: var(--space-2); }
+    .channels-body {
+      display: grid;
+      grid-template-columns: 145px minmax(0, 1fr);
+      align-items: stretch;
+      min-height: 440px;
+    }
+    @media (min-width: 600px) {
+      .channels-body {
+        grid-template-columns: 175px minmax(0, 1fr);
       }
     }
-
-    .card {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      overflow: hidden;
-    }
-
-    .player-wrapper {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background-color: #020617;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    video {
-      width: 100%;
-      height: 100%;
-      display: none;
-      background-color: #000;
-    }
-
-    video.active { display: block; }
-
-    .player-placeholder {
-      text-align: center;
-      padding: var(--space-6);
-      color: var(--muted);
-      max-width: 360px;
-    }
-
-    .player-placeholder svg {
-      width: 48px;
-      height: 48px;
-      margin-bottom: var(--space-3);
-      stroke: var(--muted);
-      opacity: 0.7;
-    }
-
-    .player-placeholder h2 {
-      font-size: 1.05rem;
-      color: var(--ink);
-      margin-bottom: var(--space-1);
-    }
-
-    .player-placeholder p { font-size: 0.875rem; }
-
-    .now-playing-bar {
-      padding: var(--space-4);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-3);
-      border-top: 1px solid var(--border);
-      flex-wrap: wrap;
-    }
-
-    .now-playing-info { min-width: 0; flex: 1; }
-
-    .now-playing-label {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    .now-playing-title {
-      font-size: 1.1rem;
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .status-msg {
-      font-size: 0.85rem;
-      color: #fbbf24;
-      margin-top: var(--space-1);
-      display: none;
-    }
-
-    .status-msg.visible { display: block; }
-
-    .section-header {
-      padding: var(--space-4);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-2);
-    }
-
-    .section-title { font-size: 1rem; font-weight: 600; }
-
-    input[type="text"], input[type="url"], select {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background-color: var(--bg);
-      color: var(--ink);
-      font: inherit;
-      font-size: 0.9rem;
-      transition: border-color 0.15s ease;
-    }
-
-    input:focus, select:focus {
-      outline: none;
-      border-color: var(--brand);
-    }
-
-    .filter-bar {
-      padding: var(--space-3) var(--space-4);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-2);
-    }
-
     .category-tabs {
       display: flex;
-      gap: var(--space-2);
-      overflow-x: auto;
-      padding-bottom: 2px;
-    }
-
-    .tab-btn {
-      background: var(--bg);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 500;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.15s ease;
-    }
-
-    .tab-btn:hover { color: var(--ink); border-color: var(--muted); }
-
-    .tab-btn.active {
-      background: var(--brand);
-      color: var(--brand-ink);
-      border-color: var(--brand);
-    }
-
-    .channel-list {
-      max-height: 520px;
+      flex-direction: column;
+      gap: 8px;
+      padding: var(--space-3);
+      background-color: #0b1324;
+      border-right: 1px solid var(--border);
+      max-height: 560px;
       overflow-y: auto;
       overflow-x: hidden;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--space-2);
-      padding: var(--space-3);
     }
-
-    @media (min-width: 600px) {
-      .channel-list {
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-        padding: var(--space-4);
-      }
-    }
-
-    @media (min-width: 960px) {
-      .channel-list {
-        grid-template-columns: repeat(9, minmax(0, 1fr));
-        padding: var(--space-4);
-      }
-    }
-
-    .channel-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: var(--space-2);
-      padding: var(--space-3);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background-color: var(--bg);
-      cursor: pointer;
-      transition: all 0.15s ease;
-      min-width: 0;
-      position: relative;
-    }
-
-    .channel-item:hover {
-      background-color: var(--surface-hover);
-      transform: translateY(-2px);
-    }
-
-    .channel-item.active {
-      background-color: rgba(59, 130, 246, 0.15);
-      border: 2px solid var(--brand);
-    }
-
-    .channel-meta { width: 100%; min-width: 0; }
-
-    .channel-logo {
-      width: 56px;
-      height: 56px;
-      border-radius: 8px;
-      object-fit: contain;
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      padding: 4px;
-      flex-shrink: 0;
-    }
-
-    .channel-name {
-      font-weight: 600;
-      font-size: 0.85rem;
-      color: var(--ink);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .channel-cat {
-      font-size: 0.75rem;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .addon-badge {
-      display: none !important;
-    }
-
-    .empty-state {
-      grid-column: 1 / -1;
-      padding: var(--space-6) var(--space-4);
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.9rem;
+    .tab-btn {
       width: 100%;
-    }
-
-    .episode-bar {
-      display: none;
-      padding: var(--space-3) var(--space-4);
-      border-top: 1px solid var(--border);
-      background-color: #0b1120;
-      flex-direction: column;
-      gap: var(--space-2);
-    }
-
-    .episode-bar.visible { display: flex; }
-
-    .episode-bar-header {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--accent);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .episode-list {
-      display: flex;
-      gap: var(--space-2);
-      overflow-x: auto;
-      padding-bottom: 4px;
-      flex-wrap: wrap;
-      max-height: 220px;
-      overflow-y: auto;
-    }
-
-    .ep-btn {
       background: var(--surface);
       color: var(--ink);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      text-align: left;
-    }
-
-    .ep-btn:hover {
-      background: var(--surface-hover);
-      border-color: var(--brand);
-    }
-
-    .ep-btn.active {
-      background: var(--brand);
-      color: var(--brand-ink);
-      border-color: var(--brand);
-    }
-
-    .ep-btn-sub {
-      display: block;
-      font-size: 0.68rem;
-      opacity: 0.8;
-    }
-
-    .left-col {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-4);
-    }
-
-    /* ==================== สไตล์หน้าต่างโมดอล QR Code โดเนท ==================== */
-    .modal-backdrop {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(15, 23, 42, 0.85);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      z-index: 99999;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.2s ease, visibility 0.2s ease;
-    }
-
-    .modal-backdrop.active {
-      opacity: 1;
-      visibility: visible;
-    }
-
-    .modal-card {
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 20px;
-      width: 100%;
-      max-width: 460px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transform: scale(0.92);
-      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .modal-backdrop.active .modal-card {
-      transform: scale(1);
-    }
-
-    .modal-header {
-      padding: 16px 20px;
-      border-bottom: 1px solid #334155;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: #1e293b;
-    }
-
-    .modal-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      color: #f8fafc;
-    }
-
-    .modal-close-btn {
-      background: transparent;
-      border: none;
-      color: #94a3b8;
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      font-size: 1.25rem;
-      line-height: 1;
-      transition: all 0.15s ease;
-    }
-
-    .modal-close-btn:hover {
-      background: #334155;
-      color: #ffffff;
-    }
-
-    .modal-body {
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-    }
-
-    .modal-desc {
-      font-size: 0.875rem;
-      color: #94a3b8;
-      margin-bottom: 16px;
-      line-height: 1.5;
-    }
-
-    .qr-card {
-      background: #ffffff;
-      border-radius: 16px;
-      padding: 16px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      width: 100%;
-      max-width: 360px;
-      border: 3px solid #1e3a8a;
-    }
-
-    .promptpay-header {
-      width: 100%;
-      background: #002d62;
-      border-radius: 8px 8px 4px 4px;
-      padding: 6px 12px;
-      margin-bottom: 12px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      color: #ffffff;
-    }
-
-    .promptpay-badge-title {
-      font-size: 0.75rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #ffffff;
-    }
-
-    .promptpay-badge-sub {
-      font-size: 0.65rem;
-      color: #93c5fd;
-      font-weight: 500;
-    }
-
-    .qr-frame {
-      width: 300px;
-      max-width: 100%;
-      aspect-ratio: 1 / 1;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #ffffff;
-      border-radius: 8px;
-      overflow: hidden;
-    }
-
-    .qr-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
-
-    .qr-frame svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .qr-footer-hint {
-      margin-top: 10px;
-      font-size: 0.78rem;
-      color: #334155;
-      font-weight: 600;
-    }
-
-    .modal-note {
-      font-size: 0.75rem;
-      color: #64748b;
-      margin-top: 14px;
-      line-height: 1.4;
-    }
-
-    .modal-footer {
-      padding: 14px 20px;
-      border-top: 1px solid #334155;
-      display: flex;
-      gap: 10px;
-      background: #1e293b;
-    }
-
-    .btn-modal-dismiss {
-      flex: 1;
-      padding: 10px;
-      background: #334155;
-      color: #f8fafc;
-      border: 1px solid #475569;
+      border: 1.5px solid var(--border);
+      padding: 11px 12px;
       border-radius: 10px;
       font-size: 0.9rem;
       font-weight: 600;
+      text-align: left;
       cursor: pointer;
-      transition: background 0.15s ease;
-    }
-
-    .btn-modal-dismiss:hover {
-      background: #475569;
-    }
-
-    /* ==================== External Playlist Multi-Window Add-on Styles ==================== */
-    .mw-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.88);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      z-index: 99990;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 12px;
-    }
-
-    .mw-overlay.active {
-      display: flex;
-    }
-
-    .mw-window {
-      background: #0f172a;
-      border: 1px solid #334155;
-      border-radius: 16px;
-      width: 100%;
-      max-width: 1180px;
-      max-height: 92vh;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
-      overflow: hidden;
-      animation: mwPopIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    @keyframes mwPopIn {
-      from { opacity: 0; transform: scale(0.95) translateY(8px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
-    }
-
-    .mw-topbar {
-      background: linear-gradient(90deg, #1e293b 0%, #0f172a 100%);
-      border-bottom: 1px solid #334155;
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .mw-topbar-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-      flex: 1;
-    }
-
-    .mw-nav-btn {
-      background: #334155;
-      color: #f8fafc;
-      border: 1px solid #475569;
-      padding: 7px 12px;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      white-space: nowrap;
-      transition: all 0.15s ease;
-    }
-
-    .mw-nav-btn:hover:not(:disabled) {
-      background: #3b82f6;
-      border-color: #3b82f6;
-      color: #fff;
-    }
-
-    .mw-nav-btn:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
-
-    .mw-title-box {
-      min-width: 0;
-      flex: 1;
-    }
-
-    .mw-window-title {
-      font-size: 1rem;
-      font-weight: 700;
-      color: #f8fafc;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .mw-window-badge {
-      background: linear-gradient(135deg, #8b5cf6, #06b6d4);
-      color: #fff;
-      font-size: 0.68rem;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      flex-shrink: 0;
-    }
-
-    .mw-breadcrumbs {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 0.76rem;
-      color: #94a3b8;
-      overflow-x: auto;
-      white-space: nowrap;
-      margin-top: 2px;
-    }
-
-    .mw-crumb {
-      background: transparent;
-      border: none;
-      color: #38bdf8;
-      cursor: pointer;
-      font-size: 0.76rem;
-      padding: 2px 4px;
-      border-radius: 4px;
-      font-family: inherit;
-    }
-
-    .mw-crumb:hover {
-      background: rgba(56, 189, 248, 0.15);
-      text-decoration: underline;
-    }
-
-    .mw-crumb.current {
-      color: #cbd5e1;
-      font-weight: 600;
-      cursor: default;
-      text-decoration: none;
-    }
-
-    .mw-topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .mw-search-wrap {
-      position: relative;
-      width: 220px;
-    }
-
-    @media (max-width: 640px) {
-      .mw-search-wrap {
-        width: 100%;
-        order: 3;
-      }
-    }
-
-    .mw-search-input {
-      width: 100%;
-      padding: 7px 12px;
-      border-radius: 8px;
-      border: 1px solid #334155;
-      background: #0f172a;
-      color: #f8fafc;
-      font-size: 0.82rem;
-    }
-
-    .mw-close-btn {
-      background: #ef4444;
-      color: #ffffff;
-      border: none;
-      padding: 7px 14px;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      white-space: nowrap;
-      transition: background 0.15s ease;
-    }
-
-    .mw-close-btn:hover {
-      background: #dc2626;
-    }
-
-    .mw-toolbar {
-      background: #131c31;
-      border-bottom: 1px solid #1e293b;
-      padding: 8px 16px;
+      transition: all 0.15s ease;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      font-size: 0.8rem;
-      color: #94a3b8;
     }
-
-    .mw-toolbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+    .tab-btn::after {
+      content: "›";
+      font-size: 1.1rem;
+      opacity: 0.45;
+      margin-left: 6px;
     }
-
-    .mw-action-btn {
-      background: #1e293b;
-      color: #e2e8f0;
-      border: 1px solid #334155;
-      padding: 5px 10px;
-      border-radius: 6px;
-      font-size: 0.76rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      transition: all 0.15s ease;
-    }
-
-    .mw-action-btn:hover {
-      background: #334155;
-      border-color: #38bdf8;
+    .tab-btn:hover {
+      background: var(--surface-hover);
       color: #ffffff;
+      border-color: var(--accent);
+      transform: translateX(2px);
     }
-
-    .mw-content {
-      padding: 16px;
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--brand), var(--accent));
+      color: var(--brand-ink);
+      border-color: #ffffff;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+    }
+    .tab-btn.active::after {
+      opacity: 1;
+    }
+    .channel-list {
+      max-height: 560px;
       overflow-y: auto;
-      flex: 1;
-      min-height: 300px;
-      max-height: calc(92vh - 130px);
-    }
-
-    .mw-grid {
+      overflow-x: hidden;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+      gap: var(--space-3);
+      padding: var(--space-3);
+      align-content: start;
     }
-
-    @media (min-width: 560px) {
-      .mw-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+    @media (min-width: 600px) {
+      .channel-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-4);
+        padding: var(--space-4);
       }
     }
-
-    @media (min-width: 768px) {
-      .mw-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
+    .channel-item {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; gap: var(--space-3); padding: var(--space-4) var(--space-3); border: 1.5px solid var(--border);
+      border-radius: var(--radius); background-color: var(--bg); cursor: pointer; transition: all 0.15s ease; min-width: 0; position: relative;
     }
-
-    @media (min-width: 1024px) {
-      .mw-grid {
-        grid-template-columns: repeat(6, minmax(0, 1fr));
-      }
+    .channel-item:hover { background-color: var(--surface-hover); transform: translateY(-2px); border-color: var(--muted); }
+    .channel-item.active { background-color: rgba(59, 130, 246, 0.15); border: 2px solid var(--brand); }
+    .channel-meta { width: 100%; min-width: 0; }
+    .channel-logo { width: 88px; height: 88px; border-radius: 12px; object-fit: contain; background-color: var(--surface); border: 1px solid var(--border); padding: 6px; flex-shrink: 0; }
+    @media (min-width: 600px) {
+      .channel-logo { width: 104px; height: 104px; }
     }
+    .channel-name { font-weight: 700; font-size: 0.95rem; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .channel-cat { font-size: 0.8rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+    .empty-state { grid-column: 1 / -1; padding: var(--space-6) var(--space-4); text-align: center; color: var(--muted); font-size: 0.9rem; width: 100%; }
+    .episode-bar { display: none; padding: var(--space-3) var(--space-4); border-top: 1px solid var(--border); background-color: #0b1120; flex-direction: column; gap: var(--space-2); }
+    .episode-bar.visible { display: flex; }
+    .episode-bar-header { font-size: 0.8rem; font-weight: 600; color: var(--accent); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .episode-list { display: flex; gap: var(--space-2); overflow-x: auto; padding-bottom: 4px; flex-wrap: wrap; max-height: 220px; overflow-y: auto; }
+    .ep-btn { background: var(--surface); color: var(--ink); border: 1px solid var(--border); padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 500; cursor: pointer; transition: all 0.15s ease; text-align: left; }
+    .ep-btn:hover { background: var(--surface-hover); border-color: var(--brand); }
+    .ep-btn.active { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+    .ep-btn-sub { display: block; font-size: 0.68rem; opacity: 0.8; }
+    .left-col { display: flex; flex-direction: column; gap: var(--space-4); }
 
-    .mw-card {
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 12px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 8px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      position: relative;
-      min-width: 0;
+    /* โมดอล QR โดเนท */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(6px);
+      z-index: 99999; display: flex; align-items: center; justify-content: center; padding: 16px;
+      opacity: 0; visibility: hidden; transition: opacity 0.2s ease, visibility 0.2s ease;
     }
+    .modal-backdrop.active { opacity: 1; visibility: visible; }
+    .modal-card { background: #1e293b; border: 1px solid #334155; border-radius: 20px; width: 100%; max-width: 460px; box-shadow: 0 20px 40px rgba(0,0,0,0.6); overflow: hidden; display: flex; flex-direction: column; }
+    .modal-header { padding: 16px 20px; border-bottom: 1px solid #334155; display: flex; align-items: center; justify-content: space-between; }
+    .modal-title { font-size: 1.05rem; font-weight: 700; display: flex; align-items: center; gap: 8px; color: #f8fafc; }
+    .modal-close-btn { background: transparent; border: none; color: #94a3b8; width: 32px; height: 32px; border-radius: 8px; cursor: pointer; font-size: 1.25rem; }
+    .modal-body { padding: 20px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .modal-desc { font-size: 0.875rem; color: #94a3b8; margin-bottom: 16px; }
+    .qr-card { background: #ffffff; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 360px; border: 3px solid #1e3a8a; }
+    .promptpay-header { width: 100%; background: #002d62; border-radius: 8px; padding: 6px 12px; margin-bottom: 12px; display: flex; flex-direction: column; align-items: center; color: #ffffff; }
+    .promptpay-badge-title { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+    .promptpay-badge-sub { font-size: 0.65rem; color: #93c5fd; }
+    .qr-frame { width: 280px; max-width: 100%; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; background: #fff; border-radius: 8px; overflow: hidden; }
+    .qr-frame img, .qr-frame svg { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .qr-footer-hint { margin-top: 10px; font-size: 0.78rem; color: #334155; font-weight: 600; }
+    .modal-footer { padding: 14px 20px; border-top: 1px solid #334155; display: flex; }
+    .btn-modal-dismiss { flex: 1; padding: 10px; background: #334155; color: #f8fafc; border: 1px solid #475569; border-radius: 10px; font-size: 0.9rem; font-weight: 600; cursor: pointer; }
 
-    .mw-card:hover {
-      background: #334155;
-      border-color: #38bdf8;
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
-    }
-
-    .mw-card.active-playing {
-      border: 2px solid #10b981;
-      background: rgba(16, 185, 129, 0.12);
-    }
-
-    .mw-card-poster {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      border-radius: 8px;
-      object-fit: cover;
-      background: #0f172a;
-      border: 1px solid #334155;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .mw-card-poster img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      background: #0b1120;
-    }
-
-    .mw-card-icon {
-      font-size: 1.8rem;
-      line-height: 1;
-    }
-
-    .mw-card-type-tag {
-      position: absolute;
-      top: 6px;
-      left: 6px;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      color: #38bdf8;
-      font-size: 0.65rem;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 6px;
-    }
-
-    .mw-card-type-tag.ep {
-      color: #34d399;
-    }
-
-    .mw-card-title {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: #f8fafc;
-      width: 100%;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      line-height: 1.35;
-    }
-
-    .mw-card-sub {
-      font-size: 0.72rem;
-      color: #94a3b8;
-      width: 100%;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .mw-state-box {
-      padding: 48px 20px;
-      text-align: center;
-      color: #94a3b8;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .mw-spinner {
-      width: 40px;
-      height: 40px;
-      border: 3px solid #334155;
-      border-top-color: #38bdf8;
-      border-radius: 50%;
-      animation: mwSpin 0.8s linear infinite;
-    }
-
-    @keyframes mwSpin {
-      to { transform: rotate(360deg); }
-    }
+    /* Multi-Window Add-on Styles */
+    .mw-overlay { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.88); backdrop-filter: blur(8px); z-index: 99990; display: none; align-items: center; justify-content: center; padding: 12px; }
+    .mw-overlay.active { display: flex; }
+    .mw-window { background: #0f172a; border: 1px solid #334155; border-radius: 16px; width: 100%; max-width: 1180px; max-height: 92vh; display: flex; flex-direction: column; box-shadow: 0 25px 60px rgba(0,0,0,0.75); overflow: hidden; }
+    .mw-topbar { background: linear-gradient(90deg, #1e293b 0%, #0f172a 100%); border-bottom: 1px solid #334155; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .mw-topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+    .mw-nav-btn { background: #334155; color: #f8fafc; border: 1px solid #475569; padding: 7px 12px; border-radius: 8px; font-size: 0.82rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .mw-nav-btn:hover:not(:disabled) { background: #3b82f6; border-color: #3b82f6; color: #fff; }
+    .mw-title-box { min-width: 0; flex: 1; }
+    .mw-window-title { font-size: 1rem; font-weight: 700; color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; gap: 8px; }
+    .mw-window-badge { background: linear-gradient(135deg, #8b5cf6, #06b6d4); color: #fff; font-size: 0.68rem; padding: 2px 8px; border-radius: 999px; font-weight: 700; flex-shrink: 0; }
+    .mw-breadcrumbs { display: flex; align-items: center; gap: 4px; font-size: 0.76rem; color: #94a3b8; overflow-x: auto; white-space: nowrap; margin-top: 2px; }
+    .mw-crumb { background: transparent; border: none; color: #38bdf8; cursor: pointer; font-size: 0.76rem; padding: 2px 4px; border-radius: 4px; }
+    .mw-crumb.current { color: #cbd5e1; font-weight: 600; cursor: default; }
+    .mw-topbar-right { display: flex; align-items: center; gap: 8px; }
+    .mw-search-wrap { position: relative; width: 220px; }
+    .mw-search-input { width: 100%; padding: 7px 12px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: #f8fafc; font-size: 0.82rem; }
+    .mw-close-btn { background: #ef4444; color: #ffffff; border: none; padding: 7px 14px; border-radius: 8px; font-size: 0.82rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .mw-toolbar { background: #131c31; border-bottom: 1px solid #1e293b; padding: 8px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 0.8rem; color: #94a3b8; }
+    .mw-action-btn { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; padding: 5px 10px; border-radius: 6px; font-size: 0.76rem; font-weight: 600; cursor: pointer; }
+    .mw-content { padding: 16px; overflow-y: auto; flex: 1; min-height: 300px; max-height: calc(92vh - 130px); }
+    .mw-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    @media (min-width: 560px) { .mw-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (min-width: 768px) { .mw-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    @media (min-width: 1024px) { .mw-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+    .mw-card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; cursor: pointer; transition: all 0.15s ease; position: relative; min-width: 0; }
+    .mw-card:hover { background: #334155; border-color: #38bdf8; transform: translateY(-2px); }
+    .mw-card.active-playing { border: 2px solid #10b981; background: rgba(16, 185, 129, 0.12); }
+    .mw-card-poster { width: 100%; aspect-ratio: 16 / 10; border-radius: 8px; background: #0f172a; border: 1px solid #334155; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; }
+    .mw-card-poster img { width: 100%; height: 100%; object-fit: contain; background: #0b1120; }
+    .mw-card-icon { font-size: 1.8rem; }
+    .mw-card-type-tag { position: absolute; top: 6px; left: 6px; background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(255,255,255,0.15); color: #38bdf8; font-size: 0.65rem; font-weight: 700; padding: 2px 6px; border-radius: 6px; }
+    .mw-card-type-tag.ep { color: #34d399; }
+    .mw-card-title { font-size: 0.85rem; font-weight: 600; color: #f8fafc; width: 100%; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.35; }
+    .mw-card-sub { font-size: 0.72rem; color: #94a3b8; width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mw-state-box { padding: 48px 20px; text-align: center; color: #94a3b8; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .mw-spinner { width: 40px; height: 40px; border: 3px solid #334155; border-top-color: #38bdf8; border-radius: 50%; animation: mwSpin 0.8s linear infinite; }
+    @keyframes mwSpin { to { transform: rotate(360deg); } }
   </style>
 </head>
 <body>
-
-  <!-- ==================== ระบบล็อกสิทธิ์การใช้งานผ่าน GitHub (keys.json) ==================== -->
+  <!-- ==================== ระบบล็อกสิทธิ์การใช้งานผ่าน Cloudflare Worker (keys.json) ==================== -->
   <div id="auth-lock-screen" style="position:fixed; top:0; left:0; width:100%; height:100%; background:#0f172a; color:#f8fafc; z-index:999999; display:flex; flex-direction:column; justify-content:center; align-items:center; font-family:var(--font, sans-serif); padding:20px; box-sizing:border-box;">
     <div style="background:#1e293b; border:1px solid #334155; padding:32px 24px; border-radius:16px; width:100%; max-width:380px; text-align:center; box-shadow:0 10px 30px rgba(0,0,0,0.6);">
       <div style="width:52px; height:52px; border-radius:12px; background:linear-gradient(135deg, #3b82f6, #06b6d4); display:flex; align-items:center; justify-content:center; margin:0 auto 16px; color:#fff;">
@@ -1058,13 +253,9 @@
       </div>
       <h2 style="margin:0 0 6px; font-size:1.25rem; font-weight:700;">ดูด้วยกัน(เงียบๆ)</h2>
       <p style="font-size:0.875rem; color:#94a3b8; margin-bottom:20px;">กรุณากรอกรหัสผู้ใช้งานเพื่อเข้าชมรายการ</p>
-
       <input type="text" id="license-input" placeholder="กรอกรหัส เช่น VIP001" style="width:100%; padding:12px 14px; margin-bottom:12px; border-radius:10px; border:1px solid #334155; background:#0f172a; color:#f8fafc; font-size:1rem; text-align:center; outline:none;" autocomplete="off" enterkeyhint="go">
-
-      <button type="button" onclick="verifyAccess()" id="verify-btn" style="width:100%; padding:12px; background:#3b82f6; color:#ffffff; border:none; border-radius:10px; font-size:1rem; font-weight:600; cursor:pointer; transition:background 0.15s ease;">เข้าสู่ระบบ</button>
-
+      <button type="button" onclick="verifyAccess()" id="verify-btn" style="width:100%; padding:12px; background:#3b82f6; color:#ffffff; border:none; border-radius:10px; font-size:1rem; font-weight:600; cursor:pointer;">เข้าสู่ระบบ</button>
       <p id="auth-msg" style="color:#ef4444; font-size:0.85rem; margin-top:14px; min-height:20px;"></p>
-
       <div style="margin-top:18px; padding-top:14px; border-top:1px solid #334155; font-size:0.75rem; color:#64748b; display:flex; flex-direction:column; gap:6px;">
         <div>รหัสประจำเครื่องของคุณ (สำหรับแจ้งแอดมิน):</div>
         <div style="display:flex; align-items:center; justify-content:center; gap:8px;">
@@ -1076,34 +267,22 @@
   </div>
 
   <script>
-    // URL สำหรับดึง keys.json จาก GitHub ที่ผู้ใช้ระบุ
-    const GITHUB_KEYS_URL = "https://raw.githubusercontent.com/AusawinNuang/Pic/refs/heads/main/keys.json";
+    const APP_SECRET_KEY = "DooDuaiKan_Secret_2026_!@#";
+    const GITHUB_KEYS_URL = "https://dooduaikan-api.kruttha.workers.dev/keys.json";
 
-    // ป้องกันการกดค้างแล้วเมนูคลิกขวาของ WebView เด้งขึ้นมาบังหน้าจอทีวี
     document.addEventListener("contextmenu", function (e) {
-      if (e.target && e.target.tagName !== "INPUT") {
-        e.preventDefault();
-      }
+      if (e.target && e.target.tagName !== "INPUT") e.preventDefault();
     });
 
-    // ==================== ระบบสร้างและจำรหัสประจำเครื่องแบบคงที่ ====================
     function generateStableDeviceFingerprint() {
       try {
         if (window.Android && typeof window.Android.getDeviceId === "function") {
           const nativeId = String(window.Android.getDeviceId() || "").trim();
           if (nativeId) return nativeId.startsWith("DEV-") ? nativeId : ("DEV-" + nativeId.toUpperCase());
         }
-
         const nav = window.navigator || {};
         const scr = window.screen || {};
-
-        let uaModel = (nav.userAgent || "")
-          .replace(/Chrome\/[\d.]+/g, "")
-          .replace(/Version\/[\d.]+/g, "")
-          .replace(/Safari\/[\d.]+/g, "")
-          .replace(/AppleWebKit\/[\d.]+/g, "")
-          .replace(/wv\)/g, ")");
-
+        let uaModel = (nav.userAgent || "").replace(/Chrome\/[\d.]+|Version\/[\d.]+|Safari\/[\d.]+|AppleWebKit\/[\d.]+/g, "").replace(/wv\)/g, ")");
         let gpuInfo = "";
         try {
           const canvas = document.createElement("canvas");
@@ -1115,24 +294,15 @@
               : (gl.getParameter(gl.VENDOR) + "|" + gl.getParameter(gl.RENDERER));
           }
         } catch (e) {}
-
         const rawComponents = [
-          nav.platform || "",
-          uaModel,
-          gpuInfo,
-          nav.hardwareConcurrency || "",
-          nav.deviceMemory || "",
+          nav.platform || "", uaModel, gpuInfo, nav.hardwareConcurrency || "", nav.deviceMemory || "",
           Math.max(scr.width || 0, scr.height || 0) + "x" + Math.min(scr.width || 0, scr.height || 0),
-          scr.colorDepth || "",
-          (Intl && Intl.DateTimeFormat) ? Intl.DateTimeFormat().resolvedOptions().timeZone : ""
+          scr.colorDepth || "", (Intl && Intl.DateTimeFormat) ? Intl.DateTimeFormat().resolvedOptions().timeZone : ""
         ].join("||");
-
-        let h1 = 0x811c9dc5;
-        let h2 = 0x1505;
+        let h1 = 0x811c9dc5, h2 = 0x1505;
         for (let i = 0; i < rawComponents.length; i++) {
           const ch = rawComponents.charCodeAt(i);
-          h1 ^= ch;
-          h1 = Math.imul(h1, 0x01000193);
+          h1 ^= ch; h1 = Math.imul(h1, 0x01000193);
           h2 = Math.imul(h2 ^ ch, 33);
         }
         const part1 = (h1 >>> 0).toString(36).toUpperCase().padStart(6, "0").slice(0, 6);
@@ -1145,26 +315,9 @@
 
     function readCookieValue(name) {
       try {
-        const match = document.cookie.match(new RegExp("(^| )" + name + "=([^;]+)"));
-        return match ? decodeURIComponent(match[2]) : null;
-      } catch (e) {
-        return null;
-      }
-    }
-
-    function readWindowNameStore() {
-      try {
-        if (window.name && window.name.startsWith("TV_STORE:")) {
-          return JSON.parse(window.name.slice(9));
-        }
-      } catch (e) {}
-      return {};
-    }
-
-    function writeWindowNameStore(obj) {
-      try {
-        window.name = "TV_STORE:" + JSON.stringify(obj || {});
-      } catch (e) {}
+        const m = document.cookie.match(new RegExp("(^| )" + name + "=([^;]+)"));
+        return m ? decodeURIComponent(m[2]) : null;
+      } catch (e) { return null; }
     }
 
     function savePersistentValue(key, value) {
@@ -1175,22 +328,24 @@
         document.cookie = key + "=" + encodeURIComponent(value) + "; expires=" + expires + "; path=/; SameSite=Lax";
       } catch (e) {}
       try {
-        const store = readWindowNameStore();
-        store[key] = value;
-        writeWindowNameStore(store);
+        const wn = (window.name && window.name.startsWith("{")) ? JSON.parse(window.name) : {};
+        wn[key] = value;
+        window.name = JSON.stringify(wn);
       } catch (e) {}
     }
 
     function readPersistentValue(key) {
       let val = null;
       try { val = localStorage.getItem(key); } catch (e) {}
-      if (!val) {
-        try { val = sessionStorage.getItem(key); } catch (e) {}
-      }
+      if (!val) { try { val = sessionStorage.getItem(key); } catch (e) {} }
       if (!val) val = readCookieValue(key);
       if (!val) {
-        const store = readWindowNameStore();
-        val = store[key] || null;
+        try {
+          if (window.name && window.name.startsWith("{")) {
+            const wn = JSON.parse(window.name);
+            if (wn && wn[key]) val = String(wn[key]);
+          }
+        } catch (e) {}
       }
       return val;
     }
@@ -1198,97 +353,131 @@
     function removePersistentValue(key) {
       try { localStorage.removeItem(key); } catch (e) {}
       try { sessionStorage.removeItem(key); } catch (e) {}
+      try { document.cookie = key + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/"; } catch (e) {}
       try {
-        document.cookie = key + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
+        if (window.name && window.name.startsWith("{")) {
+          const wn = JSON.parse(window.name);
+          delete wn[key];
+          window.name = JSON.stringify(wn);
+        }
       } catch (e) {}
-      try {
-        const store = readWindowNameStore();
-        delete store[key];
-        writeWindowNameStore(store);
-      } catch (e) {}
+    }
+
+    function normalizeDeviceCode(raw) {
+      const clean = String(raw || "").trim().toUpperCase();
+      if (!clean) return "";
+      return clean.startsWith("DEV-") ? clean : ("DEV-" + clean);
+    }
+
+    function compactDeviceCode(raw) {
+      return String(raw || "").trim().toUpperCase().replace(/^DEV-/i, "").replace(/[^A-Z0-9]/g, "");
     }
 
     function getDeviceId() {
       const existingSavedId = (readPersistentValue("app_device_id") || "").trim();
       const hardwareId = generateStableDeviceFingerprint();
-
-      if (existingSavedId && existingSavedId.startsWith("DEV-")) {
-        savePersistentValue("app_device_id", existingSavedId);
-        return existingSavedId;
+      if (existingSavedId && existingSavedId.toUpperCase().startsWith("DEV-")) {
+        const normSaved = existingSavedId.toUpperCase();
+        savePersistentValue("app_device_id", normSaved);
+        return normSaved;
       }
-
       savePersistentValue("app_device_id", hardwareId);
       return hardwareId;
     }
 
     function getAllCandidateDeviceIds() {
       const candidates = new Set();
-      const primaryId = getDeviceId();
-      const hardwareId = generateStableDeviceFingerprint();
-      if (primaryId) candidates.add(primaryId.toUpperCase());
-      if (hardwareId) candidates.add(hardwareId.toUpperCase());
+      const addCandidate = (id) => {
+        const clean = String(id || "").trim().toUpperCase();
+        if (!clean) return;
+        candidates.add(clean);
+        candidates.add(normalizeDeviceCode(clean));
+        candidates.add(clean.replace(/^DEV-/i, ""));
+        const compact = compactDeviceCode(clean);
+        if (compact) {
+          candidates.add(compact);
+          candidates.add("DEV-" + compact);
+        }
+      };
+      addCandidate(getDeviceId());
+      addCandidate(generateStableDeviceFingerprint());
+      try {
+        if (window.Android && typeof window.Android.getDeviceId === "function") {
+          addCandidate(window.Android.getDeviceId());
+        }
+      } catch (e) {}
       return Array.from(candidates);
     }
 
     function parseAllowedDevices(rawDeviceField) {
       if (!rawDeviceField) return [];
+      const list = [];
+      const pushToken = (tok) => {
+        if (!tok) return;
+        if (typeof tok === "object") {
+          const objId = tok.deviceId || tok.device_id || tok.id || tok.device || tok.code || "";
+          if (objId) pushToken(objId);
+          return;
+        }
+        String(tok)
+          .split(/[,;|\s\r\n]+/)
+          .map(d => d.trim().toUpperCase())
+          .filter(Boolean)
+          .forEach(d => {
+            list.push(d);
+            list.push(normalizeDeviceCode(d));
+            const compact = compactDeviceCode(d);
+            if (compact) {
+              list.push(compact);
+              list.push("DEV-" + compact);
+            }
+          });
+      };
       if (Array.isArray(rawDeviceField)) {
-        return rawDeviceField
-          .map(d => String(d || "").trim().toUpperCase())
-          .filter(Boolean);
-      }
-      return String(rawDeviceField)
-        .split(/[,;|]+/)
-        .map(d => d.trim().toUpperCase())
-        .filter(Boolean);
-    }
-
-    function copyTextSafe(text) {
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).catch(() => fallbackCopyText(text));
+        rawDeviceField.forEach(pushToken);
       } else {
-        fallbackCopyText(text);
+        pushToken(rawDeviceField);
       }
+      return Array.from(new Set(list));
     }
 
-    function fallbackCopyText(text) {
-      try {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        ta.style.left = "-9999px";
-        document.body.appendChild(ta);
-        ta.focus();
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
-      } catch (e) {}
+    function extractAllAllowedDevicesFromItem(item) {
+      if (!item || typeof item !== "object") return [];
+      const fields = [
+        item.deviceId,
+        item.device_id,
+        item.devices,
+        item.deviceIds,
+        item.device_ids,
+        item.allowedDevices,
+        item.allowed_devices,
+        item.hwId,
+        item.hwid
+      ];
+      let combined = [];
+      fields.forEach(f => {
+        if (f) combined = combined.concat(parseAllowedDevices(f));
+      });
+      return Array.from(new Set(combined));
     }
 
     function copyDeviceId() {
       const id = getDeviceId();
-      copyTextSafe(id);
-      const msg = document.getElementById("auth-msg");
-      if (msg) {
-        msg.style.color = "#38bdf8";
-        msg.innerText = "คัดลอกรหัสประจำเครื่องแล้ว: " + id;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(id).catch(() => {});
       }
+      const msg = document.getElementById("auth-msg");
+      if (msg) { msg.style.color = "#38bdf8"; msg.innerText = "คัดลอกรหัสประจำเครื่องแล้ว: " + id; }
     }
 
     function logoutLicense() {
       removePersistentValue("saved_license_key");
       const inp = document.getElementById("license-input");
       if (inp) inp.value = "";
-      const msg = document.getElementById("auth-msg");
-      if (msg) msg.innerText = "";
       const lock = document.getElementById("auth-lock-screen");
       if (lock) lock.style.display = "flex";
       const v = document.getElementById("tv-video");
       if (v && !v.paused) v.pause();
-      setTimeout(() => {
-        if (inp) inp.focus();
-      }, 150);
     }
 
     function unlockScreen() {
@@ -1302,134 +491,151 @@
       const video = document.getElementById("tv-video");
       if (video && !video.paused) video.pause();
       if (lockEl) lockEl.style.display = "flex";
-      if (msg) {
-        msg.style.color = "#ef4444";
-        msg.innerText = errorText;
-      }
+      if (msg) { msg.style.color = "#ef4444"; msg.innerText = errorText; }
     }
 
-    async function verifyAccess(savedKey = null) {
+    function normalizeKeyEntries(data) {
+      if (!data) return [];
+      if (Array.isArray(data)) return data;
+      const arr = data.keys || data.users || data.data || data.list || data.items || data.licenses;
+      if (Array.isArray(arr)) return arr;
+      if (typeof data === "object") {
+        return Object.keys(data).map(k => {
+          const v = data[k];
+          if (v && typeof v === "object" && !Array.isArray(v)) {
+            return Object.assign({ key: v.key || k }, v);
+          }
+          return { key: k, deviceId: v };
+        });
+      }
+      return [];
+    }
+
+    async function verifyAccess(savedKey = null, silentAutoCheck = false) {
       const keyInput = document.getElementById("license-input");
       const msg = document.getElementById("auth-msg");
       const btn = document.getElementById("verify-btn");
-      const inputKey = (savedKey || (keyInput ? keyInput.value : "") || "").trim();
+      const inputKey = (savedKey !== null ? String(savedKey) : (keyInput ? keyInput.value : "") || "").trim();
       const currentDeviceId = getDeviceId();
       const candidateDeviceIds = getAllCandidateDeviceIds();
       const checkValue = inputKey || currentDeviceId;
 
-      if (btn) {
-        btn.disabled = true;
-        btn.innerText = "กำลังตรวจสอบสิทธิ์...";
-      }
-      if (msg) {
-        msg.style.color = "#fbbf24";
-        msg.innerText = "กำลังดึงข้อมูลสิทธิ์จากเซิร์ฟเวอร์...";
-      }
+      if (btn && !silentAutoCheck) { btn.disabled = true; btn.innerText = "กำลังตรวจสอบสิทธิ์..."; }
+      if (msg && !silentAutoCheck) { msg.style.color = "#fbbf24"; msg.innerText = "กำลังดึงข้อมูลสิทธิ์จากเซิร์ฟเวอร์..."; }
 
       try {
-        const response = await fetch(`${GITHUB_KEYS_URL}?t=${Date.now()}`, { cache: "no-store" });
-        if (!response.ok) {
-          throw new Error("ไม่พบไฟล์ keys.json บน GitHub");
+        let response;
+        try {
+          response = await fetch(`${GITHUB_KEYS_URL}?t=${Date.now()}`, {
+            method: "GET", cache: "no-store", headers: { "X-App-Secret": APP_SECRET_KEY }
+          });
+        } catch (corsErr) {
+          response = await fetch(`${GITHUB_KEYS_URL}?t=${Date.now()}`, {
+            method: "GET", cache: "no-store"
+          });
         }
-
+        if (!response || !response.ok) throw new Error("ไม่พบไฟล์ keys.json บนเซิร์ฟเวอร์");
         const data = await response.json();
-        const keyList = Array.isArray(data) ? data : (Array.isArray(data.keys) ? data.keys : []);
-
+        const keyList = normalizeKeyEntries(data);
         let isAllowed = false;
+        let matchedKeyToSave = checkValue;
         let rejectReason = "รหัสไม่ถูกต้อง หรือยังไม่ได้รับอนุญาตจากแอดมิน";
 
         for (const item of keyList) {
           if (typeof item === "string") {
             const cleanItem = item.trim().toUpperCase();
-            if (cleanItem.toLowerCase() === inputKey.toLowerCase() || candidateDeviceIds.includes(cleanItem)) {
+            if (!cleanItem) continue;
+            const compactItem = compactDeviceCode(cleanItem);
+            if (
+              (inputKey && cleanItem.toLowerCase() === inputKey.toLowerCase()) ||
+              candidateDeviceIds.includes(cleanItem) ||
+              (compactItem && candidateDeviceIds.includes(compactItem))
+            ) {
               isAllowed = true;
+              matchedKeyToSave = inputKey || cleanItem;
               break;
             }
           } else if (item && typeof item === "object") {
-            const itemKey = (item.key || "").toString().trim();
-            const allowedDevices = parseAllowedDevices(item.deviceId || item.device_id || item.devices);
-            const itemStatus = (item.status || "active").toString().trim().toLowerCase();
-
-            const isDeviceMatched = allowedDevices.length === 0 || allowedDevices.some(dev => candidateDeviceIds.includes(dev));
-            const keyMatched = itemKey && inputKey && (itemKey.toLowerCase() === inputKey.toLowerCase());
-            const deviceDirectMatched = !itemKey && allowedDevices.length > 0 && isDeviceMatched;
+            const itemKey = (item.key !== undefined ? item.key : (item.code !== undefined ? item.code : (item.license !== undefined ? item.license : ""))).toString().trim();
+            const allowedDevices = extractAllAllowedDevicesFromItem(item);
+            const rawStatus = item.status !== undefined && item.status !== null ? String(item.status).trim().toLowerCase() : "active";
+            const isStatusActive = (item.status === true || item.status === 1 || ["active", "enabled", "ok", "valid", "true", "1", "yes", ""].includes(rawStatus));
+            const hasWildcardDevice = allowedDevices.some(d => d === "*" || d === "ALL" || d === "ANY" || d === "DEV-*" || d === "DEV-ALL");
+            const isExplicitDeviceMatched = allowedDevices.length > 0 && (hasWildcardDevice || allowedDevices.some(dev => candidateDeviceIds.includes(dev)));
+            const isDeviceMatched = allowedDevices.length === 0 || isExplicitDeviceMatched;
+            const keyMatched = Boolean(itemKey && inputKey && (itemKey.toLowerCase() === inputKey.toLowerCase()));
+            const inputIsOwnDevice = Boolean(inputKey && (candidateDeviceIds.includes(inputKey.toUpperCase()) || candidateDeviceIds.includes(compactDeviceCode(inputKey))));
+            const deviceDirectMatched = isExplicitDeviceMatched && (!itemKey || !inputKey || inputIsOwnDevice);
 
             if (keyMatched || deviceDirectMatched) {
-              if (itemStatus !== "active") {
+              if (!isStatusActive) {
                 rejectReason = "รหัสผู้ใช้งานนี้ถูกระงับสิทธิ์ชั่วคราว";
-                break;
+                continue;
               }
-              if (item.expires) {
-                const expDate = new Date(item.expires + "T23:59:59");
+              const expRaw = item.expires || item.expire || item.expiry || item.expired_at;
+              if (expRaw) {
+                const expStr = String(expRaw).trim();
+                const expDate = expStr.includes("T") ? new Date(expStr) : new Date(expStr + "T23:59:59");
                 if (!isNaN(expDate) && new Date() > expDate) {
                   rejectReason = "รหัสผู้ใช้งานนี้หมดอายุแล้ว";
-                  break;
+                  continue;
                 }
               }
               if (allowedDevices.length > 0 && !isDeviceMatched) {
                 rejectReason = "รหัสนี้ถูกล็อกไว้กับอุปกรณ์เครื่องอื่นแล้ว! (แจ้งรหัส " + currentDeviceId + " ให้แอดมินเพิ่มได้)";
-                break;
+                continue;
               }
               isAllowed = true;
+              matchedKeyToSave = itemKey || checkValue;
               break;
             }
           }
         }
 
         if (isAllowed) {
-          savePersistentValue("saved_license_key", checkValue);
+          savePersistentValue("saved_license_key", matchedKeyToSave);
+          if (keyInput && matchedKeyToSave) keyInput.value = matchedKeyToSave;
+          if (msg) msg.innerText = "";
           unlockScreen();
-        } else {
+        } else if (!silentAutoCheck) {
           removePersistentValue("saved_license_key");
           lockScreenWithError(rejectReason);
         }
       } catch (error) {
-        if (msg) {
+        if (msg && !silentAutoCheck) {
           msg.style.color = "#ef4444";
-          msg.innerText = "ไม่สามารถโหลดไฟล์ keys.json จาก GitHub ได้ กรุณาเช็คอินเทอร์เน็ตหรือตรวจสอบว่าสร้างไฟล์บน GitHub แล้ว";
+          msg.innerText = "ไม่สามารถโหลดข้อมูลสิทธิ์จากเซิร์ฟเวอร์ได้ กรุณาเช็คอินเทอร์เน็ต";
         }
       } finally {
-        if (btn) {
-          btn.disabled = false;
-          btn.innerText = "เข้าสู่ระบบ";
-        }
+        if (btn) { btn.disabled = false; btn.innerText = "เข้าสู่ระบบ"; }
       }
     }
 
     document.getElementById("license-input").addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.keyCode === 13 || e.keyCode === 23 || e.keyCode === 66) {
-        e.preventDefault();
-        verifyAccess();
+        e.preventDefault(); verifyAccess();
       }
     });
-
-    setTimeout(() => {
-      const ls = document.getElementById("auth-lock-screen");
-      if (ls && ls.style.display !== "none") {
-        const inp = document.getElementById("license-input");
-        if (inp) inp.focus();
-      }
-    }, 300);
 
     window.addEventListener("DOMContentLoaded", () => {
       const devIdEl = document.getElementById("display-device-id");
       if (devIdEl) devIdEl.innerText = getDeviceId();
-
       const savedKey = readPersistentValue("saved_license_key");
       if (savedKey) {
         const inp = document.getElementById("license-input");
         if (inp) inp.value = savedKey;
         verifyAccess(savedKey);
+      } else {
+        verifyAccess("", true);
       }
     });
   </script>
-  <!-- ==================== สิ้นสุดระบบล็อกสิทธิ์การใช้งานผ่าน GitHub ==================== -->
 
   <header>
     <div class="header-inner">
       <div class="brand">
         <div class="brand-icon" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect>
             <polyline points="17 2 12 7 7 2"></polyline>
           </svg>
@@ -1437,118 +643,54 @@
         <span>ดูด้วยกัน(เงียบๆ)</span>
       </div>
       <div class="header-actions">
-        <!-- ปุ่ม Donate / สนับสนุน -->
-        <button type="button" id="header-donate-btn" class="btn-donate" onclick="openDonateModal()" aria-label="สนับสนุนการพัฒนา (Donate)">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-          </svg>
-          <span>สนับสนุน (Donate)</span>
+        <button type="button" id="header-donate-btn" class="btn-donate" onclick="openDonateModal()">
+          <span>💖 สนับสนุน (Donate)</span>
         </button>
         <button type="button" onclick="logoutLicense()" style="background:#334155; color:#cbd5e1; border:1px solid #475569; padding:6px 12px; border-radius:8px; font-size:0.78rem; cursor:pointer;">🔑 สลับรหัส / ล็อกเอาต์</button>
       </div>
     </div>
   </header>
 
-  <!-- ==================== โมดอลแสดง QR Code สำหรับโดเนท ==================== -->
-  <div id="donate-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title-text" onclick="handleModalBackdropClick(event)">
+  <!-- โมดอลแสดง QR Code สำหรับโดเนท -->
+  <div id="donate-modal" class="modal-backdrop" role="dialog" aria-modal="true" onclick="if(event.target.id==='donate-modal')closeDonateModal()">
     <div class="modal-card">
       <div class="modal-header">
-        <div class="modal-title" id="modal-title-text">
-          <span style="color:#f43f5e; font-size:1.15rem;">💖</span>
-          <span>สนับสนุนการพัฒนา (Donate)</span>
-        </div>
-        <button type="button" class="modal-close-btn" onclick="closeDonateModal()" aria-label="ปิดหน้าต่าง">✕</button>
+        <div class="modal-title"><span style="color:#f43f5e;">💖</span><span>สนับสนุนการพัฒนา (Donate)</span></div>
+        <button type="button" class="modal-close-btn" onclick="closeDonateModal()">✕</button>
       </div>
-
       <div class="modal-body">
-        <p class="modal-desc">
-          ร่วมสนับสนุนค่าน้ำ ค่าไฟ ค่าเซิร์ฟเวอร์ และเป็นกำลังใจในการพัฒนาปรับปรุงระบบต่อไป ขอบคุณทุกการสนับสนุนครับ 🙏
-        </p>
-
-        <!-- บัตร PromptPay / Thai QR Payment -->
+        <p class="modal-desc">ร่วมสนับสนุนค่าน้ำ ค่าไฟ ค่าเซิร์ฟเวอร์ และเป็นกำลังใจในการพัฒนาปรับปรุงระบบต่อไป ขอบคุณทุกการสนับสนุนครับ 🙏</p>
         <div class="qr-card">
           <div class="promptpay-header">
             <span class="promptpay-badge-title">Thai QR Payment</span>
             <span class="promptpay-badge-sub">พร้อมเพย์ • สแกนจ่ายได้ทุกธนาคาร</span>
           </div>
-
           <div class="qr-frame">
-            <!-- 1. ดึงภาพ QR จาก GitHub หรือในโฟลเดอร์ของผู้ใช้งานโดยอัตโนมัติ -->
-            <img id="donate-qr-img" 
-                 alt="QR Code สำหรับโดเนท" 
-                 onload="handleQrImageLoad(this)"
-                 onerror="handleQrImageError(this)">
-            
-            <!-- 2. Fallback แสดง SVG QR Code พร้อมเพย์มาตรฐาน หากยังไม่ได้อัปโหลดภาพ qr.png ขึ้น GitHub -->
-            <div id="fallback-qr-svg" style="display:none; width:100%; height:100%;">
+            <img id="donate-qr-img" alt="QR Code สำหรับโดเนท" style="display:none;" onload="this.style.display='block';document.getElementById('fallback-qr-svg').style.display='none';">
+            <div id="fallback-qr-svg" style="display:block; width:100%; height:100%;">
               <svg viewBox="0 0 160 160" width="100%" height="100%" style="background:#fff;">
-                <!-- Finder Pattern Top-Left -->
-                <rect x="10" y="10" width="40" height="40" fill="#000" rx="3"/>
-                <rect x="16" y="16" width="28" height="28" fill="#fff" rx="2"/>
-                <rect x="22" y="22" width="16" height="16" fill="#000" rx="2"/>
-                <!-- Finder Pattern Top-Right -->
-                <rect x="110" y="10" width="40" height="40" fill="#000" rx="3"/>
-                <rect x="116" y="16" width="28" height="28" fill="#fff" rx="2"/>
-                <rect x="122" y="22" width="16" height="16" fill="#000" rx="2"/>
-                <!-- Finder Pattern Bottom-Left -->
-                <rect x="10" y="110" width="40" height="40" fill="#000" rx="3"/>
-                <rect x="16" y="116" width="28" height="28" fill="#fff" rx="2"/>
-                <rect x="22" y="122" width="16" height="16" fill="#000" rx="2"/>
-                <!-- Alignment Pattern Bottom-Right -->
-                <rect x="114" y="114" width="24" height="24" fill="#000" rx="2"/>
-                <rect x="120" y="120" width="12" height="12" fill="#fff"/>
-                <rect x="124" y="124" width="4" height="4" fill="#000"/>
-                <!-- Timing patterns -->
-                <g fill="#000">
-                  <rect x="56" y="24" width="6" height="6"/><rect x="68" y="24" width="6" height="6"/><rect x="80" y="24" width="6" height="6"/><rect x="92" y="24" width="6" height="6"/>
-                  <rect x="24" y="56" width="6" height="6"/><rect x="24" y="68" width="6" height="6"/><rect x="24" y="80" width="6" height="6"/><rect x="24" y="92" width="6" height="6"/>
-                  <!-- Data modules matrix -->
-                  <rect x="56" y="56" width="8" height="8"/><rect x="70" y="56" width="6" height="6"/><rect x="82" y="56" width="8" height="8"/><rect x="96" y="56" width="6" height="6"/>
-                  <rect x="56" y="70" width="6" height="6"/><rect x="70" y="70" width="8" height="8"/><rect x="84" y="70" width="6" height="6"/><rect x="96" y="70" width="8" height="8"/>
-                  <rect x="56" y="84" width="8" height="8"/><rect x="68" y="84" width="6" height="6"/><rect x="80" y="84" width="8" height="8"/><rect x="94" y="84" width="6" height="6"/>
-                  <rect x="56" y="98" width="6" height="6"/><rect x="70" y="98" width="8" height="8"/><rect x="84" y="98" width="6" height="6"/><rect x="96" y="98" width="8" height="8"/>
-                  <!-- Top Data -->
-                  <rect x="56" y="12" width="6" height="6"/><rect x="68" y="12" width="8" height="8"/><rect x="82" y="12" width="6" height="6"/><rect x="94" y="12" width="8" height="8"/>
-                  <rect x="56" y="38" width="8" height="8"/><rect x="70" y="38" width="6" height="6"/><rect x="82" y="38" width="8" height="8"/><rect x="96" y="38" width="6" height="6"/>
-                  <!-- Left & Right Data -->
-                  <rect x="12" y="56" width="6" height="6"/><rect x="38" y="56" width="8" height="8"/>
-                  <rect x="12" y="70" width="8" height="8"/><rect x="38" y="70" width="6" height="6"/>
-                  <rect x="12" y="84" width="6" height="6"/><rect x="38" y="84" width="8" height="8"/>
-                  <rect x="12" y="98" width="8" height="8"/><rect x="38" y="98" width="6" height="6"/>
-                  <rect x="110" y="56" width="8" height="8"/><rect x="124" y="56" width="6" height="6"/><rect x="136" y="56" width="8" height="8"/>
-                  <rect x="110" y="70" width="6" height="6"/><rect x="124" y="70" width="8" height="8"/><rect x="136" y="70" width="6" height="6"/>
-                  <rect x="110" y="84" width="8" height="8"/><rect x="124" y="84" width="6" height="6"/><rect x="136" y="84" width="8" height="8"/>
-                  <rect x="110" y="98" width="6" height="6"/><rect x="124" y="98" width="8" height="8"/><rect x="136" y="98" width="6" height="6"/>
-                  <!-- Bottom Data -->
-                  <rect x="56" y="114" width="8" height="8"/><rect x="70" y="114" width="6" height="6"/><rect x="84" y="114" width="8" height="8"/><rect x="96" y="114" width="6" height="6"/>
-                  <rect x="56" y="128" width="6" height="6"/><rect x="68" y="128" width="8" height="8"/><rect x="82" y="128" width="6" height="6"/><rect x="94" y="128" width="8" height="8"/>
-                  <rect x="56" y="142" width="8" height="8"/><rect x="70" y="142" width="6" height="6"/><rect x="84" y="142" width="8" height="8"/><rect x="96" y="142" width="6" height="6"/>
-                </g>
-                <!-- PromptPay Mini Center Badge -->
+                <rect x="10" y="10" width="40" height="40" fill="#000" rx="3"/><rect x="16" y="16" width="28" height="28" fill="#fff" rx="2"/><rect x="22" y="22" width="16" height="16" fill="#000" rx="2"/>
+                <rect x="110" y="10" width="40" height="40" fill="#000" rx="3"/><rect x="116" y="16" width="28" height="28" fill="#fff" rx="2"/><rect x="122" y="22" width="16" height="16" fill="#000" rx="2"/>
+                <rect x="10" y="110" width="40" height="40" fill="#000" rx="3"/><rect x="16" y="116" width="28" height="28" fill="#fff" rx="2"/><rect x="22" y="122" width="16" height="16" fill="#000" rx="2"/>
                 <rect x="65" y="65" width="30" height="30" fill="#002d62" rx="4"/>
-                <path d="M72 75h16v3H72z M75 80h10v2H75z M77 71h6v2h-6z" fill="#ffffff"/>
               </svg>
             </div>
           </div>
-
           <div class="qr-footer-hint">สแกนผ่านแอปธนาคารได้ทุกธนาคาร</div>
         </div>
       </div>
-
       <div class="modal-footer">
         <button type="button" class="btn-modal-dismiss" onclick="closeDonateModal()">ปิดหน้าต่าง</button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== หน้าต่าง External Playlist Multi-Window Add-on สำหรับหมวดซีรีส์ ==================== -->
-  <div id="mw-addon-overlay" class="mw-overlay" role="dialog" aria-modal="true" aria-labelledby="mw-window-title-text">
+  <!-- หน้าต่าง External Playlist Multi-Window Add-on -->
+  <div id="mw-addon-overlay" class="mw-overlay" role="dialog" aria-modal="true">
     <div class="mw-window">
       <div class="mw-topbar">
         <div class="mw-topbar-left">
-          <button type="button" id="mw-back-btn" class="mw-nav-btn" title="ย้อนกลับหน้าต่างก่อนหน้า">
-            <span>⬅️ ย้อนกลับ</span>
-          </button>
+          <button type="button" id="mw-back-btn" class="mw-nav-btn"><span>⬅️ ย้อนกลับ</span></button>
           <div class="mw-title-box">
             <div class="mw-window-title">
               <span class="mw-window-badge">Multi-Window Add-on</span>
@@ -1561,110 +703,20 @@
           <input type="text" id="mw-search-input" class="mw-search-input" placeholder="ค้นหาเรื่อง / ตอนในหน้าต่างนี้...">
         </div>
         <div class="mw-topbar-right">
-          <button type="button" id="mw-close-btn" class="mw-close-btn" title="ปิดหน้าต่าง Add-on">
-            <span>✕ ปิดหน้าต่าง</span>
-          </button>
+          <button type="button" id="mw-close-btn" class="mw-close-btn"><span>✕ ปิดหน้าต่าง</span></button>
         </div>
       </div>
-
       <div class="mw-toolbar">
         <div id="mw-status-info">พร้อมแสดงรายการ</div>
         <div class="mw-toolbar-actions">
           <button type="button" id="mw-reload-btn" class="mw-action-btn" style="display:none;">🔄 โหลดเพลย์ลิสต์ใหม่</button>
-          <button type="button" id="mw-wiseplay-btn" class="mw-action-btn" style="display:none;">📲 เปิดเพลย์ลิสต์ใน Wiseplay</button>
         </div>
       </div>
-
       <div id="mw-content" class="mw-content"></div>
     </div>
   </div>
 
-  <script>
-    // ==================== สคริปต์ควบคุมหน้าต่างโมดอล Donate ====================
-    let qrAttemptCount = 0;
-    let qrLoadedSuccessfully = false;
-    const GITHUB_REPO_BASE = (typeof GITHUB_KEYS_URL === "string" && GITHUB_KEYS_URL.includes("keys.json"))
-      ? GITHUB_KEYS_URL.replace(/keys\.json.*$/i, "")
-      : "";
-
-    const QR_FALLBACK_URLS = [
-      GITHUB_REPO_BASE ? (GITHUB_REPO_BASE + "qr.png") : "",
-      "qr.png",
-      "./qr.png",
-      GITHUB_REPO_BASE ? (GITHUB_REPO_BASE + "QR.png") : "",
-      "QR.png",
-      GITHUB_REPO_BASE ? (GITHUB_REPO_BASE + "qr.jpg") : "",
-      "qr.jpg",
-      GITHUB_REPO_BASE ? (GITHUB_REPO_BASE + "donate.png") : "",
-      "donate.png",
-      GITHUB_REPO_BASE ? (GITHUB_REPO_BASE + "promptpay.png") : "",
-      "promptpay.png"
-    ].filter(Boolean);
-
-    function handleQrImageLoad(img) {
-      qrLoadedSuccessfully = true;
-      if (img) img.style.display = "block";
-      const svgBox = document.getElementById("fallback-qr-svg");
-      if (svgBox) svgBox.style.display = "none";
-    }
-
-    function handleQrImageError(img) {
-      qrAttemptCount++;
-      if (qrAttemptCount < QR_FALLBACK_URLS.length) {
-        const nextUrl = QR_FALLBACK_URLS[qrAttemptCount];
-        img.src = nextUrl + (nextUrl.includes("?") ? "&" : "?") + "t=" + Date.now();
-      } else {
-        img.style.display = "none";
-        const svgBox = document.getElementById("fallback-qr-svg");
-        if (svgBox) svgBox.style.display = "block";
-      }
-    }
-
-    function startQrImageLoading() {
-      const img = document.getElementById("donate-qr-img");
-      if (!img || QR_FALLBACK_URLS.length === 0) return;
-      qrAttemptCount = 0;
-      qrLoadedSuccessfully = false;
-      img.style.display = "block";
-      const firstUrl = QR_FALLBACK_URLS[0];
-      img.src = firstUrl + (firstUrl.includes("?") ? "&" : "?") + "t=" + Date.now();
-    }
-
-    function openDonateModal() {
-      const modal = document.getElementById("donate-modal");
-      if (!qrLoadedSuccessfully) {
-        startQrImageLoading();
-      }
-      if (modal) {
-        modal.classList.add("active");
-        modal.setAttribute("aria-hidden", "false");
-        setTimeout(() => {
-          const closeBtn = modal.querySelector(".btn-modal-dismiss") || modal.querySelector(".modal-close-btn");
-          if (closeBtn) closeBtn.focus();
-        }, 80);
-      }
-    }
-
-    window.addEventListener("DOMContentLoaded", startQrImageLoading);
-
-    function closeDonateModal() {
-      const modal = document.getElementById("donate-modal");
-      if (modal) {
-        modal.classList.remove("active");
-        modal.setAttribute("aria-hidden", "true");
-        const donateBtn = document.getElementById("header-donate-btn");
-        if (donateBtn) donateBtn.focus();
-      }
-    }
-
-    function handleModalBackdropClick(event) {
-      if (event.target && event.target.id === "donate-modal") {
-        closeDonateModal();
-      }
-    }
-  </script>
-
-  <!-- ==================== แถบข้อความประกาศตัววิ่ง (Announcement Ticker) ==================== -->
+  <!-- แถบข้อความประกาศตัววิ่ง -->
   <div class="announcement-bar" role="region" aria-label="ประกาศถึงผู้ใช้งาน">
     <div class="announcement-badge">📢 ประกาศ</div>
     <div class="announcement-track">
@@ -1673,102 +725,42 @@
       </div>
     </div>
   </div>
-
   <style>
-    .announcement-bar {
-      background: linear-gradient(90deg, #1e293b 0%, #0f172a 100%);
-      border-bottom: 1px solid #334155;
-      display: flex;
-      align-items: center;
-      overflow: hidden;
-      height: 38px;
-      font-size: 0.875rem;
-      position: relative;
-      z-index: 15;
-    }
-
-    .announcement-badge {
-      background: linear-gradient(135deg, #f59e0b, #ea580c);
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 0.78rem;
-      padding: 0 14px;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      white-space: nowrap;
-      flex-shrink: 0;
-      box-shadow: 4px 0 10px rgba(0, 0, 0, 0.35);
-      z-index: 2;
-    }
-
-    .announcement-track {
-      flex: 1;
-      overflow: hidden;
-      white-space: nowrap;
-      position: relative;
-      height: 100%;
-      display: flex;
-      align-items: center;
-    }
-
-    .announcement-text {
-      display: inline-block;
-      padding-left: 100%;
-      color: #fde047;
-      font-weight: 500;
-      animation: ticker-scroll 24s linear infinite;
-    }
-
-    .announcement-bar:hover .announcement-text {
-      animation-play-state: paused;
-    }
-
-    @keyframes ticker-scroll {
-      0% {
-        transform: translate3d(0, 0, 0);
-      }
-      100% {
-        transform: translate3d(-100%, 0, 0);
-      }
-    }
+    .announcement-bar { background: linear-gradient(90deg, #1e293b 0%, #0f172a 100%); border-bottom: 1px solid #334155; display: flex; align-items: center; overflow: hidden; height: 38px; font-size: 0.875rem; position: relative; z-index: 15; }
+    .announcement-badge { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #ffffff; font-weight: 700; font-size: 0.78rem; padding: 0 14px; height: 100%; display: flex; align-items: center; white-space: nowrap; flex-shrink: 0; z-index: 2; }
+    .announcement-track { flex: 1; overflow: hidden; white-space: nowrap; position: relative; height: 100%; display: flex; align-items: center; }
+    .announcement-text { display: inline-block; padding-left: 100%; color: #fde047; font-weight: 500; animation: ticker-scroll 24s linear infinite; }
+    @keyframes ticker-scroll { 0% { transform: translate3d(0, 0, 0); } 100% { transform: translate3d(-100%, 0, 0); } }
   </style>
 
   <script>
+    const WORKER_BASE_URL = GITHUB_KEYS_URL.replace(/\/keys\.json.*$/i, "");
+    function openDonateModal() {
+      const modal = document.getElementById("donate-modal");
+      const img = document.getElementById("donate-qr-img");
+      if (img && !img.src && window.__customDonateQrUrl) img.src = window.__customDonateQrUrl;
+      if (modal) modal.classList.add("active");
+    }
+    function closeDonateModal() {
+      const modal = document.getElementById("donate-modal");
+      if (modal) modal.classList.remove("active");
+    }
     (async function () {
-      const channelsUrl = 'https://raw.githubusercontent.com/AusawinNuang/Pic/refs/heads/main/channels.json';
-      if (!channelsUrl || channelsUrl.startsWith('about:')) return;
       try {
-        if (!window.__channelsDataPromise) {
-          window.__channelsDataPromise = fetch(channelsUrl + '?t=' + Date.now(), { cache: 'no-store' })
-            .then(res => (res && res.ok) ? res.json() : null)
-            .catch(() => null);
-        }
+        window.__channelsDataPromise = fetch(WORKER_BASE_URL + '/channels.json?t=' + Date.now(), {
+          method: 'GET', cache: 'no-store', headers: { 'X-App-Secret': APP_SECRET_KEY }
+        }).then(r => (r && r.ok) ? r.json() : null).catch(() => null);
         const data = await window.__channelsDataPromise;
-        if (!data) return;
-        const remoteMsg = data.notice || data.announcement || data.message;
-        const textEl = document.getElementById('announcement-text');
-        const barEl = document.querySelector('.announcement-bar');
-        if (remoteMsg !== undefined && textEl && barEl) {
-          if (String(remoteMsg).trim() === '') barEl.style.display = 'none';
-          else textEl.textContent = String(remoteMsg);
-        }
-
-        const customQrUrl = data.donate_qr || data.donate_image || data.qr;
-        if (customQrUrl && typeof customQrUrl === 'string' && customQrUrl.trim()) {
-          const qrImg = document.getElementById('donate-qr-img');
-          if (qrImg) {
-            qrLoadedSuccessfully = true;
-            qrImg.style.display = 'block';
-            qrImg.src = customQrUrl.trim();
-            const svgBox = document.getElementById('fallback-qr-svg');
-            if (svgBox) svgBox.style.display = 'none';
-          }
+        if (data) {
+          const remoteMsg = data.notice || data.announcement || data.message;
+          const textEl = document.getElementById('announcement-text');
+          if (remoteMsg && textEl) textEl.textContent = String(remoteMsg);
+          const customQr = data.donate_qr || data.donate_image || data.qr;
+          if (customQr) window.__customDonateQrUrl = String(customQr).trim();
         }
       } catch (e) {}
     })();
   </script>
-  <!-- ==================== สิ้นสุดแถบข้อความประกาศตัววิ่ง ==================== -->
 
   <main class="main-container">
     <div class="left-col">
@@ -1776,7 +768,7 @@
         <div class="player-wrapper">
           <video id="tv-video" controls playsinline webkit-playsinline></video>
           <div id="player-placeholder" class="player-placeholder">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
               <polygon points="5 3 19 12 5 21 5 3"></polygon>
             </svg>
             <h2>ยังไม่ได้เลือกช่องรายการ</h2>
@@ -1790,7 +782,6 @@
             <div class="status-msg" id="error-msg" role="alert"></div>
           </div>
           <button type="button" id="reopen-addon-btn" style="display:none; background:linear-gradient(135deg, #8b5cf6, #06b6d4); color:#fff; border:none; padding:8px 14px; border-radius:8px; font-size:0.8rem; font-weight:700; white-space:nowrap; cursor:pointer;">🗂️ เปิดหน้าต่างเลือกซีรีส์ / ตอน</button>
-          <button type="button" id="external-open-btn" style="display:none; background:#3b82f6; color:#fff; border:none; padding:8px 14px; border-radius:8px; font-size:0.8rem; font-weight:600; white-space:nowrap; cursor:pointer;">📲 เปิดในแอป Wiseplay / ภายนอก</button>
         </div>
         <div class="episode-bar" id="episode-bar">
           <div class="episode-bar-header">
@@ -1804,11 +795,13 @@
 
     <section class="card" aria-label="รายการช่องทั้งหมด">
       <div class="section-header">
-        <h2 class="section-title">รายการช่องทีวี</h2>
+        <h2 class="section-title">รายการช่องทีวี & บันเทิง</h2>
       </div>
       <div class="filter-bar">
-        <input type="text" id="search-input" placeholder="ค้นหาชื่อช่องรายการ..." aria-label="ค้นหาชื่อช่องรายการ">
-        <div class="category-tabs" id="category-tabs" role="tablist">
+        <input type="text" id="search-input" placeholder="ค้นหาชื่อช่องรายการ, ละคร, ภาพยนตร์..." aria-label="ค้นหาชื่อช่องรายการ">
+      </div>
+      <div class="channels-body">
+        <div class="category-tabs" id="category-tabs" role="tablist" aria-orientation="vertical">
           <button type="button" class="tab-btn active" data-cat="ทั้งหมด">ทั้งหมด</button>
           <button type="button" class="tab-btn" data-cat="ฟรีทีวี">ฟรีทีวี</button>
           <button type="button" class="tab-btn" data-cat="ข่าวสาร">ข่าวสาร</button>
@@ -1818,15 +811,16 @@
           <button type="button" class="tab-btn" data-cat="สารคดี">สารคดี</button>
           <button type="button" class="tab-btn" data-cat="บันเทิง">บันเทิง</button>
           <button type="button" class="tab-btn" data-cat="เพลง">เพลง</button>
-          <button type="button" class="tab-btn" data-cat="ละคร/ซีรีส์">ละคร/ซีรีส์</button>
+          <button type="button" class="tab-btn" data-cat="ละครซีรีย์">ละครซีรีย์</button>
+          <button type="button" class="tab-btn" data-cat="Movies">Movies</button>
+          <button type="button" class="tab-btn" data-cat="ซีรี่ย์แนวตั้ง">ซีรี่ย์แนวตั้ง</button>
         </div>
+        <div id="channel-list" class="channel-list"></div>
       </div>
-      <div id="channel-list" class="channel-list"></div>
     </section>
   </main>
 
   <script>
-    // ==================== ระบบตรวจสอบและเปิดแอป Wiseplay อัตโนมัติ (ปรับปรุงรองรับซีรีส์ทุกประเภท) ====================
     function isDirectMediaStreamUrl(urlStr) {
       const clean = String(urlStr || '').trim().replace(/^wiseplay:\/\//i, '').toLowerCase();
       if (!clean) return false;
@@ -1835,187 +829,49 @@
       return false;
     }
 
+    function isPlaylistUrl(urlStr) {
+      const lower = String(urlStr || '').trim().toLowerCase();
+      if (!lower || isDirectMediaStreamUrl(lower)) return false;
+      return lower.startsWith('wiseplay://') || lower.includes('workers.dev/playlist') || lower.endsWith('.w3u') || lower.includes('.w3u?') || lower.endsWith('.m3u') || lower.endsWith('.json') || lower.includes('pastebin.com/') || lower.includes('rentry.co/') || lower.includes('raw.githubusercontent.com/');
+    }
+
     function isWiseplayRequiredItem(itemOrUrl) {
       if (!itemOrUrl) return false;
       const rawUrl = (typeof itemOrUrl === 'string' ? itemOrUrl : (itemOrUrl.url || '')).trim();
       if (!rawUrl) return false;
       const lower = rawUrl.toLowerCase();
-      const strippedLower = lower.replace(/^wiseplay:\/\//i, '');
-
-      // [FIX 1] หากลิงก์ข้างในเป็นสตรีมวิดีโอโดยตรง (.m3u8, .mp4, master.txt, /hls/) ให้ลองเล่นบนเว็บผ่าน hls.js ก่อนเสมอ
-      if (isDirectMediaStreamUrl(strippedLower) && /^https?:\/\//i.test(strippedLower)) {
-        return false;
-      }
-
+      const stripped = lower.replace(/^wiseplay:\/\//i, '');
+      if (isDirectMediaStreamUrl(stripped) && /^https?:\/\//i.test(stripped)) return false;
       if (typeof itemOrUrl === 'object') {
         const playerProp = String(itemOrUrl.player || itemOrUrl.app || '').toLowerCase();
-        if ((playerProp === 'wiseplay' || itemOrUrl.wiseplay === true) && !isDirectMediaStreamUrl(strippedLower)) {
-          return true;
-        }
+        if ((playerProp === 'wiseplay' || itemOrUrl.wiseplay === true) && !isDirectMediaStreamUrl(stripped)) return true;
       }
-
-      if (
-        (lower.startsWith('wiseplay://') && !isDirectMediaStreamUrl(strippedLower)) ||
-        (lower.startsWith('intent://') && lower.includes('com.wiseplay')) ||
-        lower.includes('workers.dev/playlist') ||
-        lower.endsWith('.w3u') ||
-        lower.includes('.w3u?')
-      ) {
-        return true;
-      }
-
-      return false;
-    }
-
-    function isPlaylistUrl(urlStr) {
-      const lower = String(urlStr || '').trim().toLowerCase();
-      if (!lower) return false;
-      if (isDirectMediaStreamUrl(lower)) {
-        return false;
-      }
-      return (
-        lower.startsWith('wiseplay://') ||
-        lower.includes('workers.dev/playlist') ||
-        lower.endsWith('.w3u') ||
-        lower.includes('.w3u?') ||
-        lower.endsWith('.m3u') ||
-        lower.includes('.m3u?') ||
-        lower.endsWith('.json') ||
-        lower.includes('.json?') ||
-        lower.includes('pastebin.com/') ||
-        lower.includes('rentry.co/') ||
-        lower.includes('raw.githubusercontent.com/') ||
-        lower.includes('gist.githubusercontent.com/')
-      );
-    }
-
-    function isRawMpegTsStreamUrl(urlStr) {
-      const lower = String(urlStr || '').trim().toLowerCase();
-      if (!lower.startsWith('http://') && !lower.startsWith('https://')) return false;
-      if (/\.(m3u8|mp4|mkv|webm|mov|mpd)($|\?|#)/i.test(lower) || isPlaylistUrl(lower)) {
-        return false;
-      }
-      if (lower.endsWith('.ts') || lower.includes('.ts?')) return true;
-      return /^https?:\/\/[^\/]+:\d+\/[^.?]+$/i.test(lower);
-    }
-
-    function buildWiseplayLaunchUrls(targetUrl) {
-      const raw = String(targetUrl || '').trim();
-      if (!raw) return { intentUrl: '', schemeUrl: '', rawUrl: '' };
-
-      if (raw.toLowerCase().startsWith('intent://')) {
-        return { intentUrl: raw, schemeUrl: raw, rawUrl: raw };
-      }
-
-      if (raw.toLowerCase().startsWith('wiseplay://')) {
-        const stripped = raw.replace(/^wiseplay:\/\//i, '');
-        const hasHttp = /^https?:\/\//i.test(stripped);
-        const cleanNoScheme = stripped.replace(/^https?:\/\//i, '');
-        const scheme = stripped.toLowerCase().startsWith('http://') ? 'http' : 'https';
-        const mimeSegment = isPlaylistUrl(stripped) ? '' : 'type=video/*;';
-        const intentUrl = hasHttp
-          ? ('intent://' + cleanNoScheme + '#Intent;scheme=' + scheme + ';' + mimeSegment + 'package=com.wiseplay;action=android.intent.action.VIEW;end')
-          : ('intent://' + stripped + '#Intent;scheme=wiseplay;package=com.wiseplay;action=android.intent.action.VIEW;end');
-        return { intentUrl: intentUrl, schemeUrl: raw, rawUrl: hasHttp ? stripped : raw };
-      }
-
-      const schemeMatch = raw.match(/^(https?):\/\/(.*)$/i);
-      if (schemeMatch) {
-        const scheme = schemeMatch[1].toLowerCase();
-        const rest = schemeMatch[2];
-        const mimeSegment = isPlaylistUrl(raw) ? '' : 'type=video/*;';
-        const intentUrl = 'intent://' + rest + '#Intent;scheme=' + scheme + ';' + mimeSegment + 'package=com.wiseplay;action=android.intent.action.VIEW;end';
-        const schemeUrl = 'wiseplay://' + raw;
-        return { intentUrl: intentUrl, schemeUrl: schemeUrl, rawUrl: raw };
-      }
-
-      return {
-        intentUrl: 'intent://' + raw + '#Intent;scheme=wiseplay;package=com.wiseplay;action=android.intent.action.VIEW;end',
-        schemeUrl: 'wiseplay://' + raw,
-        rawUrl: raw
-      };
-    }
-
-    function triggerExternalSchemeSilently(uri) {
-      if (!uri) return;
-      try {
-        const iframe = document.createElement('iframe');
-        iframe.style.display = 'none';
-        iframe.style.width = '0';
-        iframe.style.height = '0';
-        iframe.style.border = '0';
-        iframe.src = uri;
-        document.body.appendChild(iframe);
-        setTimeout(() => {
-          if (iframe && iframe.parentNode) {
-            iframe.parentNode.removeChild(iframe);
-          }
-        }, 2500);
-      } catch (e) {}
+      return (lower.startsWith('wiseplay://') && !isDirectMediaStreamUrl(stripped)) || (lower.startsWith('intent://') && lower.includes('com.wiseplay')) || lower.endsWith('.w3u');
     }
 
     function launchWiseplayApp(targetUrl) {
       const cleanUrl = String(targetUrl || '').trim();
-      if (!cleanUrl || cleanUrl === '#') return false;
-
-      const { intentUrl, schemeUrl, rawUrl } = buildWiseplayLaunchUrls(cleanUrl);
-
+      if (!cleanUrl || cleanUrl === '#' || cleanUrl.startsWith('about:')) return false;
       try {
-        if (window.Android) {
-          if (typeof window.Android.openWiseplay === 'function') {
-            window.Android.openWiseplay(rawUrl);
-            return true;
-          }
-          if (typeof window.Android.launchApp === 'function') {
-            window.Android.launchApp('com.wiseplay', rawUrl);
-            return true;
-          }
-          if (typeof window.Android.openExternal === 'function') {
-            window.Android.openExternal(intentUrl || rawUrl);
-            return true;
-          }
+        if (window.Android && typeof window.Android.openWiseplay === 'function') {
+          window.Android.openWiseplay(cleanUrl); return true;
         }
-      } catch (e) {}
-
-      try {
         const isAndroid = /Android/i.test(navigator.userAgent || '');
-        if (isAndroid && intentUrl) {
-          const tempLink = document.createElement('a');
-          tempLink.href = intentUrl;
-          tempLink.style.display = 'none';
-          document.body.appendChild(tempLink);
-          tempLink.click();
-          setTimeout(() => {
-            if (tempLink && tempLink.parentNode) tempLink.parentNode.removeChild(tempLink);
-          }, 1000);
+        if (isAndroid) {
+          const cleanNoScheme = cleanUrl.replace(/^wiseplay:\/\//i, '').replace(/^https?:\/\//i, '');
+          const intentUrl = 'intent://' + cleanNoScheme + '#Intent;scheme=https;package=com.wiseplay;action=android.intent.action.VIEW;end';
+          const a = document.createElement('a');
+          a.href = intentUrl; a.style.display = 'none';
+          document.body.appendChild(a); a.click();
+          setTimeout(() => a.remove(), 1000);
           return true;
         }
       } catch (e) {}
-
-      if (schemeUrl) {
-        triggerExternalSchemeSilently(schemeUrl);
-        return true;
-      }
-
       return false;
     }
-    // ==================== สิ้นสุดระบบเปิดแอป Wiseplay อัตโนมัติ ====================
 
     (function () {
-      const DEFAULT_CHANNELS = [
-        { id: "ch3", name: "ช่อง 3 HD (33)", category: "ฟรีทีวี", logo: "https://upload.wikimedia.org/wikipedia/th/thumb/a/a2/Channel_3_HD_logo.svg/300px-Channel_3_HD_logo.svg.png", url: "" },
-        { id: "ch7", name: "ช่อง 7 HD (35)", category: "ฟรีทีวี", logo: "https://upload.wikimedia.org/wikipedia/th/thumb/0/08/Channel_7_HD_Thailand_Logo.svg/300px-Channel_7_HD_Thailand_Logo.svg.png", url: "" },
-        { id: "ch9", name: "ช่อง 9 MCOT (30)", category: "ฟรีทีวี", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/MCOT_HD.svg/300px-MCOT_HD.svg.png", url: "" },
-        { id: "thairath", name: "ไทยรัฐทีวี 32 HD", category: "ข่าวสาร", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Thairath_TV_logo.png/300px-Thairath_TV_logo.png", url: "" },
-        { id: "amarintv", name: "อมรินทร์ทีวี 34 HD", category: "ทั่วไป", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Amarin_TV_HD_Logo.png/300px-Amarin_TV_HD_Logo.png", url: "" },
-        { id: "workpoint", name: "Workpoint 23", category: "บันเทิง", logo: "https://upload.wikimedia.org/wikipedia/th/thumb/7/7b/Workpoint_TV_logo.svg/300px-Workpoint_TV_logo.svg.png", url: "" },
-        { id: "mono29", name: "MONO 29", category: "ภาพยนตร์", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Mono29_logo.png/300px-Mono29_logo.png", url: "" },
-        { id: "one31", name: "ONE 31", category: "ละคร/ซีรีส์", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/One_31_logo.svg/300px-One_31_logo.svg.png", url: "" },
-        { id: "thaipbs", name: "Thai PBS HD", category: "ข่าวสาร", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Thai_PBS_logo.svg/300px-Thai_PBS_logo.svg.png", url: "" }
-      ];
-
-      const channels = [...DEFAULT_CHANNELS];
-
+      const channels = [];
       let activeChannelId = null;
       let activeEpisodeIndex = 0;
       let activePlayingStreamUrl = '';
@@ -2023,28 +879,23 @@
       let searchQuery = '';
       let hlsInstance = null;
       let mpegtsPlayer = null;
-      let wakeLockSentinel = null;
-      let activeSubtitleBlobUrl = null;
       let lastMultiWindowChannel = null;
+      let playbackSessionId = 0;
 
       const videoEl = document.getElementById('tv-video');
       const placeholderEl = document.getElementById('player-placeholder');
       const currentTitleEl = document.getElementById('current-title');
       const currentCatEl = document.getElementById('current-cat');
       const errorMsgEl = document.getElementById('error-msg');
-      const externalOpenBtn = document.getElementById('external-open-btn');
       const reopenAddonBtn = document.getElementById('reopen-addon-btn');
       const episodeBarEl = document.getElementById('episode-bar');
       const episodeBarTitleEl = document.getElementById('episode-bar-title');
       const episodeBarExpandBtn = document.getElementById('episode-bar-expand-btn');
       const episodeListEl = document.getElementById('episode-list');
-
       const searchInput = document.getElementById('search-input');
       const categoryTabs = document.getElementById('category-tabs');
       const channelListEl = document.getElementById('channel-list');
-      let currentExternalUrl = '';
 
-      // ==================== ตัวแปรสำหรับ External Playlist Multi-Window Add-on ====================
       const mwOverlay = document.getElementById('mw-addon-overlay');
       const mwBackBtn = document.getElementById('mw-back-btn');
       const mwCloseBtn = document.getElementById('mw-close-btn');
@@ -2052,403 +903,19 @@
       const mwBreadcrumbs = document.getElementById('mw-breadcrumbs');
       const mwSearchInput = document.getElementById('mw-search-input');
       const mwStatusInfo = document.getElementById('mw-status-info');
-      const mwReloadBtn = document.getElementById('mw-reload-btn');
-      const mwWiseplayBtn = document.getElementById('mw-wiseplay-btn');
       const mwContent = document.getElementById('mw-content');
-
       let mwWindowStack = [];
       let mwSearchQuery = '';
-      const playlistCache = new Map();
 
-      if (externalOpenBtn) {
-        externalOpenBtn.addEventListener('click', function (e) {
-          e.preventDefault();
-          if (!currentExternalUrl || currentExternalUrl === '#') {
-            return;
-          }
-          launchWiseplayApp(currentExternalUrl);
-        });
-      }
-
-      if (reopenAddonBtn) {
-        reopenAddonBtn.addEventListener('click', function () {
-          if (mwWindowStack.length > 0) {
-            openMultiWindowOverlay();
-          } else if (lastMultiWindowChannel) {
-            openChannelInMultiWindowAddon(lastMultiWindowChannel);
-          }
-        });
-      }
-
-      if (episodeBarExpandBtn) {
-        episodeBarExpandBtn.addEventListener('click', function () {
-          if (lastMultiWindowChannel) {
-            openChannelInMultiWindowAddon(lastMultiWindowChannel);
-          }
-        });
-      }
-
-      async function requestScreenWakeLock() {
-        try {
-          if ('wakeLock' in navigator && !wakeLockSentinel) {
-            wakeLockSentinel = await navigator.wakeLock.request('screen');
-            wakeLockSentinel.addEventListener('release', () => {
-              wakeLockSentinel = null;
-            });
-          }
-        } catch (e) {}
-      }
-
-      videoEl.addEventListener('play', requestScreenWakeLock);
-      document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible' && !videoEl.paused) {
-          requestScreenWakeLock();
-        }
-      });
-
-      async function fetchWithTimeout(url, timeoutMs = 7500) {
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), timeoutMs);
-        try {
-          const res = await fetch(url, { signal: controller.signal, cache: 'no-store' });
-          clearTimeout(timer);
-          return res;
-        } catch (err) {
-          clearTimeout(timer);
-          throw err;
-        }
-      }
-
-      // รองรับการดึงเพลย์ลิสต์ภายนอกทั้งโดยตรง และผ่าน CORS Proxy หลายตัวสำรองกันอัตโนมัติ
-      async function fetchTextWithFallback(targetUrl) {
-        const rawUrl = String(targetUrl || '').trim();
-        if (!rawUrl || rawUrl.startsWith('about:')) {
-          throw new Error('ลิงก์ไม่ถูกต้อง');
-        }
-        const cleanHttpUrl = rawUrl.replace(/^wiseplay:\/\//i, '');
-        const candidateUrls = [
-          cleanHttpUrl,
-          'https://corsproxy.io/?' + encodeURomponent(cleanHttpUrl),
-          'https://api.allorigins.win/raw?url=' + encodeURomponent(cleanHttpUrl),
-          'https://api.codetabs.com/v1/proxy?quest=' + encodeURomponent(cleanHttpUrl)
-        ];
-
-        for (const candidate of candidateUrls) {
-          try {
-            const res = await fetchWithTimeout(candidate, 8000);
-            if (res && res.ok) {
-              const txt = await res.text();
-              if (txt && txt.trim().length > 5) return txt.trim();
-            }
-          } catch (e) {}
-        }
-        throw new Error('เซิร์ฟเวอร์ปลายทางบล็อกการดึงข้อมูลจากหน้าเว็บ');
-      }
-
-      function parseM3U(m3uText) {
-        const lines = m3uText.split(/\r?\n/);
-        const list = [];
-        let currentName = '';
-        let currentLogo = '';
-        let currentGroup = '';
-        let currentReferer = '';
-        let currentUserAgent = '';
-
-        for (let i = 0; i < lines.length; i++) {
-          const line = lines[i].trim();
-          if (!line) continue;
-          if (line.startsWith('#EXTINF:')) {
-            const nameParts = line.split(',');
-            currentName = (nameParts[nameParts.length - 1] || 'ช่องรายการ').trim();
-            const logoMatch = line.match(/tvg-logo="([^"]+)"/i);
-            currentLogo = logoMatch ? logoMatch[1] : '';
-            const groupMatch = line.match(/group-title="([^"]+)"/i);
-            currentGroup = groupMatch ? groupMatch[1] : '';
-            const refMatch = line.match(/http-referrer="([^"]+)"/i);
-            if (refMatch) currentReferer = refMatch[1];
-          } else if (line.startsWith('#EXTVLCOPT:')) {
-            const refOpt = line.match(/http-referrer=(.*)$/i);
-            if (refOpt) currentReferer = refOpt[1].trim();
-            const uaOpt = line.match(/http-user-agent=(.*)$/i);
-            if (uaOpt) currentUserAgent = uaOpt[1].trim();
-          } else if (!line.startsWith('#') && (line.startsWith('http://') || line.startsWith('https://') || line.startsWith('wiseplay://') || line.startsWith('intent://'))) {
-            // รองรับกรณี M3U แนบ Header ท้ายลิงก์ด้วยเครื่องหมาย | เช่น url|Referer=xxx
-            let cleanLineUrl = line;
-            if (line.includes('|')) {
-              const parts = line.split('|');
-              cleanLineUrl = parts[0].trim();
-              const headerPart = parts.slice(1).join('|');
-              const rMatch = headerPart.match(/referer=([^&|]+)/i);
-              if (rMatch) currentReferer = decodeURIComponent(rMatch[1].trim());
-            }
-
-            list.push({
-              name: currentName || ('ตอนที่ ' + (list.length + 1)),
-              info: currentGroup || '',
-              image: currentLogo || '',
-              url: cleanLineUrl,
-              referer: currentReferer || '',
-              userAgent: currentUserAgent || ''
-            });
-            currentName = '';
-            currentLogo = '';
-            currentGroup = '';
-            currentReferer = '';
-            currentUserAgent = '';
-          }
-        }
-
-        const distinctGroups = Array.from(new Set(list.map(item => item.info).filter(Boolean)));
-        if (distinctGroups.length > 1 && list.length > 12) {
-          return distinctGroups.map(gName => {
-            const groupItems = list.filter(item => item.info === gName);
-            return {
-              name: gName,
-              info: groupItems.length + ' ตอน/รายการ',
-              image: (groupItems[0] && groupItems[0].image) || '',
-              isGroup: true,
-              children: groupItems
-            };
-          });
-        }
-
-        return list;
-      }
-
-      // [FIX 2] แปลงโครงสร้าง JSON/W3U แบบลำดับชั้น โดยสืบทอด referer/headers แต่ไม่บังคับล็อก wiseplay กับไฟล์วิดีโอที่เล่นบนเว็บได้
-      function parseHierarchicalNodesFromJson(obj, fallbackImage = '', inheritedReferer = '') {
-        if (!obj) return [];
-
-        if (Array.isArray(obj)) {
-          let arrNodes = [];
-          obj.forEach(item => {
-            arrNodes = arrNodes.concat(parseHierarchicalNodesFromJson(item, fallbackImage, inheritedReferer));
-          });
-          return arrNodes;
-        }
-
-        if (typeof obj === 'object') {
-          const nodeImage = obj.image || obj.logo || fallbackImage || '';
-          const nodeReferer = obj.referer || obj.referrer || (obj.headers && (obj.headers.referer || obj.headers.Referer)) || inheritedReferer || '';
-          const childNodes = [];
-
-          // 1. กรณีมี groups ย่อย (เช่น รายชื่อเรื่องซีรีส์ หรือ ซีซั่นย่อย)
-          if (Array.isArray(obj.groups) && obj.groups.length > 0) {
-            obj.groups.forEach((g, idx) => {
-              if (!g || typeof g !== 'object') return;
-              const gImg = g.image || g.logo || nodeImage || '';
-              const gRef = g.referer || g.referrer || (g.headers && (g.headers.referer || g.headers.Referer)) || nodeReferer || '';
-              const hasSubGroups = Array.isArray(g.groups) && g.groups.length > 0;
-              const hasSubStations = Array.isArray(g.stations) && g.stations.length > 0;
-              const gUrl = String(g.url || g.stream || g.link || g.file || g.src || '').trim();
-
-              if (hasSubGroups || hasSubStations) {
-                const subItems = parseHierarchicalNodesFromJson(g, gImg, gRef);
-                childNodes.push({
-                  name: g.name || ('หมวดย่อยที่ ' + (idx + 1)),
-                  info: g.info || (subItems.length + ' รายการ'),
-                  image: gImg,
-                  isGroup: true,
-                  children: subItems,
-                  url: gUrl,
-                  referer: gRef
-                });
-              } else if (gUrl) {
-                const isVideoExtG = isDirectMediaStreamUrl(gUrl);
-                // ถ้าเป็นอยู่ใน groups[] และไม่ได้มีนามสกุลไฟล์วิดีโอ (.m3u8/.mp4) ให้ถือว่าเป็นลิงก์เพลย์ลิสต์ย่อยของเรื่องนั้น (เช่น Final Table)
-                const isExtList = (g.import === true) || (!isVideoExtG && (g.import !== false || isPlaylistUrl(gUrl)));
-                childNodes.push({
-                  name: g.name || ('รายการที่ ' + (idx + 1)),
-                  info: g.info || (isExtList ? 'เพลย์ลิสต์ย่อย' : ''),
-                  image: gImg,
-                  url: gUrl,
-                  referer: gRef,
-                  subtitle: g.subtitle || '',
-                  player: isVideoExtG ? '' : (g.player || ''),
-                  wiseplay: isVideoExtG ? false : Boolean(g.wiseplay),
-                  isExternalPlaylist: isExtList
-                });
-              }
-            });
-          }
-
-          // 2. กรณีมี stations ย่อย (เช่น ตอนของซีรีส์ EP.1, EP.2, ...)
-          if (Array.isArray(obj.stations) && obj.stations.length > 0) {
-            obj.stations.forEach((st, idx) => {
-              if (!st || typeof st !== 'object') return;
-              const stUrl = String(st.url || st.stream || st.link || st.file || st.src || '').trim();
-              const stImg = st.image || st.logo || nodeImage || '';
-              const stRef = st.referer || st.referrer || (st.headers && (st.headers.referer || st.headers.Referer)) || nodeReferer || '';
-              const hasNested = (Array.isArray(st.stations) && st.stations.length > 0) || (Array.isArray(st.groups) && st.groups.length > 0);
-
-              if (hasNested) {
-                const nestedChildren = parseHierarchicalNodesFromJson(st, stImg, stRef);
-                childNodes.push({
-                  name: st.name || ('รายการที่ ' + (idx + 1)),
-                  info: st.info || (nestedChildren.length + ' รายการ'),
-                  image: stImg,
-                  isGroup: true,
-                  children: nestedChildren,
-                  referer: stRef
-                });
-              } else if (stUrl) {
-                const isVideoExt = isDirectMediaStreamUrl(stUrl);
-                const isExtList = (st.import === true) || (st.import !== false && !isVideoExt && isPlaylistUrl(stUrl));
-                childNodes.push({
-                  name: st.name || ('ตอนที่ ' + (idx + 1)),
-                  info: st.info || obj.name || '',
-                  image: stImg,
-                  url: stUrl,
-                  referer: stRef,
-                  subtitle: st.subtitle || '',
-                  player: isVideoExt ? '' : (st.player || ''),
-                  wiseplay: isVideoExt ? false : Boolean(st.wiseplay),
-                  isExternalPlaylist: isExtList
-                });
-              }
-            });
-          }
-
-          if (childNodes.length > 0) {
-            return childNodes;
-          }
-
-          const rootSingleUrl = String(obj.url || obj.stream || obj.link || obj.file || obj.src || '').trim();
-          if (rootSingleUrl) {
-            const isVideoExtRoot = isDirectMediaStreamUrl(rootSingleUrl);
-            const isExt = !isVideoExtRoot && isPlaylistUrl(rootSingleUrl);
-            return [{
-              name: obj.name || 'รายการ',
-              info: obj.info || '',
-              image: nodeImage,
-              url: rootSingleUrl,
-              referer: nodeReferer,
-              subtitle: obj.subtitle || '',
-              player: isVideoExtRoot ? '' : (obj.player || ''),
-              wiseplay: isVideoExtRoot ? false : Boolean(obj.wiseplay),
-              isExternalPlaylist: isExt
-            }];
-          }
-        }
-
-        return [];
-      }
-
-      function extractStationsFromJson(obj, parentName = '', inheritedReferer = '') {
-        let results = [];
-        if (!obj) return results;
-
-        if (Array.isArray(obj)) {
-          obj.forEach(item => {
-            results = results.concat(extractStationsFromJson(item, parentName, inheritedReferer));
-          });
-          return results;
-        }
-
-        if (typeof obj === 'object') {
-          const currentGroupName = obj.name || parentName || '';
-          const currentRef = obj.referer || obj.referrer || inheritedReferer || '';
-          if (Array.isArray(obj.stations)) {
-            obj.stations.forEach(st => {
-              const stUrl = st && (st.url || st.stream || st.link || st.file || st.src);
-              if (st && stUrl) {
-                const isVid = isDirectMediaStreamUrl(stUrl);
-                results.push({
-                  name: st.name || currentGroupName || 'ช่องรายการ',
-                  info: currentGroupName !== st.name ? currentGroupName : (st.info || ''),
-                  image: st.image || st.logo || obj.image || '',
-                  url: stUrl,
-                  referer: st.referer || st.referrer || currentRef || '',
-                  subtitle: st.subtitle || '',
-                  player: isVid ? '' : (st.player || ''),
-                  wiseplay: isVid ? false : Boolean(st.wiseplay)
-                });
-              }
-            });
-          }
-          if (Array.isArray(obj.groups)) {
-            obj.groups.forEach(g => {
-              results = results.concat(extractStationsFromJson(g, currentGroupName, currentRef));
-            });
-          }
-          const singleUrl = obj.url || obj.stream || obj.link || obj.file || obj.src;
-          if (!obj.stations && !obj.groups && singleUrl) {
-            const isVid = isDirectMediaStreamUrl(singleUrl);
-            results.push({
-              name: obj.name || 'ช่องรายการ',
-              info: parentName || obj.info || '',
-              image: obj.image || obj.logo || '',
-              url: singleUrl,
-              referer: currentRef,
-              subtitle: obj.subtitle || '',
-              player: isVid ? '' : (obj.player || ''),
-              wiseplay: isVid ? false : Boolean(obj.wiseplay)
-            });
-          }
-        }
-        return results;
-      }
-
-      async function fetchExternalPlaylist(playlistUrl) {
-        const text = await fetchTextWithFallback(playlistUrl);
-        if (text.startsWith('#EXTM3U') || text.includes('#EXTINF:')) {
-          return parseM3U(text);
-        }
-        try {
-          const json = JSON.parse(text);
-          return extractStationsFromJson(json);
-        } catch (e) {
-          return parseM3U(text);
-        }
-      }
-
-      async function fetchHierarchicalPlaylistNodes(playlistUrl, fallbackImg = '', forceReload = false) {
-        const cleanKey = String(playlistUrl || '').trim();
-        if (!forceReload && playlistCache.has(cleanKey)) {
-          return playlistCache.get(cleanKey);
-        }
-        const text = await fetchTextWithFallback(cleanKey);
-        let nodes = [];
-        if (text.startsWith('#EXTM3U') || text.includes('#EXTINF:')) {
-          nodes = parseM3U(text);
-        } else {
-          try {
-            const json = JSON.parse(text);
-            nodes = parseHierarchicalNodesFromJson(json, fallbackImg);
-          } catch (e) {
-            // กรณีไฟล์ตอบกลับมาเป็นลิงก์ m3u8 เดี่ยวๆ หรือข้อความธรรมดา
-            if (/^#EXTM3U/i.test(text) && (text.includes('#EXT-X-STREAM-INF') || text.includes('#EXT-X-TARGETDURATION'))) {
-              // นี่คือเนื้อหาไฟล์ HLS (.m3u8) โดยตรง ไม่ใช่เพลย์ลิสต์รายชื่อตอน
-              return [{
-                name: 'เล่นสตรีมหลัก',
-                info: 'HLS Stream',
-                image: fallbackImg,
-                url: cleanKey,
-                isDirectPlayable: true
-              }];
-            }
-            nodes = parseM3U(text);
-          }
-        }
-        if (nodes && nodes.length > 0) {
-          playlistCache.set(cleanKey, nodes);
-        }
-        return nodes;
-      }
-
-      function isExternalPlaylistItem(channel) {
-        if (!channel || !channel.url) return false;
-        if (channel.import === true) return true;
-        if (channel.import === false) return isPlaylistUrl(channel.url);
-        return isPlaylistUrl(channel.url);
+      function destroyActivePlayers() {
+        if (hlsInstance) { try { hlsInstance.destroy(); } catch (e) {} hlsInstance = null; }
+        if (mpegtsPlayer) { try { mpegtsPlayer.destroy(); } catch (e) {} mpegtsPlayer = null; }
       }
 
       function isSeriesMultiWindowChannel(channel) {
         if (!channel) return false;
         const cat = String(channel.category || '').trim();
-        const isSeriesCat = cat.includes('ซีรีส์') || cat.includes('ซีรี่') || cat.includes('ละคร') || cat.toLowerCase().includes('series');
-        if (!isSeriesCat) return false;
-        return true;
+        return cat.includes('ซีรีส์') || cat.includes('ซีรี่') || cat.includes('ละคร') || cat.includes('Movies') || cat.includes('ภาพยนตร์') || cat.includes('แนวตั้ง') || cat.toLowerCase().includes('series') || Boolean((channel.stations && channel.stations.length > 0) || (channel.groups && channel.groups.length > 0));
       }
 
       function normalizeItem(item, index) {
@@ -2458,14 +925,11 @@
         return {
           id: item._uid,
           name: item.name || 'ไม่มีชื่อรายการ',
-          category: item.category || ((hasStations || hasGroups) ? 'ละคร/ซีรีส์' : 'ทั่วไป'),
+          category: item.category || ((hasStations || hasGroups) ? 'ละครซีรีย์' : 'ทั่วไป'),
           logo: item.logo || item.image || (hasStations && item.stations[0].image) || (hasGroups && item.groups[0].image) || '',
           url: item.url || (hasStations ? (item.stations[0].url || '') : ''),
           referer: item.referer || item.referrer || '',
           subtitle: item.subtitle || '',
-          import: item.import,
-          player: item.player || item.app || '',
-          wiseplay: item.wiseplay || false,
           stations: hasStations ? item.stations : null,
           groups: hasGroups ? item.groups : null,
           rawObj: item,
@@ -2473,712 +937,180 @@
         };
       }
 
-      function flattenStationsFromNodes(nodes) {
-        let flat = [];
-        if (!Array.isArray(nodes)) return flat;
-        nodes.forEach(n => {
-          if (n.isGroup && Array.isArray(n.children)) {
-            flat = flat.concat(flattenStationsFromNodes(n.children));
-          } else if (n.url && !n.isExternalPlaylist) {
-            flat.push(n);
+      function parseHierarchicalNodesFromJson(obj, fallbackImage = '') {
+        if (!obj) return [];
+        if (Array.isArray(obj)) {
+          let arr = [];
+          obj.forEach(it => { arr = arr.concat(parseHierarchicalNodesFromJson(it, fallbackImage)); });
+          return arr;
+        }
+        if (typeof obj === 'object') {
+          const nodeImg = obj.image || obj.logo || fallbackImage || '';
+          const children = [];
+          if (Array.isArray(obj.groups) && obj.groups.length > 0) {
+            obj.groups.forEach((g, idx) => {
+              const gImg = g.image || g.logo || nodeImg;
+              const sub = parseHierarchicalNodesFromJson(g, gImg);
+              if (sub.length > 0) {
+                children.push({ name: g.name || ('หมวดที่ ' + (idx + 1)), info: sub.length + ' รายการ', image: gImg, isGroup: true, children: sub });
+              } else if (g.url) {
+                children.push({ name: g.name || ('รายการที่ ' + (idx + 1)), info: g.info || '', image: gImg, url: g.url });
+              }
+            });
           }
-        });
-        return flat;
+          if (Array.isArray(obj.stations) && obj.stations.length > 0) {
+            obj.stations.forEach((st, idx) => {
+              const stUrl = String(st.url || st.stream || st.link || st.file || st.src || '').trim();
+              if (stUrl) {
+                children.push({ name: st.name || ('ตอนที่ ' + (idx + 1)), info: st.info || obj.name || '', image: st.image || st.logo || nodeImg, url: stUrl });
+              }
+            });
+          }
+          return children;
+        }
+        return [];
       }
 
-      // ==================== ฟังก์ชันควบคุม External Playlist Multi-Window Add-on ====================
       function openMultiWindowOverlay() {
         if (!mwOverlay) return;
         mwOverlay.classList.add('active');
         renderCurrentMultiWindowView();
       }
-
       function closeMultiWindowOverlay() {
         if (!mwOverlay) return;
         mwOverlay.classList.remove('active');
       }
 
-      function pushMultiWindowView(viewObj) {
-        mwSearchQuery = '';
-        if (mwSearchInput) mwSearchInput.value = '';
-        mwWindowStack.push(viewObj);
-        openMultiWindowOverlay();
-      }
-
-      function popMultiWindowView() {
-        if (mwWindowStack.length > 1) {
-          mwSearchQuery = '';
-          if (mwSearchInput) mwSearchInput.value = '';
-          mwWindowStack.pop();
-          renderCurrentMultiWindowView();
-        } else {
-          closeMultiWindowOverlay();
-        }
-      }
-
-      function jumpToMultiWindowLevel(index) {
-        if (index >= 0 && index < mwWindowStack.length) {
-          mwSearchQuery = '';
-          if (mwSearchInput) mwSearchInput.value = '';
-          mwWindowStack = mwWindowStack.slice(0, index + 1);
-          renderCurrentMultiWindowView();
-        }
-      }
-
-      function renderMultiWindowState(htmlContent) {
-        if (!mwContent) return;
-        mwContent.innerHTML = htmlContent;
-      }
-
       function renderCurrentMultiWindowView() {
         if (mwWindowStack.length === 0) return;
         const currentView = mwWindowStack[mwWindowStack.length - 1];
-
-        if (mwTitleText) {
-          mwTitleText.textContent = currentView.title || 'รายการซีรีส์';
-        }
-
+        if (mwTitleText) mwTitleText.textContent = currentView.title || 'รายการ';
         if (mwBackBtn) {
-          mwBackBtn.onclick = () => popMultiWindowView();
-          mwBackBtn.innerHTML = mwWindowStack.length > 1 ? '<span>⬅️ ย้อนกลับ</span>' : '<span>⬅️ ปิดหน้าต่าง</span>';
+          mwBackBtn.onclick = () => {
+            if (mwWindowStack.length > 1) { mwWindowStack.pop(); renderCurrentMultiWindowView(); }
+            else closeMultiWindowOverlay();
+          };
         }
-
-        if (mwBreadcrumbs) {
-          mwBreadcrumbs.innerHTML = '';
-          mwWindowStack.forEach((win, idx) => {
-            if (idx > 0) {
-              const sep = document.createElement('span');
-              sep.textContent = '›';
-              sep.style.opacity = '0.5';
-              mwBreadcrumbs.appendChild(sep);
-            }
-            const crumbBtn = document.createElement('button');
-            crumbBtn.type = 'button';
-            const isLast = idx === mwWindowStack.length - 1;
-            crumbBtn.className = 'mw-crumb' + (isLast ? ' current' : '');
-            crumbBtn.textContent = win.title || ('หน้าต่าง ' + (idx + 1));
-            if (!isLast) {
-              crumbBtn.addEventListener('click', () => jumpToMultiWindowLevel(idx));
-            }
-            mwBreadcrumbs.appendChild(crumbBtn);
-          });
-        }
-
-        if (mwReloadBtn) {
-          if (currentView.sourceUrl) {
-            mwReloadBtn.style.display = 'inline-flex';
-            mwReloadBtn.onclick = () => loadExternalUrlIntoWindow(currentView, true);
-          } else {
-            mwReloadBtn.style.display = 'none';
-          }
-        }
-
-        if (mwWiseplayBtn) {
-          if (currentView.sourceUrl) {
-            mwWiseplayBtn.style.display = 'inline-flex';
-            mwWiseplayBtn.onclick = () => launchWiseplayApp(currentView.sourceUrl);
-          } else {
-            mwWiseplayBtn.style.display = 'none';
-          }
-        }
-
-        if (currentView.loading) {
-          if (mwStatusInfo) mwStatusInfo.textContent = '⏳ กำลังดึงข้อมูลเพลย์ลิสต์ภายนอก...';
-          renderMultiWindowState(
-            '<div class="mw-state-box">' +
-              '<div class="mw-spinner"></div>' +
-              '<div style="font-weight:600; color:#f8fafc;">กำลังเปิดเพลย์ลิสต์ภายนอก (External Playlist)...</div>' +
-              '<div style="font-size:0.8rem;">' + (currentView.title || '') + '</div>' +
-            '</div>'
-          );
-          return;
-        }
-
-        if (currentView.error) {
-          if (mwStatusInfo) mwStatusInfo.textContent = '⚠️ ไม่สามารถดึงรายการย่อยบนหน้าเว็บได้โดยตรง';
-          mwContent.innerHTML = '';
-          const box = document.createElement('div');
-          box.className = 'mw-state-box';
-          box.innerHTML =
-            '<div style="font-size:2.2rem;">🎬</div>' +
-            '<div style="font-weight:700; color:#f8fafc; font-size:1rem;">ไม่พบโครงสร้างเพลย์ลิสต์ย่อย หรือเซิร์ฟเวอร์จำกัดสิทธิ์</div>' +
-            '<div style="font-size:0.84rem; max-width:520px;">คุณสามารถเลือก <b>"ลองเล่นเป็นวิดีโอสตรีมบนหน้าเว็บ"</b> หรือเปิดผ่านแอป <b>Wiseplay</b> ได้จากปุ่มด้านล่างครับ</div>';
-
-          if (currentView.sourceUrl) {
-            const btnWrap = document.createElement('div');
-            btnWrap.style.cssText = 'display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:8px;';
-
-            const tryWebBtn = document.createElement('button');
-            tryWebBtn.type = 'button';
-            tryWebBtn.className = 'mw-close-btn';
-            tryWebBtn.style.background = '#10b981';
-            tryWebBtn.textContent = '▶️ ลองเล่นสตรีมนี้บนเว็บโดยตรง';
-            tryWebBtn.addEventListener('click', () => {
-              startPlaybackFromAddonItem({
-                name: currentView.title || 'รายการ',
-                url: currentView.sourceUrl,
-                image: currentView.fallbackImage || ''
-              }, currentView, []);
-            });
-            btnWrap.appendChild(tryWebBtn);
-
-            const openBtn = document.createElement('button');
-            openBtn.type = 'button';
-            openBtn.className = 'mw-close-btn';
-            openBtn.style.background = '#3b82f6';
-            openBtn.textContent = '📲 เปิดในแอป Wiseplay';
-            openBtn.addEventListener('click', () => launchWiseplayApp(currentView.sourceUrl));
-            btnWrap.appendChild(openBtn);
-
-            box.appendChild(btnWrap);
-          }
-          mwContent.appendChild(box);
-          return;
-        }
-
         const allItems = Array.isArray(currentView.items) ? currentView.items : [];
-        const filteredItems = allItems.filter(it => {
-          if (!mwSearchQuery) return true;
-          const q = mwSearchQuery.toLowerCase();
-          return String(it.name || '').toLowerCase().includes(q) || String(it.info || '').toLowerCase().includes(q);
-        });
-
-        const groupCount = filteredItems.filter(it => it.isGroup || it.isExternalPlaylist).length;
-        const epCount = filteredItems.length - groupCount;
-
-        if (mwStatusInfo) {
-          mwStatusInfo.textContent =
-            'แสดง ' + filteredItems.length + ' รายการ' +
-            (groupCount > 0 ? (' • ' + groupCount + ' แฟ้ม/เพลย์ลิสต์ย่อย') : '') +
-            (epCount > 0 ? (' • ' + epCount + ' ตอนรับชม') : '');
-        }
-
-        if (filteredItems.length === 0) {
-          renderMultiWindowState(
-            '<div class="mw-state-box">' +
-              '<div style="font-size:2rem;">🔍</div>' +
-              '<div>ไม่พบรายการหรือตอนที่ค้นหาในหน้าต่างนี้</div>' +
-            '</div>'
-          );
-          return;
-        }
+        const filtered = allItems.filter(it => !mwSearchQuery || String(it.name || '').toLowerCase().includes(mwSearchQuery.toLowerCase()));
+        if (mwStatusInfo) mwStatusInfo.textContent = 'แสดง ' + filtered.length + ' รายการ';
 
         const grid = document.createElement('div');
         grid.className = 'mw-grid';
-
-        filteredItems.forEach((item, idx) => {
-          const isFolder = Boolean(item.isGroup || item.isExternalPlaylist);
-          const isPlayingThis = !isFolder && item.url && item.url === activePlayingStreamUrl;
-
+        filtered.forEach((item, idx) => {
+          const isFolder = Boolean(item.isGroup);
           const card = document.createElement('div');
-          card.className = 'mw-card' + (isPlayingThis ? ' active-playing' : '');
-          card.setAttribute('role', 'button');
+          card.className = 'mw-card' + (!isFolder && item.url === activePlayingStreamUrl ? ' active-playing' : '');
           card.setAttribute('tabindex', '0');
-
-          const poster = document.createElement('div');
-          poster.className = 'mw-card-poster';
-
-          const badge = document.createElement('span');
-          badge.className = 'mw-card-type-tag' + (isFolder ? '' : ' ep');
-          badge.textContent = isFolder ? (item.isExternalPlaylist ? '🌐 เพลย์ลิสต์' : '📁 หมวด/เรื่อง') : ('▶ ตอนที่ ' + (idx + 1));
-          poster.appendChild(badge);
-
-          if (item.image) {
-            const img = document.createElement('img');
-            img.src = item.image.trim();
-            img.alt = item.name || '';
-            img.loading = 'lazy';
-            img.addEventListener('error', () => {
-              img.remove();
-              const fallbackIcon = document.createElement('div');
-              fallbackIcon.className = 'mw-card-icon';
-              fallbackIcon.textContent = isFolder ? '🗂️' : '🎬';
-              poster.appendChild(fallbackIcon);
-            });
-            poster.appendChild(img);
-          } else {
-            const icon = document.createElement('div');
-            icon.className = 'mw-card-icon';
-            icon.textContent = isFolder ? '🗂️' : '🎬';
-            poster.appendChild(icon);
-          }
-
-          const titleEl = document.createElement('div');
-          titleEl.className = 'mw-card-title';
-          titleEl.textContent = item.name || ('รายการที่ ' + (idx + 1));
-
-          const subEl = document.createElement('div');
-          subEl.className = 'mw-card-sub';
-          if (item.isGroup && Array.isArray(item.children)) {
-            subEl.textContent = item.info || (item.children.length + ' รายการย่อย');
-          } else if (item.isExternalPlaylist) {
-            subEl.textContent = item.info || 'คลิกเพื่อเปิดหน้าต่างเพลย์ลิสต์ย่อย';
-          } else {
-            subEl.textContent = isPlayingThis ? '🟢 กำลังเล่นตอนนี้' : (item.info || 'คลิกเพื่อเริ่มเล่น');
-          }
-
-          card.appendChild(poster);
-          card.appendChild(titleEl);
-          card.appendChild(subEl);
-
-          card.addEventListener('click', () => handleMultiWindowItemClick(item, currentView, allItems));
+          card.innerHTML = `
+            <div class="mw-card-poster">
+              <span class="mw-card-type-tag ${isFolder ? '' : 'ep'}">${isFolder ? '📁 หมวด/เรื่อง' : ('▶ ตอนที่ ' + (idx + 1))}</span>
+              ${item.image ? `<img src="${item.image}" alt="" loading="lazy">` : `<div class="mw-card-icon">${isFolder ? '🗂️' : '🎬'}</div>`}
+            </div>
+            <div class="mw-card-title">${item.name || ('รายการที่ ' + (idx + 1))}</div>
+            <div class="mw-card-sub">${item.info || (isFolder ? 'คลิกเพื่อเปิดดูตอน' : 'คลิกเพื่อเล่น')}</div>
+          `;
+          card.onclick = () => {
+            if (isFolder && Array.isArray(item.children)) {
+              mwWindowStack.push({ title: item.name, items: item.children, parentChannel: currentView.parentChannel });
+              renderCurrentMultiWindowView();
+            } else if (item.url) {
+              const parentCh = currentView.parentChannel || lastMultiWindowChannel || { name: currentView.title, category: 'ละครซีรีย์' };
+              const playable = allItems.filter(x => !x.isGroup && x.url);
+              if (playable.length > 0) {
+                parentCh.stations = playable;
+                activeEpisodeIndex = Math.max(0, playable.indexOf(item));
+                renderEpisodes(parentCh);
+              }
+              placeholderEl.style.display = 'none';
+              videoEl.classList.add('active');
+              currentTitleEl.textContent = (parentCh.name || '') + ' - ' + (item.name || '');
+              currentCatEl.textContent = 'หมวดหมู่: ' + (parentCh.category || 'ละครซีรีย์');
+              if (reopenAddonBtn) reopenAddonBtn.style.display = 'inline-block';
+              if (episodeBarExpandBtn) episodeBarExpandBtn.style.display = 'inline-block';
+              closeMultiWindowOverlay();
+              loadStreamUrl(item.url);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+          };
           grid.appendChild(card);
         });
-
         mwContent.innerHTML = '';
         mwContent.appendChild(grid);
       }
 
-      async function loadExternalUrlIntoWindow(viewObj, forceReload = false) {
-        if (!viewObj || !viewObj.sourceUrl) return;
-        viewObj.loading = true;
-        viewObj.error = false;
-        renderCurrentMultiWindowView();
-
-        try {
-          const nodes = await fetchHierarchicalPlaylistNodes(viewObj.sourceUrl, viewObj.fallbackImage || '', forceReload);
-          if (nodes && nodes.length > 0) {
-            // หากไฟล์ที่ดึงมาเป็นไฟล์ .m3u8 สตรีมวิดีโอโดยตรง ให้สั่งเล่นทันที
-            if (nodes.length === 1 && nodes[0].isDirectPlayable) {
-              viewObj.loading = false;
-              startPlaybackFromAddonItem({
-                name: viewObj.title || 'รายการ',
-                url: viewObj.sourceUrl,
-                image: viewObj.fallbackImage || ''
-              }, viewObj, []);
-              return;
-            }
-
-            viewObj.items = nodes;
-            viewObj.loading = false;
-            viewObj.error = false;
-
-            if (viewObj.parentChannel) {
-              const flat = flattenStationsFromNodes(nodes);
-              if (flat.length > 0) {
-                viewObj.parentChannel.stations = flat;
-                renderEpisodes(viewObj.parentChannel);
-              }
-            }
-            renderCurrentMultiWindowView();
-          } else {
-            viewObj.loading = false;
-            viewObj.error = true;
-            renderCurrentMultiWindowView();
-          }
-        } catch (err) {
-          viewObj.loading = false;
-          viewObj.error = true;
-          renderCurrentMultiWindowView();
-        }
-      }
-
-      function startPlaybackFromAddonItem(item, currentView, siblingItems) {
-        if (!item || !item.url) return;
-        const parentCh = (currentView && currentView.parentChannel) || lastMultiWindowChannel || {
-          id: 'series_addon',
-          name: (currentView && currentView.title) || 'ละคร/ซีรีส์',
-          category: 'ละคร/ซีรีส์'
-        };
-
-        const playableSiblings = (siblingItems || []).filter(it => !it.isGroup && !it.isExternalPlaylist && it.url);
-        if (playableSiblings.length > 0) {
-          parentCh.stations = playableSiblings;
-          const epIdx = playableSiblings.indexOf(item);
-          activeEpisodeIndex = epIdx >= 0 ? epIdx : 0;
-          renderEpisodes(parentCh);
-        }
-
-        activePlayingStreamUrl = item.url;
-        placeholderEl.style.display = 'none';
-        videoEl.classList.add('active');
-
-        const seriesTitle = (currentView && currentView.title) || parentCh.name || 'ละคร/ซีรีส์';
-        const epTitle = item.name || 'ตอนรับชม';
-        currentTitleEl.textContent = seriesTitle === epTitle ? epTitle : (seriesTitle + ' - ' + epTitle);
-        currentCatEl.textContent = 'หมวดหมู่: ' + (parentCh.category || 'ละคร/ซีรีส์') + (item.info ? ' (' + item.info + ')' : '');
-
-        if (reopenAddonBtn) reopenAddonBtn.style.display = 'inline-block';
-        if (episodeBarExpandBtn) episodeBarExpandBtn.style.display = 'inline-block';
-
-        showPlayerError('');
-        loadStreamUrl(item.url, item.subtitle, item);
-        closeMultiWindowOverlay();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-
-      function handleMultiWindowItemClick(item, currentView, siblingItems) {
-        if (!item) return;
-
-        // 1. กรณีเป็นโฟลเดอร์/กลุ่มย่อย (Multi-Window ระดับถัดไป)
-        if (item.isGroup && Array.isArray(item.children) && item.children.length > 0) {
-          pushMultiWindowView({
-            title: item.name || 'หมวดย่อย',
-            items: item.children,
-            sourceUrl: item.url || '',
-            fallbackImage: item.image || currentView.fallbackImage || '',
-            parentChannel: currentView.parentChannel
-          });
-          return;
-        }
-
-        // 2. กรณีเป็นลิงก์เพลย์ลิสต์ภายนอกซ้อนข้างใน (Nested External Playlist เช่น เรื่อง Final Table ที่เก็บลิงก์แยก)
-        if ((item.isExternalPlaylist || (!isDirectMediaStreamUrl(item.url) && isPlaylistUrl(item.url))) && item.url) {
-          const newView = {
-            title: item.name || 'เพลย์ลิสต์ย่อย',
-            items: [],
-            sourceUrl: item.url,
-            fallbackImage: item.image || currentView.fallbackImage || '',
-            parentChannel: currentView.parentChannel,
-            loading: true
-          };
-          pushMultiWindowView(newView);
-          loadExternalUrlIntoWindow(newView, false);
-          return;
-        }
-
-        // 3. กรณีเป็นตอนของซีรีส์ หรือช่องสตรีม ให้เริ่มเล่นในเครื่องเล่นหลักทันที
-        if (item.url) {
-          startPlaybackFromAddonItem(item, currentView, siblingItems);
-        }
-      }
-
-      // [FIX 3] เปิดช่องในหมวดละคร/ซีรีส์ ด้วยระบบ External Playlist Multi-Window Add-on
-      async function openChannelInMultiWindowAddon(channel) {
-        if (!channel) return;
+      function openChannelInMultiWindowAddon(channel) {
         activeChannelId = channel.id;
         lastMultiWindowChannel = channel;
         renderChannels();
-
         if (reopenAddonBtn) reopenAddonBtn.style.display = 'inline-block';
         if (episodeBarExpandBtn) episodeBarExpandBtn.style.display = 'inline-block';
-
         mwWindowStack = [];
-
-        const rawSource = channel.rawObj || channel;
-        const preloadedNodes = parseHierarchicalNodesFromJson(rawSource, channel.logo, channel.referer || '');
-        const hasMultipleOrNested =
-          preloadedNodes.length > 1 ||
-          (preloadedNodes.length === 1 && (preloadedNodes[0].isGroup || preloadedNodes[0].isExternalPlaylist));
-
-        if (hasMultipleOrNested) {
-          pushMultiWindowView({
-            title: channel.name,
-            items: preloadedNodes,
-            sourceUrl: isPlaylistUrl(channel.url) ? channel.url : '',
-            fallbackImage: channel.logo,
-            parentChannel: channel
-          });
-          return;
+        const nodes = parseHierarchicalNodesFromJson(channel.rawObj || channel, channel.logo);
+        if (nodes.length > 0) {
+          mwWindowStack.push({ title: channel.name, items: nodes, parentChannel: channel });
+          openMultiWindowOverlay();
+        } else if (channel.url) {
+          placeholderEl.style.display = 'none';
+          videoEl.classList.add('active');
+          currentTitleEl.textContent = channel.name;
+          currentCatEl.textContent = 'หมวดหมู่: ' + channel.category;
+          loadStreamUrl(channel.url);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
         }
-
-        // หากมี URL เดียว และเป็นลิงก์เพลย์ลิสต์ภายนอก หรือไม่ใช่ไฟล์วิดีโอโดยตรง ให้ลองโหลดแตกตอนย่อยก่อนเสมอ
-        const isDirectMedia = isDirectMediaStreamUrl(channel.url || '');
-        if (channel.url && (isExternalPlaylistItem(channel) || isPlaylistUrl(channel.url) || !isDirectMedia)) {
-          const rootView = {
-            title: channel.name,
-            items: [],
-            sourceUrl: channel.url,
-            fallbackImage: channel.logo,
-            parentChannel: channel,
-            loading: true
-          };
-          pushMultiWindowView(rootView);
-          await loadExternalUrlIntoWindow(rootView, false);
-          return;
-        }
-
-        const singleNode = {
-          name: channel.name,
-          info: 'คลิกเพื่อรับชมสตรีมสด / รายการนี้',
-          image: channel.logo,
-          url: channel.url,
-          referer: channel.referer || '',
-          subtitle: channel.subtitle,
-          player: channel.player,
-          wiseplay: channel.wiseplay
-        };
-        pushMultiWindowView({
-          title: channel.name,
-          items: [singleNode],
-          sourceUrl: '',
-          fallbackImage: channel.logo,
-          parentChannel: channel
-        });
       }
 
-      if (mwCloseBtn) {
-        mwCloseBtn.addEventListener('click', closeMultiWindowOverlay);
-      }
-
-      if (mwOverlay) {
-        mwOverlay.addEventListener('click', function (e) {
-          if (e.target === mwOverlay) {
-            closeMultiWindowOverlay();
-          }
-        });
-      }
-
+      if (mwCloseBtn) mwCloseBtn.onclick = closeMultiWindowOverlay;
+      if (reopenAddonBtn) reopenAddonBtn.onclick = openMultiWindowOverlay;
+      if (episodeBarExpandBtn) episodeBarExpandBtn.onclick = openMultiWindowOverlay;
       if (mwSearchInput) {
-        mwSearchInput.addEventListener('input', function (e) {
+        mwSearchInput.addEventListener('input', (e) => {
           mwSearchQuery = e.target.value || '';
           renderCurrentMultiWindowView();
         });
       }
-      // ==================== สิ้นสุดฟังก์ชัน External Playlist Multi-Window Add-on ====================
 
-      function showPlayerError(msg, externalUrl = '', autoOpenWiseplay = false) {
-        if (msg) {
-          errorMsgEl.textContent = msg;
-          errorMsgEl.classList.add('visible');
-        } else {
-          errorMsgEl.textContent = '';
-          errorMsgEl.classList.remove('visible');
-        }
-        if (externalUrl) {
-          currentExternalUrl = externalUrl;
-          externalOpenBtn.style.display = 'inline-block';
-          if (autoOpenWiseplay) {
-            launchWiseplayApp(externalUrl);
-          }
-        } else {
-          currentExternalUrl = '';
-          externalOpenBtn.style.display = 'none';
-        }
-      }
+      function loadStreamUrl(streamUrl) {
+        playbackSessionId++;
+        const currentSession = playbackSessionId;
+        destroyActivePlayers();
+        let url = String(streamUrl || '').trim();
+        if (!url) return;
+        if (url.includes('|')) url = url.split('|')[0].trim();
+        activePlayingStreamUrl = url;
 
-      async function attachSubtitle(subUrl) {
-        if (activeSubtitleBlobUrl) {
-          try { URL.revokeObjectURL(activeSubtitleBlobUrl); } catch (e) {}
-          activeSubtitleBlobUrl = null;
+        if (isWiseplayRequiredItem(url)) {
+          launchWiseplayApp(url);
+          return;
         }
-        Array.from(videoEl.querySelectorAll('track')).forEach(t => t.remove());
-        if (!subUrl) return;
-        try {
-          const text = await fetchTextWithFallback(subUrl);
-          let vttText = text;
-          if (!vttText.trim().startsWith('WEBVTT')) {
-            vttText = 'WEBVTT\n\n' + vttText.replace(/(\d{2}:\d{2}:\d{2}),(\d{3})/g, '$1.$2');
-          }
-          const track = document.createElement('track');
-          track.kind = 'subtitles';
-          track.label = 'ไทย';
-          track.srclang = 'th';
-          activeSubtitleBlobUrl = URL.createObjectURL(new Blob([vttText], { type: 'text/vtt' }));
-          track.src = activeSubtitleBlobUrl;
-          track.default = true;
-          videoEl.appendChild(track);
-        } catch (e) {
-          const track = document.createElement('track');
-          track.kind = 'subtitles';
-          track.label = 'ไทย';
-          track.srclang = 'th';
-          track.src = subUrl;
-          track.default = true;
-          videoEl.appendChild(track);
-        }
-      }
 
-      function destroyActivePlayers() {
-        if (hlsInstance) {
-          try { hlsInstance.destroy(); } catch (e) {}
-          hlsInstance = null;
-        }
-        if (mpegtsPlayer) {
-          try {
-            mpegtsPlayer.pause();
-            mpegtsPlayer.unload();
-            mpegtsPlayer.detachMediaElement();
-            mpegtsPlayer.destroy();
-          } catch (e) {}
-          mpegtsPlayer = null;
-        }
-      }
-
-      // [FIX 4] ระบบเล่น HLS ที่ฉลาดขึ้น: รองรับการสลับ ReferrerPolicy, อัปเกรด HTTPS และสลับใช้ CORS Proxy อัตโนมัติเมื่อโหลดตรงไม่ผ่าน
-      function tryHlsOrNativeFallback(url, isExplicitHls = false, stationObj = null, attemptStage = 0) {
-        const cleanOrigUrl = String(url || '').trim().replace(/^wiseplay:\/\//i, '');
-        if (!cleanOrigUrl) return;
-
-        // กำหนด URL ตามลำดับการพยายาม (Attempt Stage)
-        // Stage 0: โหลดตรงด้วย referrerpolicy ปัจจุบัน
-        // Stage 1: สลับ referrerpolicy (no-referrer <-> origin) แล้วโหลดตรงอีกครั้ง (ช่วยแก้ปัญหาเซิร์ฟเวอร์บล็อก Referer หรือบังคับต้องมี Origin)
-        // Stage 2: หากเป็น http:// บนหน้าเว็บ https:// ให้ลองอัปเกรดเป็น https://
-        // Stage 3: ลองโหลดผ่าน CORS Proxy (corsproxy.io)
-        let targetStreamUrl = cleanOrigUrl;
-
-        if (attemptStage === 1) {
-          const currentPolicy = videoEl.getAttribute('referrerpolicy') || 'no-referrer';
-          videoEl.setAttribute('referrerpolicy', currentPolicy === 'no-referrer' ? 'origin' : 'no-referrer');
-        } else if (attemptStage === 2) {
-          if (window.location.protocol === 'https:' && /^http:\/\//i.test(cleanOrigUrl)) {
-            targetStreamUrl = cleanOrigUrl.replace(/^http:\/\//i, 'https://');
-          } else {
-            return tryHlsOrNativeFallback(cleanOrigUrl, isExplicitHls, stationObj, 3);
-          }
-        } else if (attemptStage === 3) {
-          targetStreamUrl = 'https://corsproxy.io/?' + encodeURomponent(cleanOrigUrl);
+        const lowerUrl = url.toLowerCase();
+        if (/\.(mp4|mkv|webm|mov)($|\?|#)/i.test(lowerUrl)) {
+          videoEl.src = url;
+          videoEl.load();
+          videoEl.play().catch(() => {});
+          return;
         }
 
         if (window.Hls && window.Hls.isSupported()) {
-          destroyActivePlayers();
-          let manifestLoaded = false;
-
-          hlsInstance = new window.Hls({
-            enableWorker: true,
-            lowLatencyMode: false,
-            xhrSetup: function (xhr) {
-              xhr.withCredentials = false;
-            }
-          });
-
-          hlsInstance.loadSource(targetStreamUrl);
+          hlsInstance = new window.Hls({ enableWorker: true });
+          hlsInstance.loadSource(url);
           hlsInstance.attachMedia(videoEl);
-
           hlsInstance.on(window.Hls.Events.MANIFEST_PARSED, () => {
-            manifestLoaded = true;
-            showPlayerError('');
-            // แสดงปุ่มเปิดในแอปภายนอกสำรองไว้เผื่อผู้ใช้ต้องการสลับไปดูใน Wiseplay
-            currentExternalUrl = cleanOrigUrl;
-            if (externalOpenBtn) externalOpenBtn.style.display = 'inline-block';
+            if (currentSession !== playbackSessionId) return;
             videoEl.play().catch(() => {});
           });
-
-          hlsInstance.on(window.Hls.Events.ERROR, (event, data) => {
+          hlsInstance.on(window.Hls.Events.ERROR, (ev, data) => {
             if (data && data.fatal) {
-              if (data.type === window.Hls.ErrorTypes.MEDIA_ERROR) {
-                hlsInstance.recoverMediaError();
-              } else if (!manifestLoaded && attemptStage < 3) {
-                // ลองวิธีถัดไปโดยอัตโนมัติ
-                destroyActivePlayers();
-                tryHlsOrNativeFallback(cleanOrigUrl, isExplicitHls, stationObj, attemptStage + 1);
-              } else {
-                destroyActivePlayers();
-                videoEl.src = cleanOrigUrl;
-                videoEl.load();
-                videoEl.play().catch(() => {
-                  const hasRef = stationObj && stationObj.referer;
-                  const errNote = hasRef
-                    ? '⚠️ เซิร์ฟเวอร์ของเรื่องนี้ล็อกค่า Referer (' + stationObj.referer + ') กรุณากดปุ่มด้านขวาเพื่อเปิดดูในแอป Wiseplay'
-                    : '⚠️ ไม่สามารถโหลดสตรีมบนเบราว์เซอร์ได้โดยตรง คุณสามารถกดปุ่มด้านขวาเพื่อเปิดในแอป Wiseplay';
-                  showPlayerError(errNote, cleanOrigUrl, false);
-                });
-              }
+              destroyActivePlayers();
+              videoEl.src = url;
+              videoEl.play().catch(() => launchWiseplayApp(url));
             }
           });
-        } else if (videoEl.canPlayType('application/vnd.apple.mpegurl')) {
-          videoEl.src = targetStreamUrl;
-          videoEl.addEventListener('loadedmetadata', () => {
-            showPlayerError('');
-            videoEl.play().catch(() => {});
-          }, { once: true });
         } else {
-          videoEl.src = cleanOrigUrl;
-          videoEl.load();
-          videoEl.play().catch(() => {
-            showPlayerError('📲 สตรีมนี้ต้องใช้แอปภายนอก กรุณากดปุ่มด้านขวาเพื่อเปิดในแอป Wiseplay', cleanOrigUrl, false);
-          });
-        }
-      }
-
-      // [FIX 5] ปรับปรุง loadStreamUrl ให้จัดการลิงก์ซีรีส์ทุกชนิดได้อย่างถูกต้อง
-      function loadStreamUrl(streamUrl, subtitleUrl, stationOrChannelObj = null) {
-        destroyActivePlayers();
-        let url = (streamUrl || '').trim();
-        if (!url || url.startsWith('about:')) {
-          showPlayerError('ไม่พบลิงก์สตรีมสำหรับรายการนี้');
-          return;
-        }
-
-        // รองรับกรณี URL มี |Referer=... ต่อท้ายมาในสตริง
-        let extractedInlineReferer = '';
-        if (url.includes('|')) {
-          const parts = url.split('|');
-          url = parts[0].trim();
-          const headerStr = parts.slice(1).join('|');
-          const rMatch = headerStr.match(/referer=([^&|]+)/i);
-          if (rMatch) extractedInlineReferer = decodeURIComponent(rMatch[1].trim());
-        }
-
-        // ลอก wiseplay:// ออกหากข้างในเป็น http/https เพื่อให้เล่นบนหน้าเว็บได้
-        if (/^wiseplay:\/\/https?:\/\//i.test(url)) {
-          url = url.replace(/^wiseplay:\/\//i, '');
-        }
-
-        activePlayingStreamUrl = url;
-
-        if (isWiseplayRequiredItem(stationOrChannelObj || url)) {
-          videoEl.pause();
-          videoEl.removeAttribute('src');
-          showPlayerError('📲 กำลังเปิดลิงก์ในแอป Wiseplay อัตโนมัติ (หรือกดปุ่มด้านขวาเพื่อเปิดอีกครั้ง)', url, true);
-          return;
-        }
-
-        if (url.toLowerCase().includes('.mpd')) {
-          showPlayerError('⚠️ ช่องนี้เข้ารหัส DRM (.mpd) กำลังเปิดในแอป Wiseplay / ภายนอกอัตโนมัติ', url, true);
-          return;
-        }
-
-        attachSubtitle(subtitleUrl);
-
-        // ตั้งค่า referrerpolicy เริ่มต้น: หากรายการระบุ referer มาให้ใช้ origin ก่อน, ถ้าไม่มีให้ใช้ no-referrer
-        const itemReferer = extractedInlineReferer || (stationOrChannelObj && typeof stationOrChannelObj === 'object' ? (stationOrChannelObj.referer || stationOrChannelObj.referrer || '') : '');
-        if (stationOrChannelObj && typeof stationOrChannelObj === 'object' && extractedInlineReferer && !stationOrChannelObj.referer) {
-          stationOrChannelObj.referer = extractedInlineReferer;
-        }
-        videoEl.setAttribute('referrerpolicy', itemReferer ? 'origin' : 'no-referrer');
-
-        // แสดงปุ่มเปิดในแอปภายนอกไว้เสมอเผื่อผู้ใช้ต้องการกดเปิดใน Wiseplay เอง
-        currentExternalUrl = url;
-        if (externalOpenBtn) externalOpenBtn.style.display = 'inline-block';
-
-        const lowerUrl = url.toLowerCase();
-        const isRawTs = isRawMpegTsStreamUrl(url);
-        const isDirectVideoFile = /\.(mp4|mkv|webm|mov|ogg)($|\?|#)/i.test(lowerUrl);
-        const isHls = lowerUrl.includes('.m3u8') || lowerUrl.includes('m3u8') || lowerUrl.includes('hls') || lowerUrl.includes('master.txt') || lowerUrl.includes('chunklist');
-
-        if (isDirectVideoFile) {
           videoEl.src = url;
-          videoEl.load();
-          videoEl.play().catch(() => {
-            // ลองสลับ referrerpolicy อีกครั้งสำหรับไฟล์ MP4
-            const curPol = videoEl.getAttribute('referrerpolicy');
-            videoEl.setAttribute('referrerpolicy', curPol === 'no-referrer' ? 'origin' : 'no-referrer');
-            videoEl.src = url;
-            videoEl.load();
-            videoEl.play().catch(() => {
-              showPlayerError('📲 ไม่สามารถเล่นไฟล์วิดีโอนี้บนเบราว์เซอร์ได้โดยตรง กรุณากดปุ่มด้านขวาเพื่อเปิดในแอป Wiseplay', url, false);
-            });
-          });
-          return;
+          videoEl.play().catch(() => launchWiseplayApp(url));
         }
-
-        if (isRawTs && window.mpegts && window.mpegts.isSupported()) {
-          try {
-            mpegtsPlayer = window.mpegts.createPlayer({
-              type: 'mpegts',
-              isLive: true,
-              url: url,
-              cors: true
-            }, {
-              enableWorker: true,
-              enableStashBuffer: false,
-              stashInitialSize: 128
-            });
-            mpegtsPlayer.attachMediaElement(videoEl);
-            mpegtsPlayer.load();
-            mpegtsPlayer.play().catch(() => {});
-            mpegtsPlayer.on(window.mpegts.Events.ERROR, () => {
-              destroyActivePlayers();
-              tryHlsOrNativeFallback(url, isHls, stationOrChannelObj, 0);
-            });
-            return;
-          } catch (err) {
-            destroyActivePlayers();
-          }
-        }
-
-        tryHlsOrNativeFallback(url, isHls, stationOrChannelObj, 0);
       }
 
       function renderEpisodes(channel) {
@@ -3190,106 +1122,38 @@
         episodeBarEl.classList.add('visible');
         episodeBarTitleEl.textContent = 'เลือกช่องย่อย / ตอน (' + channel.stations.length + ' รายการ)';
         episodeListEl.innerHTML = '';
-
         channel.stations.forEach((st, idx) => {
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'ep-btn' + (idx === activeEpisodeIndex ? ' active' : '');
-          const epName = st.name || ('รายการที่ ' + (idx + 1));
-          const titleSpan = document.createElement('span');
-          titleSpan.textContent = epName;
-          btn.appendChild(titleSpan);
-          if (st.info) {
-            const subSpan = document.createElement('span');
-            subSpan.className = 'ep-btn-sub';
-            subSpan.textContent = st.info;
-            btn.appendChild(subSpan);
-          }
-          btn.addEventListener('click', () => {
+          btn.textContent = st.name || ('ตอนที่ ' + (idx + 1));
+          btn.onclick = () => {
             activeEpisodeIndex = idx;
-            currentTitleEl.textContent = channel.name + ' - ' + epName;
-            currentCatEl.textContent = 'หมวดหมู่: ' + channel.category + (st.info ? ' (' + st.info + ')' : '');
-            showPlayerError('');
-            loadStreamUrl(st.url, st.subtitle, st);
+            currentTitleEl.textContent = channel.name + ' - ' + btn.textContent;
+            loadStreamUrl(st.url);
             renderEpisodes(channel);
-          });
+          };
           episodeListEl.appendChild(btn);
         });
       }
 
-      async function playChannel(channel) {
+      function playChannel(channel) {
         if (!channel) return;
-
-        // หากอยู่ในหมวดละคร/ซีรีส์ ให้เปิดผ่าน External Playlist Multi-Window Add-on
-        if (isSeriesMultiWindowChannel(channel)) {
+        if (isSeriesMultiWindowChannel(channel) && ((channel.stations && channel.stations.length > 0) || (channel.groups && channel.groups.length > 0))) {
           openChannelInMultiWindowAddon(channel);
           return;
         }
-
         activeChannelId = channel.id;
         activeEpisodeIndex = 0;
         window.scrollTo({ top: 0, behavior: 'smooth' });
-
         placeholderEl.style.display = 'none';
         videoEl.classList.add('active');
         currentTitleEl.textContent = channel.name;
         currentCatEl.textContent = 'หมวดหมู่: ' + channel.category;
-        renderChannels();
-
-        if (isWiseplayRequiredItem(channel) && (!channel.stations || channel.stations.length === 0)) {
-          destroyActivePlayers();
-          videoEl.pause();
-          videoEl.removeAttribute('src');
-          episodeBarEl.classList.remove('visible');
-          currentCatEl.textContent = 'เพลย์ลิสต์ภายนอก (สำหรับแอป Wiseplay / IPTV)';
-          showPlayerError('📲 ลิงก์นี้ต้องใช้แอป Wiseplay ระบบกำลังเปิดแอป Wiseplay ให้โดยอัตโนมัติ (หรือกดปุ่มด้านขวาเพื่อเปิดซ้ำ)', channel.url, true);
-          return;
-        }
-
-        if ((!channel.stations || channel.stations.length === 0) && isExternalPlaylistItem(channel)) {
-          showPlayerError('⏳ กำลังดึงรายชื่อช่องจากเพลย์ลิสต์ ' + channel.name + ' กรุณารอสักครู่...', '', false);
-          try {
-            const subStations = await fetchExternalPlaylist(channel.url);
-            if (subStations && subStations.length > 0) {
-              channel.stations = subStations;
-              if (typeof channel.rawIndex === 'number' && channels[channel.rawIndex]) {
-                channels[channel.rawIndex].stations = subStations;
-              }
-              showPlayerError('');
-            } else {
-              showPlayerError('📲 เพลย์ลิสต์นี้ต้องเปิดด้วยแอป Wiseplay ระบบกำลังเปิดแอปให้อัตโนมัติ', channel.url, true);
-              return;
-            }
-          } catch (e) {
-            showPlayerError('📲 เซิร์ฟเวอร์ของ ' + channel.name + ' ต้องเปิดผ่านแอป Wiseplay ระบบกำลังเปิดแอปให้อัตโนมัติ', channel.url, true);
-            return;
-          }
-        } else {
-          showPlayerError('');
-        }
-
-        if (channel.stations && channel.stations.length > 0) {
-          const firstEp = channel.stations[0];
-          const epName = firstEp.name || 'รายการที่ 1';
-          currentTitleEl.textContent = channel.name + ' - ' + epName;
-          currentCatEl.textContent = 'หมวดหมู่: ' + channel.category + (firstEp.info ? ' (' + firstEp.info + ')' : '');
-          renderEpisodes(channel);
-          loadStreamUrl(firstEp.url, firstEp.subtitle, firstEp);
-        } else {
-          renderEpisodes(channel);
-          loadStreamUrl(channel.url, channel.subtitle, channel);
-        }
+        renderEpisodes(channel);
+        loadStreamUrl(channel.url);
         renderChannels();
       }
-
-      videoEl.addEventListener('error', () => {
-        if (activeChannelId && !hlsInstance) {
-          const currentUrl = activePlayingStreamUrl || videoEl.getAttribute('src') || '';
-          if (currentUrl) {
-            showPlayerError('⚠️ ไม่สามารถเล่นไฟล์สตรีมจากลิงก์นี้บนเว็บได้โดยตรง กดปุ่มด้านขวาเพื่อเปิดในแอป Wiseplay', currentUrl, false);
-          }
-        }
-      });
 
       function renderChannels() {
         const normalizedList = channels.map(normalizeItem);
@@ -3298,54 +1162,35 @@
           const matchSearch = ch.name.toLowerCase().includes(searchQuery.toLowerCase());
           return matchCat && matchSearch;
         });
-
         channelListEl.innerHTML = '';
         if (filtered.length === 0) {
-          const empty = document.createElement('div');
-          empty.className = 'empty-state';
-          empty.textContent = 'ไม่พบช่องรายการที่ตรงกับการค้นหา';
-          channelListEl.appendChild(empty);
+          channelListEl.innerHTML = '<div class="empty-state">ไม่พบช่องรายการที่ตรงกับการค้นหา</div>';
           return;
         }
-
         filtered.forEach(ch => {
           const item = document.createElement('div');
           item.className = 'channel-item' + (ch.id === activeChannelId ? ' active' : '');
           item.setAttribute('role', 'button');
           item.setAttribute('tabindex', '0');
-
           if (ch.logo) {
-            const logoImg = document.createElement('img');
-            logoImg.className = 'channel-logo';
-            logoImg.src = ch.logo.trim();
-            logoImg.alt = ch.name;
-            logoImg.loading = 'lazy';
-            logoImg.addEventListener('error', () => { logoImg.style.display = 'none'; });
-            item.appendChild(logoImg);
+            const img = document.createElement('img');
+            img.className = 'channel-logo';
+            img.src = ch.logo.trim();
+            img.alt = ch.name;
+            img.loading = 'lazy';
+            img.onerror = () => { img.style.display = 'none'; };
+            item.appendChild(img);
           }
-
           const meta = document.createElement('div');
           meta.className = 'channel-meta';
-          const name = document.createElement('div');
-          name.className = 'channel-name';
-          name.textContent = ch.name;
-          const cat = document.createElement('div');
-          cat.className = 'channel-cat';
-          cat.textContent = ch.stations ? (ch.category + ' • ' + ch.stations.length + ' รายการ') : ch.category;
-
-          meta.appendChild(name);
-          meta.appendChild(cat);
+          meta.innerHTML = `<div class="channel-name">${ch.name}</div><div class="channel-cat">${ch.stations ? (ch.category + ' • ' + ch.stations.length + ' ตอน') : ch.category}</div>`;
           item.appendChild(meta);
-          item.addEventListener('click', () => playChannel(ch));
+          item.onclick = () => playChannel(ch);
           channelListEl.appendChild(item);
         });
       }
 
-      searchInput.addEventListener('input', e => {
-        searchQuery = e.target.value;
-        renderChannels();
-      });
-
+      searchInput.addEventListener('input', e => { searchQuery = e.target.value; renderChannels(); });
       categoryTabs.addEventListener('click', e => {
         const btn = e.target.closest('.tab-btn');
         if (!btn) return;
@@ -3354,31 +1199,54 @@
         renderChannels();
       });
 
-      const REMOTE_CHANNELS_URL = 'https://raw.githubusercontent.com/AusawinNuang/Pic/refs/heads/main/channels.json';
+      // ==================== ดึงข้อมูลทั้ง 4 ไฟล์จาก Cloudflare Worker พร้อมกัน ====================
+      const REMOTE_API_URLS = [
+        { url: WORKER_BASE_URL + '/channels.json', defaultCat: '' },
+        { url: WORKER_BASE_URL + '/series.json', defaultCat: 'ละครซีรีย์' },
+        { url: WORKER_BASE_URL + '/movies.json', defaultCat: 'Movies' },
+        { url: WORKER_BASE_URL + '/vertical_series.json', defaultCat: 'ซีรี่ย์แนวตั้ง' }
+      ];
 
       async function loadLatestChannels() {
-        if (!REMOTE_CHANNELS_URL || REMOTE_CHANNELS_URL.startsWith('about:')) {
-          renderChannels();
-          return;
-        }
+        const fetchHeaders = { 'X-App-Secret': APP_SECRET_KEY };
         try {
-          let remoteData = null;
-          if (window.__channelsDataPromise) {
-            remoteData = await window.__channelsDataPromise;
-          }
-          if (!remoteData) {
-            const res = await fetch(REMOTE_CHANNELS_URL + '?t=' + Date.now(), { cache: 'no-store' });
-            if (res.ok) {
-              remoteData = await res.json();
+          const requests = REMOTE_API_URLS.map(async (endpoint) => {
+            try {
+              if (endpoint.url.includes('/channels.json') && window.__channelsDataPromise) {
+                const preloaded = await window.__channelsDataPromise;
+                if (preloaded) return { data: preloaded, defaultCat: endpoint.defaultCat };
+              }
+              const res = await fetch(endpoint.url + '?t=' + Date.now(), {
+                method: 'GET', cache: 'no-store', headers: fetchHeaders
+              });
+              const json = res.ok ? await res.json() : [];
+              return { data: json, defaultCat: endpoint.defaultCat };
+            } catch (e) {
+              return { data: [], defaultCat: endpoint.defaultCat };
             }
-          }
-          if (remoteData) {
-            const items = Array.isArray(remoteData) ? remoteData : (Array.isArray(remoteData.groups) ? remoteData.groups : []);
-            if (items.length > 0) {
-              channels.length = 0;
-              items.forEach(item => channels.push(item));
-              renderChannels();
+          });
+
+          const results = await Promise.all(requests);
+          const combinedItems = [];
+
+          results.forEach(({ data: remoteData, defaultCat }) => {
+            if (remoteData) {
+              const list = Array.isArray(remoteData)
+                ? remoteData
+                : (Array.isArray(remoteData.groups) ? remoteData.groups : (Array.isArray(remoteData.stations) ? remoteData.stations : []));
+              list.forEach(item => {
+                if (item && typeof item === 'object') {
+                  if (!item.category && defaultCat) item.category = defaultCat;
+                  combinedItems.push(item);
+                }
+              });
             }
+          });
+
+          if (combinedItems.length > 0) {
+            channels.length = 0;
+            combinedItems.forEach(item => channels.push(item));
+            renderChannels();
           }
         } catch (err) {
           renderChannels();
@@ -3390,295 +1258,428 @@
     })();
   </script>
 
-  <!-- ==================== ระบบรองรับรีโมทและหน้าจอ Android TV ==================== -->
+  <!-- ระบบรองรับรีโมทและหน้าจอ Android TV -->
   <style>
-    /* 1. กรอบไฟสว่างเวลาใช้รีโมททีวีเลื่อน (Focus Ring) */
-    button:focus,
-    input:focus,
-    a:focus,
-    .channel-item:focus,
-    .mw-card:focus,
-    .tab-btn:focus,
-    .ep-btn:focus,
-    .modal-close-btn:focus,
-    .btn-modal-dismiss:focus,
-    #emergency-login-btn:focus {
-      outline: 3px solid #38bdf8 !important;
-      outline-offset: 2px !important;
-      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.35), 0 8px 20px rgba(0, 0, 0, 0.6) !important;
-      transform: scale(1.04) !important;
-      z-index: 10;
+    button:focus, input:focus, a:focus, .channel-item:focus, .mw-card:focus, .tab-btn:focus, .ep-btn:focus {
+      outline: 3px solid #38bdf8 !important; outline-offset: 2px !important;
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.35) !important;
+      transform: scale(1.03) !important; z-index: 10;
     }
-
-    .channel-item:focus,
-    .mw-card:focus {
-      background-color: #334155 !important;
-      border-color: #38bdf8 !important;
-    }
-
-    /* 2. ปรับเลย์เอาต์แบ่งซ้าย-ขวาอัตโนมัติสำหรับจอทีวีแนวนอน */
-    @media (min-width: 960px) {
+    @media (orientation: landscape), (min-width: 860px) {
       .main-container {
-        max-width: 1600px !important;
-        grid-template-columns: 1.15fr 1fr !important;
-        padding: 16px 24px !important;
-        gap: 20px !important;
+        max-width: 1680px !important;
+        grid-template-columns: minmax(240px, 0.65fr) minmax(0, 1.35fr) !important;
+        padding: 12px 20px !important;
+        gap: 16px !important;
         align-items: start !important;
       }
-
       .left-col {
         position: sticky !important;
-        top: 72px !important;
+        top: 68px !important;
       }
-
+      .channels-body {
+        grid-template-columns: 180px minmax(0, 1fr) !important;
+      }
+      .category-tabs {
+        max-height: calc(100vh - 190px) !important;
+      }
       .channel-list {
-        max-height: calc(100vh - 220px) !important;
-        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-        gap: 10px !important;
+        max-height: calc(100vh - 190px) !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 12px !important;
       }
     }
   </style>
-
   <script>
     (function () {
-      const video = document.getElementById('tv-video');
-      const nowPlayingBar = document.querySelector('.now-playing-bar');
-
-      if (nowPlayingBar && video) {
-        const fsBtn = document.createElement('button');
-        fsBtn.type = 'button';
-        fsBtn.innerHTML = '🖥️ ขยายเต็มจอ';
-        fsBtn.style.cssText = 'background:#06b6d4; color:#ffffff; border:none; padding:8px 14px; border-radius:8px; font-size:0.85rem; font-weight:700; cursor:pointer; white-space:nowrap;';
-        fsBtn.onclick = toggleFullScreen;
-        nowPlayingBar.appendChild(fsBtn);
+      function isVisible(el) {
+        if (!el || !el.isConnected) return false;
+        const style = window.getComputedStyle(el);
+        if (style.display === 'none' || style.visibility === 'hidden' || style.opacity === '0') return false;
+        return el.offsetWidth > 0 || el.offsetHeight > 0;
       }
 
-      function isCurrentlyFullscreen() {
-        return !!(document.fullscreenElement || document.webkitFullscreenElement);
+      function focusElementSmooth(el) {
+        if (!el) return false;
+        try {
+          el.focus({ preventScroll: true });
+        } catch (e) {
+          el.focus();
+        }
+        try {
+          el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        } catch (e) {}
+        return true;
       }
 
-      function toggleFullScreen() {
-        if (!video) return;
-        if (!isCurrentlyFullscreen()) {
-          try { history.pushState({ tvFullscreen: true }, ''); } catch (e) {}
-          if (video.requestFullscreen) {
-            video.requestFullscreen().catch(() => {});
-          } else if (video.webkitRequestFullscreen) {
-            video.webkitRequestFullscreen();
-          } else if (video.webkitEnterFullscreen) {
-            video.webkitEnterFullscreen();
-          }
-        } else {
-          if (document.exitFullscreen) {
-            document.exitFullscreen().catch(() => {});
-          } else if (document.webkitExitFullscreen) {
-            document.webkitExitFullscreen();
+      function estimateGridColumns(items) {
+        if (!items || items.length <= 1) return 1;
+        const firstTop = items[0].offsetTop;
+        let cols = 0;
+        for (let i = 0; i < items.length; i++) {
+          if (Math.abs(items[i].offsetTop - firstTop) <= 14) {
+            cols++;
+          } else {
+            break;
           }
         }
-      }
-
-      window.addEventListener('popstate', function () {
-        if (isCurrentlyFullscreen()) {
-          if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
-          else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
-        }
-      });
-
-      function isLockVisible() {
-        const lockScreen = document.getElementById('auth-lock-screen');
-        return !!lockScreen && window.getComputedStyle(lockScreen).display !== 'none';
-      }
-
-      function isDonateModalVisible() {
-        const modal = document.getElementById('donate-modal');
-        return !!modal && modal.classList.contains('active');
-      }
-
-      function isMultiWindowVisible() {
-        const mw = document.getElementById('mw-addon-overlay');
-        return !!mw && mw.classList.contains('active');
-      }
-
-      function getVisibleFocusableElements() {
-        const lockScreen = document.getElementById('auth-lock-screen');
-        if (lockScreen && window.getComputedStyle(lockScreen).display !== 'none') {
-          return Array.from(lockScreen.querySelectorAll('input, button')).filter(el => !el.disabled);
-        }
-
-        if (isDonateModalVisible()) {
-          const modal = document.getElementById('donate-modal');
-          return Array.from(modal.querySelectorAll('button')).filter(el => {
-            const style = window.getComputedStyle(el);
-            return style.display !== 'none' && style.visibility !== 'hidden' && !el.disabled;
-          });
-        }
-
-        if (isMultiWindowVisible()) {
-          const mw = document.getElementById('mw-addon-overlay');
-          return Array.from(mw.querySelectorAll('button, input, .mw-card')).filter(el => {
-            const style = window.getComputedStyle(el);
-            return style.display !== 'none' && style.visibility !== 'hidden' && !el.disabled && el.offsetParent !== null;
-          });
-        }
-
-        const selectors = 'header button, .now-playing-bar button, .now-playing-bar a, #episode-bar-expand-btn, .ep-btn, #search-input, .tab-btn, .channel-item';
-        return Array.from(document.querySelectorAll(selectors)).filter(el => {
-          const style = window.getComputedStyle(el);
-          return style.display !== 'none' && style.visibility !== 'hidden' && el.offsetParent !== null;
-        });
+        return Math.max(1, cols);
       }
 
       document.addEventListener('keydown', function (e) {
-        const key = e.key;
-        const code = e.keyCode;
-        const activeEl = document.activeElement;
-        const isOkKey = (key === 'Enter' || key === ' ' || code === 13 || code === 23 || code === 66);
-        const isBackKey = (key === 'Escape' || key === 'GoBack' || key === 'BrowserBack' || code === 27 || code === 4);
+        const key = e.key || '';
+        const code = e.keyCode || e.which || 0;
 
-        if (isBackKey && isDonateModalVisible()) {
-          e.preventDefault();
-          closeDonateModal();
-          return;
-        }
+        const isEnter = (key === 'Enter' || key === 'NumpadEnter' || code === 13 || code === 23 || code === 66);
+        const isUp = (key === 'ArrowUp' || key === 'Up' || code === 38 || code === 19);
+        const isDown = (key === 'ArrowDown' || key === 'Down' || code === 40 || code === 20);
+        const isLeft = (key === 'ArrowLeft' || key === 'Left' || code === 37 || code === 21);
+        const isRight = (key === 'ArrowRight' || key === 'Right' || code === 39 || code === 22);
+        const isBack = (key === 'Escape' || key === 'Backspace' || key === 'GoBack' || key === 'BrowserBack' || code === 27 || code === 4);
 
-        if (isBackKey && isMultiWindowVisible()) {
-          e.preventDefault();
-          const backBtn = document.getElementById('mw-back-btn');
-          if (backBtn) backBtn.click();
-          return;
-        }
+        const active = document.activeElement;
+        const isInput = active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.isContentEditable);
 
-        if (isBackKey && isCurrentlyFullscreen()) {
-          e.preventDefault();
-          if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
-          else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
-          return;
-        }
-
-        if (isLockVisible() && !(activeEl && activeEl.closest && activeEl.closest('#auth-lock-screen'))) {
-          const lockFirst = document.getElementById('license-input');
-          if (lockFirst && (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(key) || isOkKey)) {
+        const authScreen = document.getElementById('auth-lock-screen');
+        if (authScreen && isVisible(authScreen)) {
+          const licInp = document.getElementById('license-input');
+          const verBtn = document.getElementById('verify-btn');
+          const copyBtn = document.getElementById('copy-dev-btn');
+          if (isEnter && active && (active === verBtn || active === copyBtn)) {
             e.preventDefault();
-            lockFirst.focus();
-          }
-          return;
-        }
-
-        if ((code === 23 || code === 66) && activeEl && (activeEl.tagName === 'BUTTON' || activeEl.tagName === 'A')) {
-          e.preventDefault();
-          activeEl.click();
-          return;
-        }
-
-        if (isOkKey && activeEl && activeEl.classList && activeEl.classList.contains('mw-card')) {
-          e.preventDefault();
-          activeEl.click();
-          setTimeout(() => {
-            if (isMultiWindowVisible()) {
-              const firstCard = document.querySelector('#mw-addon-overlay .mw-card');
-              if (firstCard) firstCard.focus();
-            }
-          }, 80);
-          return;
-        }
-
-        if (isOkKey && activeEl && activeEl.classList && activeEl.classList.contains('channel-item')) {
-          e.preventDefault();
-          if (activeEl.classList.contains('active') && !isMultiWindowVisible()) {
-            toggleFullScreen();
+            active.click();
             return;
           }
-          activeEl.click();
-          setTimeout(() => {
-            if (isMultiWindowVisible()) {
-              const firstMwCard = document.querySelector('#mw-addon-overlay .mw-card') || document.getElementById('mw-close-btn');
-              if (firstMwCard) firstMwCard.focus();
+          if (isDown) {
+            e.preventDefault();
+            if (active === licInp) focusElementSmooth(verBtn);
+            else if (active === verBtn) focusElementSmooth(copyBtn || verBtn);
+            else focusElementSmooth(licInp || verBtn);
+          } else if (isUp) {
+            e.preventDefault();
+            if (active === copyBtn) focusElementSmooth(verBtn);
+            else if (active === verBtn) focusElementSmooth(licInp);
+            else focusElementSmooth(licInp || verBtn);
+          }
+          return;
+        }
+
+        const donateModal = document.getElementById('donate-modal');
+        if (donateModal && donateModal.classList.contains('active')) {
+          if (isBack) {
+            e.preventDefault();
+            if (typeof closeDonateModal === 'function') closeDonateModal();
+          }
+          return;
+        }
+
+        const mwOverlay = document.getElementById('mw-addon-overlay');
+        if (mwOverlay && mwOverlay.classList.contains('active')) {
+          if (isBack && !isInput) {
+            e.preventDefault();
+            const backBtn = document.getElementById('mw-back-btn');
+            if (backBtn) backBtn.click();
+            return;
+          }
+          if (isEnter && active && active.classList && active.classList.contains('mw-card')) {
+            e.preventDefault();
+            active.click();
+            return;
+          }
+          if (isUp || isDown || isLeft || isRight) {
+            const cards = Array.from(mwOverlay.querySelectorAll('.mw-card')).filter(isVisible);
+            const idx = cards.indexOf(active);
+            if (idx !== -1) {
+              const cols = estimateGridColumns(cards);
+              let nextIdx = idx;
+              if (isRight) nextIdx = Math.min(cards.length - 1, idx + 1);
+              else if (isLeft) nextIdx = Math.max(0, idx - 1);
+              else if (isDown) nextIdx = Math.min(cards.length - 1, idx + cols);
+              else if (isUp) {
+                if (idx - cols >= 0) {
+                  nextIdx = idx - cols;
+                } else {
+                  e.preventDefault();
+                  focusElementSmooth(document.getElementById('mw-back-btn') || document.getElementById('mw-close-btn'));
+                  return;
+                }
+              }
+              if (nextIdx !== idx && cards[nextIdx]) {
+                e.preventDefault();
+                focusElementSmooth(cards[nextIdx]);
+              }
+              return;
+            } else if (isDown && cards.length > 0 && (!active || !mwOverlay.contains(active) || active.id === 'mw-back-btn' || active.id === 'mw-close-btn' || active.id === 'mw-search-input')) {
+              e.preventDefault();
+              focusElementSmooth(cards[0]);
               return;
             }
-            const newActiveChannel = document.querySelector('.channel-item.active');
-            if (newActiveChannel) {
-              newActiveChannel.focus();
-            }
-          }, 80);
+          }
           return;
         }
 
-        if (activeEl && activeEl.tagName === 'INPUT' && (key === 'ArrowLeft' || key === 'ArrowRight')) {
-          return;
-        }
-
-        if (!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(key)) return;
-
-        const focusables = getVisibleFocusableElements();
-        if (focusables.length === 0) return;
-
-        if (!focusables.includes(activeEl)) {
-          e.preventDefault();
-          const lockOn = focusables.some(el => el.closest && el.closest('#auth-lock-screen'));
-          const donateOn = isDonateModalVisible();
-          const mwOn = isMultiWindowVisible();
-          const firstTarget = lockOn
-            ? focusables[0]
-            : (donateOn
-              ? focusables[0]
-              : (mwOn
-                ? (document.querySelector('#mw-addon-overlay .mw-card') || focusables[0])
-                : (document.querySelector('.channel-item.active') || document.querySelector('.channel-item') || focusables[0])));
-          firstTarget.focus();
-          firstTarget.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-          return;
-        }
-
-        e.preventDefault();
-        const currentRect = activeEl.getBoundingClientRect();
-        const curCenterX = currentRect.left + currentRect.width / 2;
-        const curCenterY = currentRect.top + currentRect.height / 2;
-
-        let bestCandidate = null;
-        let minDistance = Infinity;
-
-        focusables.forEach(candidate => {
-          if (candidate === activeEl) return;
-          const rect = candidate.getBoundingClientRect();
-          const candCenterX = rect.left + rect.width / 2;
-          const candCenterY = rect.top + rect.height / 2;
-
-          const dx = candCenterX - curCenterX;
-          const dy = candCenterY - curCenterY;
-
-          let isValidDirection = false;
-          if (key === 'ArrowRight' && dx > 5 && Math.abs(dy) < currentRect.height * 1.2) isValidDirection = true;
-          else if (key === 'ArrowLeft' && dx < -5 && Math.abs(dy) < currentRect.height * 1.2) isValidDirection = true;
-          else if (key === 'ArrowDown' && dy > 10) isValidDirection = true;
-          else if (key === 'ArrowUp' && dy < -10) isValidDirection = true;
-
-          if (isValidDirection) {
-            const dist = (key === 'ArrowLeft' || key === 'ArrowRight')
-              ? Math.abs(dx) + Math.abs(dy) * 3
-              : Math.abs(dy) * 2 + Math.abs(dx);
-            if (dist < minDistance) {
-              minDistance = dist;
-              bestCandidate = candidate;
+        if (isInput) {
+          if (isDown && active.id === 'search-input') {
+            const activeTab = document.querySelector('#category-tabs .tab-btn.active') || document.querySelector('#category-tabs .tab-btn');
+            if (activeTab) {
+              e.preventDefault();
+              focusElementSmooth(activeTab);
             }
           }
-        });
+          return;
+        }
 
-        if (!bestCandidate && (key === 'ArrowRight' || key === 'ArrowLeft')) {
-          const idx = focusables.indexOf(activeEl);
-          const nextIdx = key === 'ArrowRight' ? idx + 1 : idx - 1;
-          if (nextIdx >= 0 && nextIdx < focusables.length) {
-            bestCandidate = focusables[nextIdx];
+        if (isEnter && active) {
+          if (active.classList.contains('channel-item') || active.classList.contains('mw-card') || active.classList.contains('tab-btn') || active.classList.contains('ep-btn')) {
+            e.preventDefault();
+            active.click();
+            return;
           }
         }
 
-        if (bestCandidate) {
-          bestCandidate.focus();
-          bestCandidate.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        if (isUp || isDown || isLeft || isRight) {
+          const tabs = Array.from(document.querySelectorAll('#category-tabs .tab-btn')).filter(isVisible);
+          const channels = Array.from(document.querySelectorAll('#channel-list .channel-item')).filter(isVisible);
+          const episodes = Array.from(document.querySelectorAll('#episode-list .ep-btn')).filter(isVisible);
+
+          if (!active || active === document.body || active === document.documentElement) {
+            const firstTarget = document.querySelector('#channel-list .channel-item.active') || channels[0] || tabs[0];
+            if (firstTarget) {
+              e.preventDefault();
+              focusElementSmooth(firstTarget);
+              return;
+            }
+          }
+
+          const tabIdx = tabs.indexOf(active);
+          if (tabIdx !== -1) {
+            if (isDown && tabIdx + 1 < tabs.length) {
+              e.preventDefault();
+              focusElementSmooth(tabs[tabIdx + 1]);
+              return;
+            }
+            if (isUp) {
+              e.preventDefault();
+              if (tabIdx - 1 >= 0) {
+                focusElementSmooth(tabs[tabIdx - 1]);
+              } else {
+                focusElementSmooth(document.getElementById('search-input') || document.getElementById('header-donate-btn'));
+              }
+              return;
+            }
+            if (isRight && channels.length > 0) {
+              e.preventDefault();
+              const targetCh = document.querySelector('#channel-list .channel-item.active') || channels[0];
+              focusElementSmooth(targetCh);
+              return;
+            }
+            if (isLeft && episodes.length > 0) {
+              e.preventDefault();
+              focusElementSmooth(episodes[0]);
+              return;
+            }
+          }
+
+          const chIdx = channels.indexOf(active);
+          if (chIdx !== -1) {
+            const cols = estimateGridColumns(channels);
+            if (isRight) {
+              if (chIdx + 1 < channels.length) {
+                e.preventDefault();
+                focusElementSmooth(channels[chIdx + 1]);
+              }
+              return;
+            }
+            if (isLeft) {
+              if (chIdx % cols === 0) {
+                e.preventDefault();
+                const activeTab = document.querySelector('#category-tabs .tab-btn.active') || tabs[0];
+                if (activeTab) focusElementSmooth(activeTab);
+              } else if (chIdx - 1 >= 0) {
+                e.preventDefault();
+                focusElementSmooth(channels[chIdx - 1]);
+              }
+              return;
+            }
+            if (isDown) {
+              if (chIdx + cols < channels.length) {
+                e.preventDefault();
+                focusElementSmooth(channels[chIdx + cols]);
+              } else if (chIdx < channels.length - 1) {
+                e.preventDefault();
+                focusElementSmooth(channels[channels.length - 1]);
+              }
+              return;
+            }
+            if (isUp) {
+              if (chIdx - cols >= 0) {
+                e.preventDefault();
+                focusElementSmooth(channels[chIdx - cols]);
+              } else {
+                e.preventDefault();
+                focusElementSmooth(document.getElementById('search-input') || document.querySelector('#category-tabs .tab-btn.active') || tabs[0]);
+              }
+              return;
+            }
+          }
+
+          const epIdx = episodes.indexOf(active);
+          if (epIdx !== -1) {
+            if (isRight && epIdx + 1 < episodes.length) {
+              e.preventDefault();
+              focusElementSmooth(episodes[epIdx + 1]);
+              return;
+            }
+            if (isLeft && epIdx - 1 >= 0) {
+              e.preventDefault();
+              focusElementSmooth(episodes[epIdx - 1]);
+              return;
+            }
+            if (isDown && channels.length > 0) {
+              e.preventDefault();
+              focusElementSmooth(channels[0]);
+              return;
+            }
+          }
         }
-      });
+      }, true);
     })();
   </script>
-  <!-- ==================== สิ้นสุดระบบรองรับ Android TV ==================== -->
+  <!-- ==================== ส่วนเสริมปุ่มกดขยายหน้าจอ (Fullscreen Button Add-on) ==================== -->
+  <style>
+    .btn-fullscreen-prominent {
+      background: linear-gradient(135deg, #2563eb 0%, #06b6d4 50%, #10b981 100%);
+      background-size: 200% 200%;
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 15px rgba(6, 182, 212, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      white-space: nowrap;
+      letter-spacing: 0.02em;
+      animation: fsGradientShift 4s ease infinite;
+    }
+    @keyframes fsGradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .btn-fullscreen-prominent:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 6px 22px rgba(6, 182, 212, 0.7), inset 0 1px 2px rgba(255, 255, 255, 0.5);
+      border-color: #ffffff;
+    }
+    .btn-fullscreen-prominent:active {
+      transform: translateY(0) scale(0.98);
+    }
+    .btn-fullscreen-prominent svg {
+      width: 19px;
+      height: 19px;
+      stroke-width: 2.5;
+      flex-shrink: 0;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
+    }
+    /* โหมด Pseudo-Fullscreen สำรองเมื่อ WebView ไม่รองรับ Fullscreen API มาตรฐาน */
+    .player-wrapper.is-pseudo-fullscreen {
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      z-index: 99998 !important;
+      background: #000 !important;
+      aspect-ratio: unset !important;
+    }
+    .player-wrapper:fullscreen,
+    .player-wrapper:-webkit-full-screen {
+      width: 100vw !important;
+      height: 100vh !important;
+      background: #000 !important;
+    }
+  </style>
+  <script>
+    (function () {
+      function initFullscreenButtonAddon() {
+        const nowPlayingBar = document.querySelector('.now-playing-bar');
+        const playerWrapper = document.querySelector('.player-wrapper');
+        const videoEl = document.getElementById('tv-video');
+        if (!nowPlayingBar || !playerWrapper || document.getElementById('custom-fullscreen-btn')) return;
+
+        const expandSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>';
+
+        // สร้างปุ่มกดขยายหน้าจอหลักเพียงปุ่มเดียวในแถบ Now Playing
+        const fsBtn = document.createElement('button');
+        fsBtn.type = 'button';
+        fsBtn.id = 'custom-fullscreen-btn';
+        fsBtn.className = 'btn-fullscreen-prominent';
+        fsBtn.setAttribute('aria-label', 'ขยายเต็มจอ');
+        fsBtn.innerHTML = expandSvg + '<span>ขยายเต็มจอ</span>';
+        nowPlayingBar.appendChild(fsBtn);
+
+        function isCurrentlyFullscreen() {
+          return Boolean(
+            document.fullscreenElement ||
+            document.webkitFullscreenElement ||
+            document.mozFullScreenElement ||
+            document.msFullscreenElement ||
+            playerWrapper.classList.contains('is-pseudo-fullscreen')
+          );
+        }
+
+        async function toggleFullscreenMode() {
+          try {
+            if (isCurrentlyFullscreen()) {
+              if (document.exitFullscreen) {
+                await document.exitFullscreen();
+              } else if (document.webkitExitFullscreen) {
+                document.webkitExitFullscreen();
+              } else if (document.msExitFullscreen) {
+                document.msExitFullscreen();
+              }
+              playerWrapper.classList.remove('is-pseudo-fullscreen');
+              if (screen.orientation && typeof screen.orientation.unlock === 'function') {
+                try { screen.orientation.unlock(); } catch (e) {}
+              }
+            } else {
+              if (videoEl && videoEl.requestFullscreen) {
+                await videoEl.requestFullscreen();
+              } else if (videoEl && videoEl.webkitEnterFullscreen) {
+                videoEl.webkitEnterFullscreen();
+              } else if (videoEl && videoEl.webkitRequestFullscreen) {
+                videoEl.webkitRequestFullscreen();
+              } else if (playerWrapper.requestFullscreen) {
+                await playerWrapper.requestFullscreen();
+              } else if (playerWrapper.webkitRequestFullscreen) {
+                playerWrapper.webkitRequestFullscreen();
+              } else {
+                playerWrapper.classList.add('is-pseudo-fullscreen');
+              }
+              if (screen.orientation && typeof screen.orientation.lock === 'function') {
+                try { await screen.orientation.lock('landscape'); } catch (e) {}
+              }
+            }
+          } catch (err) {
+            playerWrapper.classList.toggle('is-pseudo-fullscreen');
+          }
+        }
+
+        fsBtn.addEventListener('click', toggleFullscreenMode);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initFullscreenButtonAddon);
+      } else {
+        initFullscreenButtonAddon();
+      }
+    })();
+  </script>
 
 </body>
 </html>
